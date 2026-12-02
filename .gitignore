@@ -26,3 +26,12 @@
 # Xcode SwiftPM local caches
 ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
 ios/Runner.xcworkspace/xcshareddata/swiftpm/
+
+# Not part of the app repo: contest and outreach materials, and backups with real user emails
+docs/ads_chat_prompt.md
+docs/ads_creatives_short_2026-11-29.md
+docs/outreach-drafts.md
+docs/schema-rivapsy.md
+docs/premio_conexxia/
+tools/qa_tariff_backup_*.json
+tools/audio_mirror/users_tariff_backup_*.json
