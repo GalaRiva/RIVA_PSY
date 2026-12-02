@@ -151,6 +151,16 @@ const Map<String, String> audioCoverAssets = {
   'Ревность и сравнение': 'assets/images/audio_covers/program_return_jealousy.jpg',
   'Новая близость': 'assets/images/audio_covers/program_return_intimacy.jpg',
   'Сказать прямо': 'assets/images/audio_covers/program_return_direct.jpg',
+  // New lessons of the breakup course (2026-12-02). "Мои желания" still has the
+  // old golden spiral until its own picture arrives.
+  'Наблюдатель и вложенное': 'assets/images/audio_covers/program_return_invested.jpg',
+  'Вернуть своё': 'assets/images/audio_covers/program_return_take_back.jpg',
+  'Прощание с будущим': 'assets/images/audio_covers/program_return_future.jpg',
+  'Мои желания': 'assets/images/audio_covers/program_return_wishes.jpg',
+  'Прожить обиду': 'assets/images/audio_covers/resentment.jpg',
+  // The two reading lessons have no pictures of their own yet: the "thoughts" art is a placeholder.
+  'Ловушки мышления': 'assets/images/audio_covers/program_return_traps.jpg',
+  'Проверить мысль': 'assets/images/audio_covers/program_return_check_thought.jpg',
   // New "Негативные эмоции" tracks (2026-11-04); the rest have no cover yet.
   'Принятие себя': 'assets/images/audio_covers/neg_prinyatie_sebya.jpg',
   'Слепое пятно': 'assets/images/audio_covers/neg_slepoe_pyatno.jpg',

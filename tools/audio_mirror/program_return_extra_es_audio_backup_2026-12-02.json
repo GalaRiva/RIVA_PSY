@@ -1,0 +1,114 @@
+{
+ "program_return__invested": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__invested",
+  "fields": {
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName": {
+    "stringValue": "program_return/nablyudatel_i_vlozhennoe"
+   },
+   "name": {
+    "stringValue": "Наблюдатель и вложенное"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms": {
+    "integerValue": "738673"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.371387Z",
+  "updateTime": "2026-12-02T11:26:31.371387Z"
+ },
+ "program_return__take_back": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__take_back",
+  "fields": {
+   "emotions": {
+    "stringValue": ""
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "name": {
+    "stringValue": "Вернуть своё"
+   },
+   "fileName": {
+    "stringValue": "program_return/vernut_svoe"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "duration_ms": {
+    "integerValue": "659139"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.678877Z",
+  "updateTime": "2026-12-02T11:26:31.678877Z"
+ },
+ "program_return__future": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__future",
+  "fields": {
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms": {
+    "integerValue": "444506"
+   },
+   "name": {
+    "stringValue": "Прощание с будущим"
+   },
+   "fileName": {
+    "stringValue": "program_return/proshchanie_s_buduschim"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.926868Z",
+  "updateTime": "2026-12-02T11:26:31.926868Z"
+ },
+ "program_return__wishes": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__wishes",
+  "fields": {
+   "name": {
+    "stringValue": "Мои желания"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms": {
+    "integerValue": "246464"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName": {
+    "stringValue": "program_return/moi_zhelaniya"
+   }
+  },
+  "createTime": "2026-12-02T11:26:32.202635Z",
+  "updateTime": "2026-12-02T11:26:32.202635Z"
+ }
+}

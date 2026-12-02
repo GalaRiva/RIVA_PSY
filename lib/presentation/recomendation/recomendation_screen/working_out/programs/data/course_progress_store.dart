@@ -20,6 +20,9 @@ class CourseStepState {
   // Reading cards that must be marked before the step is complete. Not stored:
   // it comes from the course file (CourseProgressStore.load applies it).
   Set<String> required = {};
+  // A step the course file gives no audio (a reading-and-writing lesson): it
+  // counts as listened. Not stored, applied the same way as [required].
+  bool noAudio = false;
 
   CourseStepState(
       {this.started = false, this.audioDone = false, this.taskDone = false, Set<String>? microDone, this.completedOn})
@@ -27,7 +30,9 @@ class CourseStepState {
 
   bool get requiredRead => required.every(microDone.contains);
 
-  bool get complete => audioDone && taskDone && requiredRead;
+  bool get audioOk => noAudio || audioDone;
+
+  bool get complete => audioOk && taskDone && requiredRead;
 
   Map<String, dynamic> toJson() => {
         'started': started,
@@ -71,14 +76,21 @@ class CourseProgress {
 
   // step id -> ids of the reading cards that must be read (from the course file).
   Map<String, Set<String>> requiredMicro = {};
+  // ids of the steps that have no audio (from the course file).
+  Set<String> noAudioSteps = {};
 
-  CourseStepState step(String id) =>
-      steps.putIfAbsent(id, () => CourseStepState()..required = requiredMicro[id] ?? {});
+  CourseStepState step(String id) => steps.putIfAbsent(
+      id,
+      () => CourseStepState()
+        ..required = requiredMicro[id] ?? {}
+        ..noAudio = noAudioSteps.contains(id));
 
-  void applyRequired(Map<String, Set<String>> r) {
+  void applyRequired(Map<String, Set<String>> r, [Set<String>? noAudio]) {
     requiredMicro = r;
+    if (noAudio != null) noAudioSteps = noAudio;
     for (final e in steps.entries) {
       e.value.required = r[e.key] ?? {};
+      e.value.noAudio = noAudioSteps.contains(e.key);
     }
   }
 
@@ -186,6 +198,23 @@ class CourseProgressStore {
   }
 
   static final Map<String, Map<String, Set<String>>> _requiredCache = {};
+  static final Map<String, Set<String>> _noAudioCache = {};
+
+  // Steps of the course file that have no audio at all.
+  static Future<Set<String>> _noAudioFor(String courseId) async {
+    final cached = _noAudioCache[courseId];
+    if (cached != null) return cached;
+    final out = <String>{};
+    try {
+      final raw = jsonDecode(await rootBundle.loadString('assets/courses/$courseId.json')) as Map<String, dynamic>;
+      for (final st in (raw['steps'] as List? ?? [])) {
+        if (st['audio_doc_id'] == null && ((st['extra_audio_doc_ids'] as List?) ?? const []).isEmpty) {
+          out.add(st['id'] as String);
+        }
+      }
+    } catch (_) {}
+    return _noAudioCache[courseId] = out;
+  }
 
   // The reading cards a course marks `required: true`, per step.
   static Future<Map<String, Set<String>>> _requiredFor(String courseId) async {
@@ -217,7 +246,7 @@ class CourseProgressStore {
       }
     }
     final p = found ?? CourseProgress();
-    p.applyRequired(await _requiredFor(courseId));
+    p.applyRequired(await _requiredFor(courseId), await _noAudioFor(courseId));
     return p;
   }
 
@@ -232,7 +261,7 @@ class CourseProgressStore {
   /// Starts the course over: step marks reset, personal cards are kept.
   static Future<CourseProgress> newRound(String courseId, CourseProgress p) async {
     final fresh = CourseProgress(round: p.round + 1, screened: p.screened, worseStreak: p.worseStreak, opened: p.opened)
-      ..applyRequired(p.requiredMicro);
+      ..applyRequired(p.requiredMicro, p.noAudioSteps);
     await save(courseId, fresh);
     return fresh;
   }

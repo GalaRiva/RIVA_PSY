@@ -33,6 +33,27 @@ void main() {
     expect(CourseProgress.fromJson(p.toJson()).worseStreak, 2);
   });
 
+  test('a step without audio counts as listened: audio, task and required reading decide', () {
+    final p = CourseProgress();
+    p.applyRequired({'t': {'m1'}}, {'t'});
+    final t = p.step('t');
+    expect(t.audioDone, isFalse);
+    expect(t.audioOk, isTrue);
+    expect(t.complete, isFalse); // task and reading still missing
+    t.taskDone = true;
+    expect(t.complete, isFalse); // required card not read yet
+    t.microDone.add('m1');
+    expect(t.complete, isTrue);
+    // a step WITH audio still needs it
+    final a = p.step('a')..taskDone = true;
+    expect(a.complete, isFalse);
+    a.audioDone = true;
+    expect(a.complete, isTrue);
+    // a new round keeps the no-audio flags
+    p.applyRequired(p.requiredMicro, p.noAudioSteps);
+    expect(p.step('t').noAudio, isTrue);
+  });
+
   test('progress survives a JSON round trip', () {
     final p = CourseProgress(round: 2, screened: true);
     p.markOpened('s1');
@@ -86,8 +107,8 @@ void returnToSelfTests() {
   test('course return_to_self: blocks, numbering, free steps, references', () {
     final raw = jsonDecode(File('assets/courses/return_to_self.json').readAsStringSync()) as Map<String, dynamic>;
     final c = Course.fromJson(raw, 'ru');
-    expect(c.steps.length, 16);
-    expect(c.steps.map((s) => s.id).toSet().length, 16);
+    expect(c.steps.length, 23);
+    expect(c.steps.map((s) => s.id).toSet().length, 23);
     expect(c.maxNewPerDay, 1);
     expect(c.groups.map((g) => g.id), ['support1', 'support2', 'main']);
     // Support blocks: unnumbered, never suggested; the two lesson blocks
@@ -101,7 +122,7 @@ void returnToSelfTests() {
       }
     }
     List<int?> numbers(String g) => c.steps.where((s) => s.groupId == g).map((s) => s.number).toList();
-    expect(numbers('main'), List.generate(11, (i) => i + 1));
+    expect(numbers('main'), List.generate(18, (i) => i + 1));
     // Free: the whole first block and path step 1 only.
     expect(c.steps.where((s) => s.free).map((s) => s.id).toSet(), {'wave', 'loss', 'urge'});
     expect(c.steps.where((s) => s.groupId == 'support1').map((s) => s.id), ['wave', 'loss']);
@@ -123,8 +144,16 @@ void returnToSelfTests() {
       expect(types, contains(pt));
     }
     // Every audio doc id is program_return__<step id>, matching the Firestore docs.
+    // (The two reading lessons have no audio; «Прожить обиду» reuses the existing resentment audio.)
+    const noAudio = {'traps', 'check_thought'};
     for (final s in c.steps) {
-      expect(s.audioDocId, 'program_return__${s.id}');
+      if (noAudio.contains(s.id)) {
+        expect(s.audioDocId, isNull);
+      } else if (s.id == 'resentment') {
+        expect(s.audioDocId, 'resentment__obida');
+      } else {
+        expect(s.audioDocId, 'program_return__${s.id}');
+      }
     }
     // Scales are recorded with a name; weekly questions too.
     expect(c.weekly.length, 4);

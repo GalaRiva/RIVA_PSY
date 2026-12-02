@@ -1,0 +1,30 @@
+[
+ {
+  "docId": "program_return__invested",
+  "name": "Наблюдатель и вложенное",
+  "fileName": "program_return/nablyudatel_i_vlozhennoe",
+  "duration_ms": 738673,
+  "size": 14431696
+ },
+ {
+  "docId": "program_return__take_back",
+  "name": "Вернуть своё",
+  "fileName": "program_return/vernut_svoe",
+  "duration_ms": 659139,
+  "size": 10637835
+ },
+ {
+  "docId": "program_return__future",
+  "name": "Прощание с будущим",
+  "fileName": "program_return/proshchanie_s_buduschim",
+  "duration_ms": 444506,
+  "size": 8870462
+ },
+ {
+  "docId": "program_return__wishes",
+  "name": "Мои желания",
+  "fileName": "program_return/moi_zhelaniya",
+  "duration_ms": 246464,
+  "size": 4127875
+ }
+]

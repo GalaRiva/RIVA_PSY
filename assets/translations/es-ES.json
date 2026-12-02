@@ -2340,5 +2340,9 @@
   "course_basis_link": "Base científica y fuentes",
   "course_basis_sources": "Fuentes",
   "course_basis_limits": "Cómo se ha estudiado",
-  "course_basis_note": "Esta es la descripción del método en el que se basa el ejercicio. Los datos proceden de estudios en los que el método lo aplicaban especialistas o consejeros formados. La aplicación no trata, no sustituye a un especialista y no se ha probado en estudios."
+  "course_basis_note": "Esta es la descripción del método en el que se basa el ejercicio. Los datos proceden de estudios en los que el método lo aplicaban especialistas o consejeros formados. La aplicación no trata, no sustituye a un especialista y no se ha probado en estudios.",
+  "voice_note_delete_title": "¿Eliminar la grabación?",
+  "voice_note_delete_body": "La grabación de voz se eliminará de este dispositivo y no se podrá recuperar.",
+  "voice_note_missing": "No se encontró el archivo de la grabación en este dispositivo",
+  "dictation_hint": "No hace falta escribir: toca el icono del micrófono del teclado y dilo en voz alta."
 }

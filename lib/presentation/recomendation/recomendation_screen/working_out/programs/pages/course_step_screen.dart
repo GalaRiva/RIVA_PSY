@@ -98,10 +98,16 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
 
   // Reading cards the course requires before the step counts as done (the
   // "what this course is not" texts): the step cannot finish without them.
+  // Reading cards (a lesson whose texts are the content) instead of daily practices.
+  bool get _reads => widget.course.microRead || widget.step.microRead;
+
+  // A reading-and-writing lesson has no audio at all.
+  bool get _hasAudio => widget.step.audioDocId != null || widget.step.extraAudioDocIds.isNotEmpty;
+
   int get _unreadRequired => widget.step.micro.where((m) => m.required && !_state.microDone.contains(m.id)).length;
 
   Future<void> _focusMicro() async {
-    if (widget.course.microRead && _microSecOpen != true) {
+    if (_reads && _microSecOpen != true) {
       setState(() => _microSecOpen = true);
       await Future.delayed(const Duration(milliseconds: 80));
     }
@@ -276,8 +282,9 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     }
 
     final items = <Widget>[
-      chip(Icons.headphones_rounded, 'course_chip_audio', (_state.audioDone ? 'course_chip_done' : 'course_chip_todo').tr(),
-          _state.audioDone, _focusAudio),
+      if (_hasAudio)
+        chip(Icons.headphones_rounded, 'course_chip_audio', (_state.audioDone ? 'course_chip_done' : 'course_chip_todo').tr(),
+            _state.audioDone, _focusAudio),
       chip(Icons.edit_outlined, 'course_chip_task', (_state.taskDone ? 'course_chip_done' : 'course_chip_todo').tr(),
           _state.taskDone, () async {
         final ctx = _taskKey.currentContext;
@@ -295,7 +302,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                 duration: const Duration(milliseconds: 450), curve: Curves.easeInOut, alignment: 0.1);
           }
         }, partial: _dailyCount > 0)
-      else if (step.micro.isNotEmpty && !c.microRead)
+      else if (step.micro.isNotEmpty && !_reads)
         chip(Icons.event_note_outlined, 'course_part_days_short',
             (step.micro.every((m) => _state.microDone.contains(m.id)) ? 'course_chip_done' : 'course_chip_todo').tr(),
             step.micro.every((m) => _state.microDone.contains(m.id)), () {}),
@@ -409,7 +416,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     final done = _state.microDone.contains(m.id);
     final open = !done || _microOpen.contains(m.id);
     final accent = courseAccent(dark);
-    final doneKey = widget.course.microRead ? 'course_micro_read' : 'course_micro_marked';
+    final doneKey = _reads ? 'course_micro_read' : 'course_micro_marked';
     return Padding(
       padding: getPadding(bottom: 10),
       child: AnimatedSize(
@@ -472,7 +479,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                 SizedBox(height: getVerticalSize(4)),
                 // The reading marks of the safety texts cannot be taken back:
                 // they record that the person has read what the course is not.
-                if (!widget.course.microRead) GestureDetector(
+                if (!_reads) GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
                     _state.microDone.remove(m.id);
@@ -509,7 +516,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     final String label;
     final IconData icon;
     final VoidCallback onTap;
-    if (!s.audioDone) {
+    if (!s.audioOk) {
       label = 'course_cta_listen';
       icon = Icons.headphones_rounded;
       onTap = _focusAudio;
@@ -664,10 +671,11 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                         ],
                         SizedBox(height: getVerticalSize(18)),
                         _chips(dark),
-                        if (widget.course.microRead && step.micro.isNotEmpty) ...[
+                        if (_reads && step.micro.isNotEmpty) ...[
                           SizedBox(height: getVerticalSize(16)),
                           _microSection(dark),
                         ],
+                        if (_hasAudio) ...[
                         SizedBox(height: getVerticalSize(26)),
                         SectionLabel('course_part_audio'.tr(), dark: dark),
                         SizedBox(height: getVerticalSize(10)),
@@ -701,6 +709,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                               dark: dark,
                               showMark: false,
                               onListened: () {}),
+                        ],
                         ],
                         _help(dark),
                         SizedBox(height: getVerticalSize(28)),
@@ -761,12 +770,12 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                                 if (mounted && n != _dailyCount) setState(() => _dailyCount = n);
                               }),
                         ],
-                        if (step.micro.isNotEmpty && !widget.course.microRead) ...[
+                        if (step.micro.isNotEmpty && !_reads) ...[
                           SizedBox(key: _microKey, height: getVerticalSize(30)),
-                          SectionLabel((widget.course.microRead ? 'course_part_days_read' : 'course_part_days').tr(),
+                          SectionLabel((_reads ? 'course_part_days_read' : 'course_part_days').tr(),
                               dark: dark),
                           SizedBox(height: getVerticalSize(4)),
-                          Text((widget.course.microRead ? 'course_micro_hint_read' : 'course_micro_hint').tr(),
+                          Text((_reads ? 'course_micro_hint_read' : 'course_micro_hint').tr(),
                               style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
                           SizedBox(height: getVerticalSize(12)),
                           for (final m in step.micro) _micro(m, dark),

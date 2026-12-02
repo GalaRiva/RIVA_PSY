@@ -2340,5 +2340,9 @@
   "course_basis_link": "Scientific basis and sources",
   "course_basis_sources": "Sources",
   "course_basis_limits": "How it was studied",
-  "course_basis_note": "This describes the method the exercise is built on. The evidence comes from studies where specialists or trained counsellors delivered the method. The app does not treat anything, does not replace a specialist and has not been tested in studies."
+  "course_basis_note": "This describes the method the exercise is built on. The evidence comes from studies where specialists or trained counsellors delivered the method. The app does not treat anything, does not replace a specialist and has not been tested in studies.",
+  "voice_note_delete_title": "Delete the recording?",
+  "voice_note_delete_body": "The voice recording will be deleted from this device and cannot be restored.",
+  "voice_note_missing": "The recording file was not found on this device",
+  "dictation_hint": "No need to type: tap the microphone icon on your keyboard and say it out loud."
 }

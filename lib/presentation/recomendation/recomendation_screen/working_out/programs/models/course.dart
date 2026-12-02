@@ -186,6 +186,9 @@ class CourseStep {
   final List<String> basisRefs;
   // Own picture for the step header / tile (asset path), when the audio has no cover.
   final String? cover;
+  // Its micro cards are reading cards (as in a course with `micro_read`), for
+  // a lesson whose texts are the content.
+  final bool microRead;
   // Assigned by Course: position among the numbered steps, null if unnumbered.
   int? number;
 
@@ -210,6 +213,7 @@ class CourseStep {
     this.basis = '',
     this.basisRefs = const [],
     this.cover,
+    this.microRead = false,
   }) : coverKey = (coverKey ?? '').isEmpty ? title : coverKey!;
 
   factory CourseStep.fromJson(Map<String, dynamic> j, String lang) => CourseStep(
@@ -239,6 +243,7 @@ class CourseStep {
         basis: loc(j['basis'], lang),
         basisRefs: ((j['basis_refs'] as List?) ?? []).map((e) => e.toString()).toList(),
         cover: j['cover'] as String?,
+        microRead: (j['micro_read'] as bool?) ?? false,
       );
 }
 

@@ -1,0 +1,34 @@
+[
+ {
+  "docId": "program_return__invested",
+  "name_es": "El observador y lo invertido",
+  "fileName_es": "es/program_return/El_observador_y_lo_invertido",
+  "duration_ms_es": 754978,
+  "size": 14995562,
+  "source": "El observador y lo invertido.mp3"
+ },
+ {
+  "docId": "program_return__take_back",
+  "name_es": "Recupera el tuyo",
+  "fileName_es": "es/program_return/Recupera_el_tuyo",
+  "duration_ms_es": 748873,
+  "size": 12615806,
+  "source": "Recupera el tuyo.mp3"
+ },
+ {
+  "docId": "program_return__future",
+  "name_es": "Adiós al futuro",
+  "fileName_es": "es/program_return/Adios_al_futuro",
+  "duration_ms_es": 426198,
+  "size": 8187297,
+  "source": "Adiós al futuro.mp3"
+ },
+ {
+  "docId": "program_return__wishes",
+  "name_es": "Mis deseos",
+  "fileName_es": "es/program_return/Mis_deseos",
+  "duration_ms_es": 248459,
+  "size": 4116302,
+  "source": "Mis deseos.mp3"
+ }
+]
