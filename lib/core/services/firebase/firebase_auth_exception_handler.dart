@@ -22,7 +22,13 @@ class AuthExceptionHandler {
       case "user-not-found":
         status = AuthStatus.userNotFound;
         break;
+      // Current Firebase SDKs report a wrong password or an unknown email as
+      // "invalid-credential" (email enumeration protection), not wrong-password /
+      // user-not-found; without this it fell through to the "check your
+      // internet connection" message.
       case "wrong-password":
+      case "invalid-credential":
+      case "invalid-login-credentials":
         status = AuthStatus.wrongPassword;
         break;
       case "weak-password":

@@ -1,7 +1,7 @@
 name: riva_psy
 description: RIVA PSY. applied psychology.
 
-version: 1.0.9+74
+version: 1.0.9+76
 
 environment: 
   sdk: '>=2.12.0 <3.0.0'
@@ -163,6 +163,10 @@ flutter:
         - asset: assets/fonts/Phosphor.ttf
 
 dependency_overrides:
+  # Local copy of in_app_purchase_storekit 0.4.4+1 with one patch: iOS purchases
+  # are presented in a window scene (see third_party/.../InAppPurchasePlugin+StoreKit2.swift).
+  in_app_purchase_storekit:
+    path: third_party/in_app_purchase_storekit
   archive: ^4.0.9
   pdf_widget_wrapper: ^1.0.4
   win32: ^5.6.0

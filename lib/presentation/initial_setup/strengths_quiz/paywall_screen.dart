@@ -9,6 +9,7 @@ import 'package:riva_psy/core/app_export.dart';
 
 import '../../../core/services/apple_billing_service.dart';
 import '../../../core/services/google_play_billing_service.dart';
+import '../../../widgets/account_required_sheet.dart';
 import '../../../widgets/custom_button.dart';
 import '../../../widgets/subscription_terms_disclosure.dart';
 
@@ -147,6 +148,15 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
   }
 
   Future<void> _onBuy(BuildContext context) async {
+    // The app starts without an account (anonymous-first), and this paywall
+    // is shown right after the quiz, so there may be no signed-in user yet.
+    // Server verification of the purchase (verifyApplePurchase /
+    // verifyAndroidPurchase) requires one, so without this a user could pay
+    // and never receive the subscription. Same gate as the subscription
+    // screen's _subscribeK13.
+    final hasAccount = await AccountRequiredSheet.ensure(context,
+        reason: 'account_required_subscription_reason'.tr());
+    if (!hasAccount || !context.mounted) return;
     setState(() => _purchasing = true);
     try {
       if (Platform.isIOS) {
@@ -231,7 +241,12 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
                             ),
                             SizedBox(height: getVerticalSize(8)),
                             Text(
-                              'quiz_paywall_subtitle'.tr(),
+                              // The "special offer, valid 24 hours" line is only
+                              // true while the welcome discount is actually
+                              // active (Google Play only). On iOS the regular
+                              // App Store price is always charged, so the line
+                              // must not appear (Guideline 2.3.1 / 3.1.2).
+                              (_offerActive ? 'quiz_paywall_subtitle' : 'quiz_paywall_subtitle_regular').tr(),
                               textAlign: TextAlign.center,
                               style: AppStyle.txtSFProDisplayLight16
                                   .copyWith(color: Colors.white.withOpacity(0.75)),

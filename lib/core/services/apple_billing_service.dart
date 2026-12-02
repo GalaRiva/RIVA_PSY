@@ -5,6 +5,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
@@ -35,6 +36,29 @@ String _billingErrorText(Object e) {
   if (e is FirebaseException) return '[${e.plugin}/${e.code}] ${e.message}';
   return e.toString();
 }
+
+/// Error shown to the user as plain text (its toString is the message, so
+/// call sites that interpolate '$e' do not get an "Exception: " prefix).
+class BillingException implements Exception {
+  final String message;
+  BillingException(this.message);
+  @override
+  String toString() => message;
+}
+
+// A stale, already-expired transaction that StoreKit re-delivers (old
+// Sandbox purchases, for example) is rejected by verifyApplePurchase with
+// failed-precondition "Срок подписки истёк." — that is not a failure of the
+// purchase the user just made, so it must never surface as an error.
+bool _isExpiredTransactionError(Object e) {
+  if (e is FirebaseFunctionsException && e.code == 'failed-precondition') {
+    return (e.message ?? '').contains('истёк');
+  }
+  return false;
+}
+
+/// What happened to one transaction that StoreKit delivered.
+enum _PurchaseOutcome { applied, expired, failed }
 
 /// App Store (StoreKit) purchase flow for the Orion subscription — the
 /// iOS-native replacement for the Stripe external-payment-link buttons
@@ -67,6 +91,18 @@ class AppleBillingService {
   // app start. Those must not pop an error SnackBar on whatever screen the
   // user happens to be on — errors are only shown for a purchase/restore the
   // user actually started a moment ago.
+  // While buy() is waiting to learn what StoreKit did with the tap, the
+  // purchase stream reports the first result for that product here.
+  static Completer<_PurchaseOutcome>? _awaitedOutcome;
+  static String? _awaitedProductId;
+
+  static void _reportOutcome(String productId, _PurchaseOutcome outcome) {
+    final c = _awaitedOutcome;
+    if (c != null && !c.isCompleted && _awaitedProductId == productId) {
+      c.complete(outcome);
+    }
+  }
+
   static DateTime? _userActionUntil;
   static bool get _userInitiated =>
       _userActionUntil != null && DateTime.now().isBefore(_userActionUntil!);
@@ -132,20 +168,76 @@ class AppleBillingService {
     }
     final available = await _iap.isAvailable();
     if (!available) {
-      throw Exception('App Store покупки недоступны на этом устройстве.');
+      throw BillingException('purchase_store_unavailable'.tr());
     }
-    final response = await _iap.queryProductDetails({productId});
-    if (response.notFoundIDs.isNotEmpty || response.productDetails.isEmpty) {
-      throw Exception(
-          'Товар "$productId" не найден в App Store Connect — проверьте, что подписка создана и опубликована.');
+    // A product lookup can fail transiently (store still loading, network
+    // hiccup, sandbox slow to answer), so retry before reporting the product
+    // as unavailable. Details of every failed attempt go to the log.
+    ProductDetailsResponse? response;
+    for (var attempt = 1; attempt <= 3; attempt++) {
+      try {
+        response = await _iap.queryProductDetails({productId});
+      } catch (e) {
+        print('[BILLING-iOS] queryProductDetails attempt $attempt threw: $e');
+        response = null;
+      }
+      if (response != null &&
+          response.error == null &&
+          response.productDetails.isNotEmpty) {
+        break;
+      }
+      print('[BILLING-iOS] product "$productId" attempt $attempt: '
+          'notFound=${response?.notFoundIDs} error=${response?.error?.message}');
+      if (attempt < 3) await Future.delayed(Duration(seconds: attempt * 2));
+    }
+    if (response == null || response.productDetails.isEmpty) {
+      throw BillingException('purchase_product_unavailable'.tr());
     }
 
-    final selected = response.productDetails.first;
-    final purchaseParam = PurchaseParam(productDetails: selected);
-    _markUserAction();
-    await _iap.buyNonConsumable(purchaseParam: purchaseParam);
-    // Result arrives asynchronously via purchaseStream -> _onPurchaseUpdate,
-    // not as a return value from buyNonConsumable() itself.
+    final purchaseParam = PurchaseParam(productDetails: response.productDetails.first);
+
+    // StoreKit can answer a purchase request with an OLD transaction for the
+    // same product (for example a long-expired Sandbox subscription that was
+    // never finished) instead of opening the payment sheet. That used to look
+    // like "nothing happens" — the stale transaction was rejected by the
+    // server and the error was swallowed. Now: the stale transaction is
+    // finished (see _onPurchaseUpdate), and the purchase is requested once
+    // more so the real payment sheet can appear. Whatever the outcome, the
+    // user is told — a tap never ends silently.
+    _PurchaseOutcome? outcome;
+    for (var attempt = 1; attempt <= 2; attempt++) {
+      _markUserAction();
+      final completer = Completer<_PurchaseOutcome>();
+      _awaitedOutcome = completer;
+      _awaitedProductId = productId;
+      try {
+        await _iap.buyNonConsumable(purchaseParam: purchaseParam);
+      } on PlatformException catch (e) {
+        // Raw StoreKit errors (for example "PlatformException(unknown,
+        // StoreKitError, Stacktrace: ...)" seen by App Review on iPad) must
+        // never reach the user as text. Cancel and pending are not failures.
+        print('[BILLING-iOS] buyNonConsumable failed: ${e.code} ${e.message} ${e.details}');
+        _awaitedOutcome = null;
+        if (e.code == 'storekit2_purchase_cancelled' ||
+            e.code == 'storekit2_purchase_pending') {
+          return;
+        }
+        throw BillingException('purchase_failed_try_again'.tr());
+      }
+      // The result of a purchase arrives through purchaseStream; give it a
+      // few seconds to show up.
+      outcome = await completer.future
+          .timeout(const Duration(seconds: 8), onTimeout: () => _PurchaseOutcome.failed);
+      _awaitedOutcome = null;
+      if (outcome == _PurchaseOutcome.expired && attempt == 1) {
+        print('[BILLING-iOS] StoreKit returned an expired old transaction; retrying once');
+        continue;
+      }
+      break;
+    }
+    if (outcome == _PurchaseOutcome.applied) return;
+    // Expired twice, or no result at all: tell the user instead of staying silent.
+    throw BillingException('purchase_failed_try_again'.tr());
   }
 
   static Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchases) async {
@@ -155,6 +247,7 @@ class AppleBillingService {
           break;
         case PurchaseStatus.error:
           print('[BILLING-iOS] purchase error: ${purchase.error}');
+          _reportOutcome(purchase.productID, _PurchaseOutcome.failed);
           if (_userInitiated) {
             _showBillingSnackBar(
                 'purchase_verification_failed'.tr(namedArgs: {'error': '${purchase.error}'}));
@@ -162,28 +255,35 @@ class AppleBillingService {
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
-          await _verifyOnServer(purchase);
+          final outcome = await _verifyOnServer(purchase);
+          // With StoreKit 2 every transaction handed over by purchase() or a
+          // restore arrives as `restored`, and the plugin only flags
+          // `purchased` ones as pendingCompletePurchase — so these were never
+          // finished, piled up in StoreKit's queue, and were handed back on
+          // every later purchase attempt instead of a fresh payment sheet.
+          // Finish a transaction once the server has either applied it or
+          // rejected it as expired. A transient failure (network) leaves it
+          // unfinished so it is retried on the next launch.
+          if (outcome != _PurchaseOutcome.failed) {
+            await _finish(purchase);
+          }
+          _reportOutcome(purchase.productID, outcome);
           break;
         case PurchaseStatus.canceled:
+          _reportOutcome(purchase.productID, _PurchaseOutcome.failed);
           break;
       }
-      // Must be called for every terminal purchase (purchased/error/
-      // canceled) or StoreKit keeps redelivering it as unfinished on every
-      // app start — completing it here regardless of whether server
-      // verification succeeded, same reasoning as the Android side.
-      // Wrapped in try/catch — this wasn't awaited-but-unguarded before,
-      // so a failure here (observed: a stale/expired transaction stuck in
-      // StoreKit's queue kept getting redelivered on every buy() attempt)
-      // would throw past this whole loop uncaught, skipping completion
-      // for every other purchase still left in `purchases` and leaving no
-      // record of why finishing it never actually happened.
-      if (purchase.pendingCompletePurchase) {
-        try {
-          await _iap.completePurchase(purchase);
-        } catch (e) {
-          print('[BILLING-iOS] completePurchase failed for ${purchase.productID}: $e');
-        }
-      }
+    }
+  }
+
+  static Future<void> _finish(PurchaseDetails purchase) async {
+    if (purchase.purchaseID == null) return;
+    try {
+      // The native finish never answers if it cannot find the transaction,
+      // so never wait for it indefinitely.
+      await _iap.completePurchase(purchase).timeout(const Duration(seconds: 5));
+    } catch (e) {
+      print('[BILLING-iOS] completePurchase failed for ${purchase.productID} ${purchase.purchaseID}: $e');
     }
   }
 
@@ -202,7 +302,7 @@ class AppleBillingService {
   /// never trusts its own read of the purchase as proof of entitlement —
   /// only Apple's own App Store Server API (queried server-side in
   /// verifyApplePurchase) is authoritative.
-  static Future<void> _verifyOnServer(PurchaseDetails purchase) async {
+  static Future<_PurchaseOutcome> _verifyOnServer(PurchaseDetails purchase) async {
     try {
       final callable = FirebaseFunctions.instance.httpsCallable('verifyApplePurchase');
       final result = await callable.call<Map<String, dynamic>>({
@@ -232,6 +332,7 @@ class AppleBillingService {
           ),
         );
       }
+      return _PurchaseOutcome.applied;
     } catch (e) {
       // Server-side verification failing here (network, function error, or
       // — during local StoreKit Testing — the function not deployed yet at
@@ -240,9 +341,13 @@ class AppleBillingService {
       // start) rather than silently dropping it long-term, but out of
       // scope for this first pass.
       print('[BILLING-iOS] server verification failed: $e');
+      // An old, already expired transaction is not a failure of the purchase
+      // the user just made; buy() decides what to tell them.
+      if (_isExpiredTransactionError(e)) return _PurchaseOutcome.expired;
       if (_userInitiated) {
         _showBillingSnackBar('purchase_verification_failed'.tr(namedArgs: {'error': _billingErrorText(e)}));
       }
+      return _PurchaseOutcome.failed;
     }
   }
 }

@@ -1,4 +1,4 @@
-# Notes for Review для следующей iOS-сборки (1.0.9, 74)
+# Notes for Review для следующей iOS-сборки (1.0.9, 75)
 
 Вставлять в App Store Connect, поле «Notes for Review». Цель: ревьюеру нечего уточнять (2.1(a), 2.3.1(a)). Пароль тестового аккаунта подставь сама.
 
@@ -12,8 +12,9 @@ HOW TO TEST
 - Account deletion: Settings > Profile > Delete account. For accounts created with Sign in with Apple the app revokes the Apple token on deletion.
 
 SUBSCRIPTIONS
-- Orion Monthly and Orion Yearly (one subscription group, "Orion"). Purchased only through In-App Purchase. Restore Purchases is on the subscription screen. Terms of Use and Privacy Policy are linked next to every purchase button.
-- Free content: the first steps of each program, all emergency tools and the help page. Programs: "After the breakup. Return to yourself", "Eating without autopilot", and "Melancholia" (12 weeks of skills for hard states, a complement to professional help, not a treatment).
+- Orion Monthly and Orion Yearly (one subscription group, "Orion"). Purchased only through In-App Purchase. To try the purchase flow, use a new account (Sign in with Apple works): tap Subscribe on the offer screen after the quiz or in Settings > Subscription; an account is requested first, then the App Store payment sheet opens. The test account below is already subscribed, so its purchase buttons show "You are already subscribed". Restore Purchases is on the subscription screen. Terms of Use and Privacy Policy are linked next to every purchase button.
+- Free content: the first steps of each program, all emergency tools and the help page. Programs and their languages: "Eating without autopilot" (English, Spanish, Russian); "After the breakup. Return to yourself" and "Melancholia" (12 weeks of skills for hard states, a complement to professional help, not a treatment) are available in Spanish and Russian only for now, so with the English interface only the eating program is listed.
+- Why an account is required to subscribe: the subscription is applied to the user's account so that it works on all of the user's devices (iPhone and Android); the app itself works without an account.
 - There are no promo or gift codes on iOS, no links to external payment, and no countdown discounts on iOS.
 
 NEW SINCE THE PREVIOUS SUBMISSION

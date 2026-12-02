@@ -13,6 +13,7 @@ import '../core/utils/subscription_links.dart';
 import 'custom_button.dart';
 import 'subscription_terms_disclosure.dart';
 import '../theme/app_icons.dart';
+import 'account_required_sheet.dart';
 
 class GoToNewTariffWidget extends StatelessWidget {
   final VoidCallback? onSecondButtonTap;
@@ -102,6 +103,11 @@ mainAxisAlignment: MainAxisAlignment.end,          children: [
 // future PWA/website checkout is meant to work.
 Future<void> _subscribe(BuildContext context,
     {required String productId, required String stripeUrl}) async {
+  // No account yet (anonymous-first app): server verification of the
+  // purchase needs one, so ask for it first, like _subscribeK13 does.
+  final hasAccount = await AccountRequiredSheet.ensure(context,
+      reason: 'account_required_subscription_reason'.tr());
+  if (!hasAccount || !context.mounted) return;
   if (Platform.isAndroid || Platform.isIOS) {
     try {
       if (Platform.isAndroid) {
