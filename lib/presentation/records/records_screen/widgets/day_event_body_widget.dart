@@ -11,6 +11,8 @@ import '../../../../theme/app_style.dart';
 import '../../../../widgets/body_widget.dart';
 import '../../../../widgets/custom_image_view.dart';
 import '../../../../widgets/second_variant_event_card.dart';
+import '../../../../widgets/voice_note_player.dart';
+import '../../../../core/services/voice_note_storage.dart';
 import '../../../../theme/app_icons.dart';
 
 Widget dayEventBodyWidget(DayEventModel dayEventModel, bool isNotFirst) {
@@ -122,7 +124,8 @@ Widget dayEventBodyWidget(DayEventModel dayEventModel, bool isNotFirst) {
                                   (dayEventModel.whatEmotion?.isNotEmpty ?? false)
                                       ? dayEventModel.whatEmotion!.first.localizedName
                                       : '',
-                                  style: _style,
+                                  // Emotion name in neutral semi-transparent black.
+                                  style: _style.copyWith(color: Colors.black.withOpacity(0.7)),
                                 ),
                                 IgnorePointer(
                                   child: SleekCircularSlider(
@@ -262,24 +265,18 @@ Widget dayEventBodyWidget(DayEventModel dayEventModel, bool isNotFirst) {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Visibility(
-                        visible: dayEventModel.pathToAudio != null,
-                        child: SecondVariantEventCard(
-                          content: [
-                            Container(
-                              margin: getMargin(
-                                right: 4,
-                              ),
-                              child: CustomImageView(
-                                svgPath: ImageConstant.imgMicrophone,
-                              ),
-                            ),
-                            Text(
-                              'voice_record'.tr(),
-                              style: _style,
-                            )
-                          ],
-                        ),
+                      Expanded(
+                        child: dayEventModel.pathToAudio != null
+                            ? Padding(
+                                padding: getPadding(right: 12),
+                                child: VoiceNotePlayer(
+                                  key: ValueKey(dayEventModel.pathToAudio),
+                                  storedPath: dayEventModel.pathToAudio!,
+                                  onDelete: () =>
+                                      VoiceNoteStorage.deleteForEvent(dayEventModel),
+                                ),
+                              )
+                            : const SizedBox.shrink(),
                       ),
                       SizedBox(
                         width: 4, height: 8,

@@ -92,7 +92,7 @@ class MiniPlayerBar extends StatelessWidget {
           valueListenable: AppAudioService.instance.state,
           builder: (context, audioState, __) {
             final track = audioState.track;
-            if (track == null || fullscreenOpen || _hiddenForK70()) {
+            if (track == null || track.isLocalFile || fullscreenOpen || _hiddenForK70()) {
               return const SizedBox.shrink();
             }
             // CustomBottomBar's own real height (lib/widgets/custom_bottom_bar.dart):

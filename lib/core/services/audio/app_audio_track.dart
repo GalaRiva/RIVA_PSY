@@ -23,6 +23,12 @@ class AppAudioTrack {
   // network wait (same idea as Spotify preloading the next queued song).
   final String? nextUrl;
 
+  // True for the user's own voice notes: `url` is a path to a local file on
+  // this device (not a remote URL), so playback skips the download cache
+  // and the "first exercise" notice, and the global mini-player bar stays
+  // hidden (the voice note has its own inline player).
+  final bool isLocalFile;
+
   const AppAudioTrack({
     required this.id,
     required this.url,
@@ -31,6 +37,7 @@ class AppAudioTrack {
     this.coverUrl,
     this.coverBuilder,
     this.nextUrl,
+    this.isLocalFile = false,
   });
 
   factory AppAudioTrack.forUrl(String url,

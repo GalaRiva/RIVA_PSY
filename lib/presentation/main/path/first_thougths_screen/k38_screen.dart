@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../widgets/dictation_hint.dart';
+
 import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/widgets/custom_bottom_bar.dart';
@@ -125,6 +127,10 @@ class K38Screen extends GetWidget {
                             ),
                           ),
                         ),
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: DictationHint(),
                       ),
                     ],
                   ),

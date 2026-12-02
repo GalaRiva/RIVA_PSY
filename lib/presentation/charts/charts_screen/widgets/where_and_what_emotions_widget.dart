@@ -258,7 +258,7 @@ class _PlaceCardState extends State<_PlaceCard> {
                       return BarTooltipItem(
                         '$percent%',
                         TextStyle(
-                          color: em.color,
+                          color: Colors.black.withOpacity(0.7),
                           fontWeight: FontWeight.w700,
                           fontSize: getFontSize(10),
                         ),

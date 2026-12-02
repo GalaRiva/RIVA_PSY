@@ -10,6 +10,7 @@ import '../../main/path/what_body_parts_screen/k32_model.dart';
 import 'repository.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
+import '../../../core/services/voice_note_storage.dart';
 
 import '../../../core/models/day_event_model.dart';
 import '../../../core/utils/size_utils.dart';
@@ -302,17 +303,12 @@ class K54Controller extends GetxController {
   }
 
   void _startRecording(BuildContext context) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final path = directory.path + dayEventModel.date!.toIso8601String();
-    if (!directory.existsSync()) {
-      directory.createSync();
-    }
-
     if (await record.hasPermission()) {
+      final rec = await VoiceNoteStorage.newRecording();
       await record.start(
         RecordConfig(encoder: AudioEncoder.aacLc, // by default
           bitRate: 128000, ),
-        path: path + '.m4a',
+        path: rec.fullPath,
       );
     }
     _stopwatch.start();
@@ -323,12 +319,16 @@ class K54Controller extends GetxController {
   }
 
   Future<String?> _stopRecording(BuildContext context) async {
-    await record.stop();
+    final savedPath = await record.stop();
     _stopwatch.stop();
     _stopwatch.reset();
     _timer.cancel();
-    final directory = await getApplicationDocumentsDirectory();
-    dayEventModel.pathToAudio = directory.path + dayEventModel.date!.toIso8601String()+ '.m4a';
+    if (savedPath != null) {
+      dayEventModel.pathToAudio = savedPath.split('/').last;
+    } else {
+      currentState = ButtonState.BeforeRecording;
+    }
     update();
+    return savedPath;
   }
 }

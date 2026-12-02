@@ -52,6 +52,7 @@ Widget afterRecording (BuildContext context) {
                 ),
                 child: Text(
                   'record_keep'.tr(),
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.left,
                   style: AppStyle.txtSFProDisplayLight9Gray800,

@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart' hide AudioSource;
 import 'package:get/get.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:riva_psy/core/models/body_parts_model.dart';
 import 'package:riva_psy/core/models/event_model.dart';
 import 'package:riva_psy/presentation/records/record_edit_screen/widgets/voice_button.dart';
@@ -13,6 +12,7 @@ import 'repository.dart';
 import 'package:record/record.dart';
 
 import '../../../core/models/day_event_model.dart';
+import '../../../core/services/voice_note_storage.dart';
 import '../../../core/utils/size_utils.dart';
 import '../../../widgets/custom_message_box.dart';
 import 'widgets/body_parts_widget.dart';
@@ -34,58 +34,13 @@ class K52Controller extends GetxController {
     firstThoughtsController.text = dayEventModel.firstThoughts ?? '';
   }
 
-  final AudioPlayer _voiceNotePlayer = AudioPlayer();
-  bool isPlayingVoiceNote = false;
-
-  Future<void> toggleVoiceNotePlayback(String path) async {
-    if (isPlayingVoiceNote) {
-      await _voiceNotePlayer.stop();
-      isPlayingVoiceNote = false;
-      update();
-      return;
-    }
-    try {
-      await _voiceNotePlayer.setAudioSource(AudioSource.file(path));
-      isPlayingVoiceNote = true;
-      update();
-      _voiceNotePlayer.playerStateStream.listen((state) {
-        if (state.processingState == ProcessingState.completed) {
-          isPlayingVoiceNote = false;
-          _voiceNotePlayer.seek(Duration.zero);
-          _voiceNotePlayer.pause();
-          update();
-        }
-      });
-      await _voiceNotePlayer.play();
-    } catch (_) {
-      isPlayingVoiceNote = false;
-      update();
-    }
-  }
-
-  // The old "delete" link only nulled the model's reference — the actual
-  // .m4a file stayed behind in app-documents, an unbounded leak for anyone
-  // who deletes/re-records a lot. Removing the file too, best-effort.
+  // The inline VoiceNotePlayer owns playback and asks for deletion through
+  // this method: remove the file and clear the reference (saved on "Save").
   Future<void> deleteVoiceRecording() async {
-    if (isPlayingVoiceNote) {
-      await _voiceNotePlayer.stop();
-      isPlayingVoiceNote = false;
-    }
-    final path = dayEventModel.pathToAudio;
-    if (path != null) {
-      try {
-        final file = File(path);
-        if (await file.exists()) await file.delete();
-      } catch (_) {}
-    }
+    await VoiceNoteStorage.deleteFile(dayEventModel.pathToAudio);
     dayEventModel.pathToAudio = null;
+    currentState = ButtonState.BeforeRecording;
     update();
-  }
-
-  @override
-  void onClose() {
-    _voiceNotePlayer.dispose();
-    super.onClose();
   }
 
   void initDate(DateTime diffrentDate){
@@ -351,18 +306,13 @@ class K52Controller extends GetxController {
   }
 
   void _startRecording(BuildContext context) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final path = directory.path + dayEventModel.date!.toIso8601String();
-    if (!directory.existsSync()) {
-      directory.createSync();
-    }
-
     if (await record.hasPermission()) {
+      final rec = await VoiceNoteStorage.newRecording();
       await record.start(
         RecordConfig(
           encoder: AudioEncoder.aacLc, // by default
           bitRate: 128000,),
-        path: path + '.m4a', // by default
+        path: rec.fullPath,
       );
     }
     _stopwatch.start();
@@ -373,12 +323,22 @@ class K52Controller extends GetxController {
   }
 
   Future<String?> _stopRecording(BuildContext context) async {
-    await record.stop();
+    final savedPath = await record.stop();
     _stopwatch.stop();
     _stopwatch.reset();
     _timer.cancel();
-    final directory = await getApplicationDocumentsDirectory();
-    dayEventModel.pathToAudio = directory.path + dayEventModel.date!.toIso8601String()+ '.m4a';
+    if (savedPath != null) {
+      // Replacing: drop the previous recording's file.
+      final old = dayEventModel.pathToAudio;
+      final newName = savedPath.split('/').last;
+      dayEventModel.pathToAudio = newName;
+      if (old != null && old.split('/').last != newName) {
+        await VoiceNoteStorage.deleteFile(old);
+      }
+    } else {
+      currentState = ButtonState.BeforeRecording;
+    }
     update();
+    return savedPath;
   }
 }

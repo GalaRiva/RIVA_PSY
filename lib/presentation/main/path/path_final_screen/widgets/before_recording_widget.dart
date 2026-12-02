@@ -47,6 +47,7 @@ Widget beforeRecording (BuildContext context) => Container(
               ),
               child: Text(
                 'voice_diary_privacy_note'.tr(),
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.left,
                 style: AppStyle.txtSFProDisplayLight9,

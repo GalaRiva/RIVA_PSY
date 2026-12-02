@@ -72,7 +72,9 @@ class ExerciseContentWidget extends StatelessWidget {
                     dayEvent.whatEmotion![0].localizedName,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.left,
-                    style: AppStyle.txtSFProDisplayLight14Cyan700,
+                    // Emotion name in neutral semi-transparent black, not a color.
+                    style: AppStyle.txtSFProDisplayLight14Cyan700
+                        .copyWith(color: Colors.black.withOpacity(0.7)),
                   ),
                 ),
               ],

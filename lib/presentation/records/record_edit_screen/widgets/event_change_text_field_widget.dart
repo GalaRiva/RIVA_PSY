@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../widgets/dictation_hint.dart';
 
 import '../../../../core/utils/color_constant.dart';
 import '../../../../core/utils/size_utils.dart';
@@ -69,6 +70,7 @@ class EventChangeTextFieldWidget extends StatelessWidget {
               ),
             ),
           ),
+          const DictationHint(),
         ],
       ),
     );

@@ -13,6 +13,7 @@ import 'package:riva_psy/widgets/custom_bottom_bar.dart';
 import 'package:riva_psy/widgets/custom_button.dart';
 
 import 'widgets/voice_button.dart';
+import '../../../../widgets/voice_note_player.dart';
 import 'widgets/exercise_content/controller.dart';
 import 'controller.dart';
 import '../../../../theme/app_colors.dart';
@@ -105,7 +106,20 @@ class K39Screen extends GetWidget {
                              ),
                              Padding(
                                  padding: getPadding(left: 10, right: 10),
-                                 child: GetBuilder(builder: (K39Controller _c) => VoiceButton(currentState: controller.currentState, controller: controller,))),
+                                 child: GetBuilder(builder: (K39Controller _c) => Column(
+                                   crossAxisAlignment: CrossAxisAlignment.start,
+                                   children: [
+                                     VoiceButton(currentState: controller.currentState, controller: controller,),
+                                     if (dayEventModel.pathToAudio != null &&
+                                         controller.currentState == ButtonState.AfterRecording)
+                                       VoiceNotePlayer(
+                                         key: ValueKey(dayEventModel.pathToAudio),
+                                         storedPath: dayEventModel.pathToAudio!,
+                                         margin: getMargin(left: 4, right: 4),
+                                         onDelete: () => controller.deleteVoiceRecording(),
+                                       ),
+                                   ],
+                                 ))),
                              Padding(
                                padding: getPadding(
                                  top: 30,

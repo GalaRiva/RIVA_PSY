@@ -15,7 +15,7 @@ import '../../../../core/utils/image_constant.dart';
 import '../../../../core/utils/size_utils.dart';
 import 'repository.dart';
 import 'widgets/voice_button.dart';
-import 'package:path_provider/path_provider.dart';
+import '../../../../core/services/voice_note_storage.dart';
 
 class K39Controller extends GetxController {
   final DayEventModel dayEventModel;
@@ -81,21 +81,15 @@ class K39Controller extends GetxController {
   }
 
   void _startRecording(K39Controller controller, BuildContext context) async {
-    final directory = await getApplicationDocumentsDirectory();
-    final path = directory.path + dayEventModel.date!.toIso8601String();
-    if (!directory.existsSync()) {
-      directory.createSync();
-    }
-
     bool started = false;
     if (await record.hasPermission()) {
       try {
+        final rec = await VoiceNoteStorage.newRecording();
         await record.start(const RecordConfig(
           encoder: AudioEncoder.aacLc, // by default
           bitRate: 128000,
         ),
-          path: path + '.m4a',
-          // by default
+          path: rec.fullPath,
         );
         started = true;
       } catch (_) {
@@ -123,17 +117,29 @@ class K39Controller extends GetxController {
       K39Controller controller, BuildContext context) async {
     _canPop = true;
     _overlay.remove();
-    await record.stop();
+    final savedPath = await record.stop();
     _stopwatch.stop();
     _stopwatch.reset();
     _timer.cancel();
+    if (savedPath == null) {
+      currentState = ButtonState.BeforeRecording;
+      controller.update();
+      return null;
+    }
     final events = await _repo.getEvent();
     events.removeLast();
-    final directory = await getApplicationDocumentsDirectory();
-    dayEventModel.pathToAudio = directory.path + dayEventModel.date!.toIso8601String()+ '.m4a';
+    dayEventModel.pathToAudio = savedPath.split('/').last;
     events.add(dayEventModel);
     await _repo.updateEvent(events);
     controller.update();
+    return savedPath;
+  }
+
+  /// Called by the inline player after the user confirmed deletion.
+  Future<void> deleteVoiceRecording() async {
+    await VoiceNoteStorage.deleteForEvent(dayEventModel);
+    currentState = ButtonState.BeforeRecording;
+    update();
   }
 
   void deleteAllController() {

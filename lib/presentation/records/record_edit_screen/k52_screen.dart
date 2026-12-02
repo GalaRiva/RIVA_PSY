@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/core/utils/date_extension.dart';
+import 'package:riva_psy/widgets/voice_note_player.dart';
 import 'package:riva_psy/presentation/records/record_edit_screen/widgets/voice_button.dart';
 import '../calendar_add_screen/controller.dart';
 import '../calendar_search_screen/controller.dart';
@@ -624,107 +625,47 @@ class K52Screen extends GetWidget {
                       ),
                       Padding(
                         padding: getPadding(top: 27),
-                        child: Stack(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Visibility(
-                              visible: dayEventModel.pathToAudio != null && controller.currentState ==
-                                  ButtonState.BeforeRecording,
-                              child: SizedBox(
-                                height: getVerticalSize(17),
-                                width: size.width - 100,
-                                child: Row(
-                                  children: [
-                                    SecondVariantEventCard(
-                                      content: [
-                                        Container(
-                                          margin: getMargin(
-                                            right: 4,
-                                          ),
-                                          child: CustomImageView(
-                                            svgPath:
-                                                ImageConstant.imgMicrophone,
-                                          ),
-                                        ),
-                                        Text(
-                                          'voice_record'.tr(),
-                                          style: _style,
-                                        )
-                                      ],
-                                    ),
-                                    Padding(
-                                      padding: getPadding(
-                                        left: 20,
-                                      ),
-                                      child: InkWell(
-                                        onTap: () => controller.toggleVoiceNotePlayback(dayEventModel.pathToAudio!),
-                                        child: Text(
-                                          controller.isPlayingVoiceNote ? 'stop'.tr() : 'play'.tr(),
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.left,
-                                          style: AppStyle
-                                              .txtSFProDisplayLight11Cyan700
-                                              .copyWith(
-                                            letterSpacing: getHorizontalSize(
-                                              0.44,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: getPadding(
-                                        left: 20,
-                                      ),
-                                      child: InkWell(
-                                        onTap: () => controller
-                                            .voiceButtonOnTap(context),
-                                        child: Text(
-                                          'replace'.tr(),
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.left,
-                                          style: AppStyle
-                                              .txtSFProDisplayLight11Cyan700
-                                              .copyWith(
-                                            letterSpacing: getHorizontalSize(
-                                              0.44,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: getPadding(
-                                        left: 20,
-                                      ),
-                                      child: InkWell(
-                                        onTap: () => controller.deleteVoiceRecording(),
-                                        child: Text(
-                                          'delete'.tr(),
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.left,
-                                          style: AppStyle
-                                              .txtSFProDisplayLight11Deeppurple600
-                                              .copyWith(
-                                            letterSpacing: getHorizontalSize(
-                                              0.44,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                            if (dayEventModel.pathToAudio != null &&
+                                controller.currentState !=
+                                    ButtonState.Recording)
+                              Padding(
+                                padding: getPadding(bottom: 8),
+                                child: VoiceNotePlayer(
+                                  key: ValueKey(dayEventModel.pathToAudio),
+                                  storedPath: dayEventModel.pathToAudio!,
+                                  onDelete: () =>
+                                      controller.deleteVoiceRecording(),
                                 ),
                               ),
-                            ),
-                            Visibility(
-                              visible: controller.currentState ==
-                                  ButtonState.Recording || controller.currentState ==
-                                  ButtonState.AfterRecording,
-                              child: VoiceButton(
+                            if (dayEventModel.pathToAudio != null &&
+                                controller.currentState ==
+                                    ButtonState.BeforeRecording)
+                              InkWell(
+                                onTap: () => controller.voiceButtonOnTap(context),
+                                child: Padding(
+                                  padding: getPadding(top: 4, bottom: 4),
+                                  child: Text(
+                                    'replace'.tr(),
+                                    style: AppStyle
+                                        .txtSFProDisplayLight11Cyan700
+                                        .copyWith(
+                                      letterSpacing: getHorizontalSize(0.44),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            // Also shown when the recording was deleted, so a
+                            // new one can be made right away.
+                            if (controller.currentState !=
+                                    ButtonState.BeforeRecording ||
+                                dayEventModel.pathToAudio == null)
+                              VoiceButton(
                                 controller: controller,
                                 currentState: controller.currentState,
                               ),
-                            ),
                           ],
                         ),
                       ),

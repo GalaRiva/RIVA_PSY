@@ -50,8 +50,8 @@ class AppAudioState {
 
 // The one shared player for all "content" audio in the app (negative
 // emotions, guided journals, Проекция Я, meditations, relax dialog, ...) —
-// deliberately NOT used for voice-note recording/playback
-// (record_edit_screen), which is a separate concern. Created lazily on
+// also used for playing back the user's own voice notes (isLocalFile
+// tracks; recording itself stays separate). Created lazily on
 // first use, not at app startup, so it costs nothing until something
 // actually plays.
 //
@@ -156,8 +156,9 @@ class AppAudioService {
       await player.play();
       return;
     }
-    // First exercise ever -> one-time heads-up (see ExerciseNotice).
-    unawaited(ExerciseNotice.maybeShow());
+    // First exercise ever -> one-time heads-up (see ExerciseNotice). Not for
+    // the user's own voice notes: those aren't exercises.
+    if (!track.isLocalFile) unawaited(ExerciseNotice.maybeShow());
     state.value = AppAudioState(track: track, playing: false, position: initialPosition ?? Duration.zero);
     // Tags the platform audio source with a MediaItem — this is what
     // just_audio_background reads to populate the lock-screen/notification
@@ -169,12 +170,12 @@ class AppAudioService {
       album: 'RIVA PSY',
       artUri: await _artUriFor(track),
     );
-    final source = DataSourceService.dataSourceIsRemote()
+    final source = (!track.isLocalFile && DataSourceService.dataSourceIsRemote())
         ? await AudioCacheManager.sourceFor(track.url, tag: mediaItem)
         : AudioSource.file(track.url, tag: mediaItem);
     await player.setAudioSource(source, initialPosition: initialPosition ?? Duration.zero);
     await player.play();
-    if (track.nextUrl != null && DataSourceService.dataSourceIsRemote()) {
+    if (!track.isLocalFile && track.nextUrl != null && DataSourceService.dataSourceIsRemote()) {
       unawaited(AudioCacheManager.prefetch(track.nextUrl!));
     }
   }
