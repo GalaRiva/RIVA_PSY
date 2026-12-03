@@ -1,6 +1,7 @@
 {
  "id": "depression_support",
  "order": 4,
+ "glass_dark": true,
  "languages": [
   "ru",
   "es"
@@ -130,6 +131,7 @@
  "weekly": [
   {
    "id": "mood",
+   "short": {"ru": "Настроение", "es": "Estado de ánimo"},
    "label": {
     "ru": "Настроение на этой неделе, 0-10",
     "es": "Estado de ánimo esta semana, 0-10"
@@ -144,6 +146,7 @@
   },
   {
    "id": "interest",
+   "short": {"ru": "Интерес и удовольствие", "es": "Interés y disfrute"},
    "label": {
     "ru": "Интерес и удовольствие от дел на этой неделе, 0-10",
     "es": "Interés y disfrute de las cosas esta semana, 0-10"
@@ -158,6 +161,7 @@
   },
   {
    "id": "energy",
+   "short": {"ru": "Энергия", "es": "Energía"},
    "label": {
     "ru": "Энергия на этой неделе, 0-10",
     "es": "Energía esta semana, 0-10"
@@ -172,6 +176,7 @@
   },
   {
    "id": "sleep",
+   "short": {"ru": "Удавалось выспаться", "es": "He logrado dormir"},
    "label": {
     "ru": "Насколько удавалось выспаться, 0-10",
     "es": "Cuánto has logrado dormir, 0-10"

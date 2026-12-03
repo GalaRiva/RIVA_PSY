@@ -1,6 +1,6 @@
 {
  "id": "eating_no_autopilot",
- "order": 1,
+ "order": 5,
  "languages": [
   "ru",
   "en",
@@ -1518,6 +1518,7 @@
  "weekly": [
   {
    "id": "distress",
+   "short": {"ru": "Тяжесть вокруг еды", "en": "Difficulty around food", "es": "Dificultad con la comida"},
    "label": {
     "ru": "Насколько тяжело мне было вокруг еды на этой неделе?",
     "en": "How hard was it around food this week?",
@@ -1534,6 +1535,7 @@
   },
   {
    "id": "control",
+   "short": {"ru": "Потеря контроля", "en": "Loss of control", "es": "Pérdida de control"},
    "label": {
     "ru": "Как часто было ощущение потери контроля?",
     "en": "How often did you feel a loss of control?",
@@ -1550,6 +1552,7 @@
   },
   {
    "id": "pause",
+   "short": {"ru": "Удавалось сделать паузу", "en": "Managed to pause", "es": "Logré hacer una pausa"},
    "label": {
     "ru": "Насколько удавалось сделать паузу?",
     "en": "How well were you able to pause?",

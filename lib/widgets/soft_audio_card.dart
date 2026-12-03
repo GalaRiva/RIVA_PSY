@@ -21,12 +21,16 @@ class SoftAudioCard extends StatefulWidget {
   final Duration maxDuration;
   final VoidCallback? onNaturalCompletion;
 
+  /// Space under the card (a list of cards); 0 when the caller frames it.
+  final double? bottomGap;
+
   const SoftAudioCard({
     Key? key,
     required this.text,
     required this.track,
     required this.maxDuration,
     this.onNaturalCompletion,
+    this.bottomGap,
   }) : super(key: key);
 
   /// "1:35" — minutes without a leading zero, seconds with one.
@@ -112,7 +116,7 @@ class _SoftAudioCardState extends State<SoftAudioCard> {
           duration: const Duration(milliseconds: 300),
           opacity: dimmed ? 0.8 : 1.0,
           child: Padding(
-            padding: EdgeInsets.only(bottom: getVerticalSize(12)),
+            padding: EdgeInsets.only(bottom: widget.bottomGap ?? getVerticalSize(12)),
             child: Semantics(
               button: true,
               label: widget.text,

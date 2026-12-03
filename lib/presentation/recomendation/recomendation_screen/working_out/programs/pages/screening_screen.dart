@@ -25,6 +25,8 @@ class ScreeningScreen extends StatefulWidget {
 }
 
 class _ScreeningScreenState extends State<ScreeningScreen> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
   final Map<String, bool?> _answers = {};
   bool _showSpecialist = false;
 
@@ -51,24 +53,25 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _buildBody(context));
+  Widget build(BuildContext context) =>
+      courseShell(_d, widget.course.cover, CourseTextScale(child: _buildBody(context)));
 
   Widget _buildBody(BuildContext context) {
-    final body = AppStyle.txtSFProDisplayLight16.copyWith(color: ColorConstant.gray800, height: 1.5);
+    final body = AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d), height: 1.5);
     if (_showSpecialist) {
       return Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: courseBg(_d),
         body: SafeArea(
           child: Padding(
             padding: getPadding(left: 20, right: 20, top: 16, bottom: 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(widget.course.specialistTitle ?? 'course_specialist_title'.tr(), style: AppStyle.txtH1),
+                Text(widget.course.specialistTitle ?? 'course_specialist_title'.tr(), style: AppStyle.txtH1.copyWith(color: courseText(_d))),
                 SizedBox(height: getVerticalSize(14)),
                 Text(widget.course.specialistBody ?? 'course_specialist_body'.tr(), style: body),
                 SizedBox(height: getVerticalSize(10)),
-                const HelplineLink(),
+                HelplineLink(color: courseMuted(_d)),
                 const Spacer(),
                 CustomButton(
                   height: getVerticalSize(48),
@@ -82,7 +85,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
                   child: Text('back'.tr(),
-                      style: courseBody().copyWith(color: ColorConstant.gray800)),
+                      style: courseBody().copyWith(color: courseText(_d))),
                 ),
               ],
             ),
@@ -94,7 +97,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
     final total = widget.course.screening.length;
     final answered = widget.course.screening.where((q) => _answers[q.id] != null).length;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: courseBg(_d),
       body: Column(
         children: [
           // Cover header: the course artwork fading into the page, with the
@@ -108,7 +111,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                 if (cover != null)
                   Image.asset(cover, fit: BoxFit.cover)
                 else
-                  Container(color: ColorConstant.cyan700.withOpacity(0.6)),
+                  Container(color: courseAccent(_d).withOpacity(0.6)),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -117,7 +120,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                       colors: [
                         Colors.black.withOpacity(0.35),
                         Colors.black.withOpacity(0.05),
-                        AppColors.background,
+                        courseBg(_d),
                       ],
                       stops: const [0.0, 0.5, 1.0],
                     ),
@@ -155,7 +158,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
               padding: getPadding(left: 20, right: 20, top: 0, bottom: 8),
               children: [
                 Text('course_screen_title'.tr(),
-                    style: AppStyle.txtH1.copyWith(fontSize: getFontSize(26), height: 1.2)),
+                    style: AppStyle.txtH1.copyWith(color: courseText(_d), fontSize: getFontSize(26), height: 1.2)),
                 SizedBox(height: getVerticalSize(8)),
                 Text('course_screen_intro'.tr(), style: body),
                 SizedBox(height: getVerticalSize(18)),
@@ -174,7 +177,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
                     Padding(
                       padding: getPadding(bottom: 8),
                       child: Text('$answered / $total',
-                          style: courseCaption().copyWith(color: ColorConstant.gray500)),
+                          style: courseCaption().copyWith(color: courseMuted(_d))),
                     ),
                   CustomButton(
                     height: getVerticalSize(50),
@@ -202,12 +205,12 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
         width: double.infinity,
         padding: getPadding(left: 16, top: 14, right: 16, bottom: 14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: courseSurface(_d),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-              color: ColorConstant.cyan700.withOpacity(answer == null ? 0.16 : 0.4)),
+              color: courseAccent(_d).withOpacity(answer == null ? 0.16 : 0.4)),
           boxShadow: [
-            BoxShadow(color: ColorConstant.cyan700.withOpacity(0.06), blurRadius: 14, offset: const Offset(0, 5)),
+            BoxShadow(color: courseAccent(_d).withOpacity(0.06), blurRadius: 14, offset: const Offset(0, 5)),
           ],
         ),
         child: Column(
@@ -215,7 +218,7 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
           children: [
             Text('$index / $total',
                 style: courseCaption()
-                    .copyWith(color: ColorConstant.cyan700, letterSpacing: 0.6)),
+                    .copyWith(color: courseAccent(_d), letterSpacing: 0.6)),
             SizedBox(height: getVerticalSize(6)),
             Text(q.q, style: body.copyWith(height: 1.45)),
             SizedBox(height: getVerticalSize(12)),
@@ -246,16 +249,16 @@ class _ScreeningScreenState extends State<ScreeningScreen> {
           height: getVerticalSize(42),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? ColorConstant.cyan700.withOpacity(0.14) : Colors.transparent,
+            color: selected ? courseAccent(_d).withOpacity(0.14) : Colors.transparent,
             borderRadius: BorderRadius.circular(21),
             border: Border.all(
-                color: selected ? ColorConstant.cyan700 : ColorConstant.cyan700.withOpacity(0.25),
+                color: selected ? courseAccent(_d) : courseAccent(_d).withOpacity(0.25),
                 width: selected ? 1.5 : 1),
           ),
           child: Text(
             (yes ? 'course_yes' : 'course_no').tr(),
             style: AppStyle.txtSFProDisplayLight16.copyWith(
-              color: selected ? ColorConstant.cyan700 : ColorConstant.gray800,
+              color: selected ? courseAccent(_d) : courseText(_d),
               fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
             ),
           ),

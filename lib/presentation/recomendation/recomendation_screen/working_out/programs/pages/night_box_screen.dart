@@ -235,6 +235,7 @@ class _NightBoxScreenState extends State<NightBoxScreen> {
                     onSubmitted: (_) => _add(),
                     decoration: InputDecoration(
                       hintText: 'course_night_hint'.tr(),
+                      hintMaxLines: 2,
                       hintStyle: const TextStyle(color: Colors.white38),
                       filled: true,
                       fillColor: Colors.white.withOpacity(0.07),

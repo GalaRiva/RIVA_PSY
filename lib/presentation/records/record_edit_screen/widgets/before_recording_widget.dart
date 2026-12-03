@@ -29,9 +29,9 @@ Widget beforeRecording (BuildContext context) => Container(
           svgPath: ImageConstant.imgMicrophone,
         ),
       ),
-      Padding(
+      Expanded(child: Padding(
         padding: getPadding(
-          left: 38,
+          left: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,22 +49,18 @@ Widget beforeRecording (BuildContext context) => Container(
               ),
               child: Text(
                 'create_voice_record'.tr(),
-                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.left,
                 style: AppStyle.txtSFProDisplayLight9,
               ),
             ),
             Text(
               'record_keep'.tr(),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.left,
               style: AppStyle.txtSFProDisplayLight9,
             ),
           ],
         ),
-      ),
-      Spacer(),
+      )),
       CustomImageView(
         svgPath: ImageConstant.imgVector46,
         height: getVerticalSize(

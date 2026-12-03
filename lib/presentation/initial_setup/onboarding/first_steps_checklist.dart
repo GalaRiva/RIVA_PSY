@@ -9,7 +9,7 @@ import '../../main/path/path_final_screen/repository.dart';
 import 'onboarding_concern.dart';
 import 'onboarding_flow.dart';
 
-// "Первые шаги": three small, real milestones shown on the home screen for
+// "Первые шаги": three small, real milestones shown on the home screen
 // after the new onboarding — note a state, do a practice,
 // write a journal entry. Only for installs that went through the new
 // onboarding (OnboardingPrefs.startedAt != null), never for existing users.
@@ -21,11 +21,7 @@ class FirstStepsChecklist extends StatefulWidget {
   /// owns the slider value).
   final VoidCallback onNoteState;
 
-  /// Home screen: one quiet line ("Первые шаги, 1 из 3") that opens the
-  /// practices hub, where the full list lives. Otherwise the full block
-  /// ("Начните здесь") with the three steps.
-  final bool compact;
-  const FirstStepsChecklist({Key? key, required this.onNoteState, this.compact = false}) : super(key: key);
+  const FirstStepsChecklist({Key? key, required this.onNoteState}) : super(key: key);
 
   @override
   State<FirstStepsChecklist> createState() => _FirstStepsChecklistState();
@@ -116,11 +112,11 @@ class _FirstStepsChecklistState extends State<FirstStepsChecklist> with WidgetsB
     if (done == null) return const SizedBox.shrink();
     final steps = ['onb_steps_step1', 'onb_steps_step2', 'onb_steps_step3'];
     final count = done.where((d) => d).length;
-    return widget.compact ? _compactLine(context, done, steps, count) : _block(context, done, steps, count);
+    return _line(context, done, steps, count);
   }
 
-  // Home: one soft violet line instead of a three-row block.
-  Widget _compactLine(BuildContext context, List<bool> done, List<String> steps, int count) {
+  // One soft violet line, "Первые шаги, 1 из 3"; a tap opens the next step.
+  Widget _line(BuildContext context, List<bool> done, List<String> steps, int count) {
     final next = done.indexWhere((d) => !d);
     return Padding(
       padding: getPadding(top: 8, bottom: 16),
@@ -130,10 +126,7 @@ class _FirstStepsChecklistState extends State<FirstStepsChecklist> with WidgetsB
         excludeSemantics: true,
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: () {
-            AppRoutes.currentRoute = AppRoutes.recommendations;
-            Navigator.pushNamed(context, AppRoutes.recommendations);
-          },
+          onTap: next >= 0 ? () => _open(next) : null,
           child: Container(
             width: double.infinity,
             padding: getPadding(left: 12, top: 10, right: 12, bottom: 10),
@@ -172,90 +165,6 @@ class _FirstStepsChecklistState extends State<FirstStepsChecklist> with WidgetsB
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  // Practices hub, "Начните здесь": the three steps with a small picture.
-  Widget _block(BuildContext context, List<bool> done, List<String> steps, int count) {
-    return Container(
-      width: double.infinity,
-      margin: getMargin(bottom: 14),
-      padding: getPadding(left: 14, top: 12, right: 12, bottom: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text('hub_start'.tr(),
-                    style: AppStyle.txtSFProDisplayRegular11.copyWith(
-                        fontSize: getFontSize(15), fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
-              ),
-              Text('$count/3',
-                  style: AppStyle.txtSFProDisplayRegular11
-                      .copyWith(fontSize: getFontSize(13), color: AppColors.primary)),
-            ],
-          ),
-          SizedBox(height: getVerticalSize(4)),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    for (var i = 0; i < steps.length; i++)
-                      Semantics(
-                        button: !done[i],
-                        label: '${steps[i].tr()}${done[i] ? ', ${'onb_steps_done'.tr()}' : ''}',
-                        excludeSemantics: true,
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: done[i] ? null : () => _open(i),
-                          child: Padding(
-                            padding: getPadding(top: 9, bottom: 9, right: 4),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  done[i] ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                                  size: getSize(22),
-                                  color: AppColors.primary.withOpacity(done[i] ? 1 : 0.7),
-                                ),
-                                SizedBox(width: getHorizontalSize(10)),
-                                Expanded(
-                                  child: Text(
-                                    steps[i].tr(),
-                                    style: AppStyle.txtSFProDisplayLight16.copyWith(
-                                      fontSize: getFontSize(14),
-                                      color: done[i] ? AppColors.textSecondary : AppColors.textPrimary,
-                                      decoration: done[i] ? TextDecoration.lineThrough : null,
-                                    ),
-                                  ),
-                                ),
-                                if (!done[i])
-                                  Icon(Icons.chevron_right_rounded, size: getSize(20), color: AppColors.primary),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              SizedBox(width: getHorizontalSize(8)),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.asset('assets/images/hub/star_02.jpg',
-                    width: getSize(64), height: getSize(100), fit: BoxFit.cover),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

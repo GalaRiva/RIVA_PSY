@@ -14,6 +14,7 @@ import 'package:riva_psy/presentation/recomendation/recomendation_screen/working
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/widgets/daily_thought_card.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/pages/course_step_screen.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/pages/screening_screen.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/pages/course_insights_screen.dart';
 
 // The Programs screens must lay out without overflowing, in every language
 // they are offered in, at the normal font and at the largest size the app allows
@@ -127,6 +128,20 @@ void main() {
     expect(e, isNull, reason: '$where $hint');
   }
 
+  // A dark glass course is not a night screen: the "can't fall asleep" advice
+  // must appear only on the night step.
+  testWidgets('sleep advice only on the night step', (tester) async {
+    final glass = await prepared(tester, 'depression_support', 'ru');
+    final i = glass.steps.indexWhere((x) => x.id == 'w8');
+    await show(tester, (x) => CourseStepScreen(course: x, step: x.steps[i], index: i), glass, 'ru', 1.0);
+    expect(find.textContaining('Если не получается уснуть'), findsNothing);
+    final c = await prepared(tester, 'return_to_self', 'ru');
+    final n = c.steps.indexWhere((x) => x.night);
+    await show(tester, (x) => CourseStepScreen(course: x, step: x.steps[n], index: n), c, 'ru', 1.0);
+    expect(find.textContaining('Если не получается уснуть'), findsOneWidget);
+  });
+
+
   const combos = [
     ['eating_no_autopilot', 'ru'],
     ['eating_no_autopilot', 'en'],
@@ -172,6 +187,17 @@ void main() {
         final c = await prepared(tester, spec[0], spec[1], screened: false);
         await show(tester, (c) => ScreeningScreen(course: c), c, spec[1], scale);
         noOverflow(tester);
+      });
+    }
+
+    for (final spec in combos) {
+      testWidgets('dynamics: ${spec[0]}/${spec[1]} at x$scale does not overflow', (tester) async {
+        final c = await prepared(tester, spec[0], spec[1]);
+        await show(tester, (c) => CourseInsightsScreen(course: c), c, spec[1], scale);
+        noOverflow(tester);
+        await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -900));
+        await tester.pump(const Duration(milliseconds: 200));
+        noOverflow(tester, 'scrolled');
       });
     }
 

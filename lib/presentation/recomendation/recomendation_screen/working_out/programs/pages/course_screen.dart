@@ -1,3 +1,4 @@
+import 'package:riva_psy/widgets/fit_words_text.dart';
 import 'dart:io' show Platform;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -20,6 +21,7 @@ import '../widgets/course_sheets.dart';
 import '../widgets/course_ui.dart';
 import '../widgets/course_basis.dart';
 import '../widgets/course_about.dart';
+import '../widgets/course_page_parts.dart';
 import '../widgets/daily_thought_card.dart';
 import 'course_audio_player.dart';
 import 'course_insights_screen.dart';
@@ -43,6 +45,14 @@ class CourseScreen extends StatefulWidget {
 }
 
 class _CourseScreenState extends State<CourseScreen> {
+  // A dark glass course (see CourseBackdrop) swaps the light palette.
+  bool get _g => widget.course.glass;
+  Color get _ink => _g ? Colors.white : AppColors.textPrimary;
+  Color get _accent => _g ? kNightAccent : AppColors.primary;
+  Color get _tint => _g ? Colors.white.withOpacity(0.10) : AppColors.primaryLight;
+  Color get _line => _g ? Colors.white.withOpacity(0.14) : AppColors.divider;
+  Color get _surface => _g ? Colors.white.withOpacity(0.08) : AppColors.surface;
+
   CourseProgress? _progress;
   // Android-only tip about the app-icon shortcut, dismissible for good.
   bool _showShortcutHint = false;
@@ -237,22 +247,25 @@ class _CourseScreenState extends State<CourseScreen> {
   String _label(CourseStep step) => step.number == null ? step.title : '${step.number}. ${step.title}';
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _buildBody(context));
+  Widget build(BuildContext context) => CourseTextScale(
+      child: _g
+          ? CourseBackdrop(
+              asset: widget.course.cover, blur: widget.course.softBackdrop, child: Builder(builder: _buildBody))
+          : _buildBody(context));
 
   Widget _buildBody(BuildContext context) {
     final p = _progress;
     if (p == null || (!p.screened && _c.screening.isNotEmpty)) {
       return Scaffold(
-        backgroundColor: AppColors.background,
-        body: const CourseSkeleton(),
+        backgroundColor: _g ? Colors.transparent : AppColors.background,
+        body: CourseSkeleton(dark: _g),
       );
     }
-    final body = AppStyle.txtSFProDisplayLight16.copyWith(color: courseSoft(false), height: 1.55);
-    final small = courseCaption().copyWith(color: courseMuted(false), height: 1.45);
+    final small = courseCaption().copyWith(color: courseMuted(_g), height: 1.45);
     final nextIdx = _nextIndex();
     final urge = urgeTool(_c);
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: _g ? Colors.transparent : AppColors.background,
       // The program lives inside Рекомендации, but the course is a pushed
       // page: the app's bottom menu is shown here so there is always a way
       // to another section or the home screen.
@@ -266,6 +279,7 @@ class _CourseScreenState extends State<CourseScreen> {
           children: [
             CoverHeader(
               coverAsset: _c.cover,
+              plain: _c.softBackdrop,
               height: 214,
               leftScrim: true,
               onBack: () => Navigator.pop(context),
@@ -303,12 +317,12 @@ class _CourseScreenState extends State<CourseScreen> {
                 alignment: Alignment.centerLeft,
                 // Just the (short) name, larger but still light (not bolder).
                 // The full name is at the top of the "about" panel.
-                child: Text(_c.cardTitle,
+                child: WholeWords(child: Text(_c.cardTitle,
                     style: AppStyle.txtH1.copyWith(
                         color: Colors.white,
                         fontSize: getFontSize(30),
                         fontWeight: FontWeight.w300,
-                        height: 1.14)),
+                        height: 1.14))),
               ),
             ),
             Padding(
@@ -316,112 +330,42 @@ class _CourseScreenState extends State<CourseScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(_c.intro, maxLines: 2, overflow: TextOverflow.ellipsis, style: body),
-                  GestureDetector(
-                    onTap: _openInfo,
-                    behavior: HitTestBehavior.opaque,
-                    child: Padding(
-                      padding: getPadding(top: 6, bottom: 4),
-                      child: Text('course_read_more'.tr(),
-                          style: courseBody()
-                              .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
-                    ),
-                  ),
-                  if (_c.helpBlock) ...[
-                    SizedBox(height: getVerticalSize(14)),
-                    _helpBlock(urge),
-                  ],
                   if (_c.introAudioDocId != null) ...[
-                    SizedBox(height: getVerticalSize(14)),
                     CourseAudioPlayer(
                         docId: _c.introAudioDocId, listened: false, onListened: () {}, showMark: false),
+                    SizedBox(height: getVerticalSize(14)),
                   ],
-                  SizedBox(height: getVerticalSize(18)),
                   _todayCard(p),
-                  if (_c.dailyThought) ...[
-                    SizedBox(height: getVerticalSize(16)),
-                    const DailyThoughtCard(),
-                  ],
-                  SizedBox(height: getVerticalSize(34)),
-                  SectionLabel('course_my_tools'.tr()),
-                  SizedBox(height: getVerticalSize(12)),
-                  SizedBox(
-                    // Grows with the system font (capped at 1.3 like the rest of the
-                    // page), so a three-line tool name never overflows its card.
-                    height: getVerticalSize(130) +
-                        (MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.3) - 1.0) * getVerticalSize(90),
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      clipBehavior: Clip.none,
-                      itemCount: _c.tools.length,
-                      separatorBuilder: (_, __) => SizedBox(width: getHorizontalSize(10)),
-                      itemBuilder: (_, i) => _toolCard(_c.tools[i]),
-                    ),
+                  SizedBox(height: getVerticalSize(14)),
+                  _capsules(urge),
+                  // The numbered path first, then the support blocks as pictures.
+                  for (final g in [..._c.groups.where((g) => g.numbered), ..._c.groups.where((g) => !g.numbered)])
+                    ..._groupSection(g, p, small, nextIdx),
+                  SizedBox(height: getVerticalSize(28)),
+                  _row(
+                    icon: Icons.show_chart_rounded,
+                    title: 'course_dynamics'.tr(),
+                    subtitle: '',
+                    onTap: () => Navigator.push(
+                        context, MaterialPageRoute(builder: (_) => CourseInsightsScreen(course: _c))),
                   ),
-                  if (_showShortcutHint && _c.tools.any((t) => t.id == 'contact'))
-                    Padding(
-                      padding: getPadding(top: 12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(Icons.touch_app_rounded, size: getSize(16), color: courseMuted(false)),
-                          SizedBox(width: getHorizontalSize(8)),
-                          Expanded(
-                            child: Text('course_shortcut_hint'.tr(),
-                                style: courseCaption()
-                                    .copyWith(color: courseMuted(false), height: 1.45)),
-                          ),
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () async {
-                              final prefs = await SharedPreferences.getInstance();
-                              await prefs.setBool('shortcut_hint_dismissed_v1', true);
-                              if (mounted) setState(() => _showShortcutHint = false);
-                            },
-                            child: Padding(
-                              padding: getPadding(left: 8, top: 0, bottom: 4),
-                              child: Icon(Icons.close_rounded, size: getSize(16), color: courseMuted(false)),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  SizedBox(height: getVerticalSize(22)),
-                  SoftCard(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        _row(
-                          icon: Icons.show_chart_rounded,
-                          title: 'course_dynamics'.tr(),
-                          subtitle: 'course_dynamics_sub'.tr(),
-                          onTap: () => Navigator.push(
-                              context, MaterialPageRoute(builder: (_) => CourseInsightsScreen(course: _c))),
-                        ),
-                        Divider(height: 1, color: AppColors.divider, indent: getHorizontalSize(64)),
-                        _row(
-                          icon: Icons.bookmark_border_rounded,
-                          title: 'course_my_library'.tr(),
-                          subtitle: '',
-                          onTap: () => Navigator.push(
-                              context, MaterialPageRoute(builder: (_) => CourseLibraryScreen(course: _c))),
-                        ),
-                      ],
-                    ),
+                  _row(
+                    icon: Icons.bookmark_border_rounded,
+                    title: 'course_my_library'.tr(),
+                    subtitle: '',
+                    onTap: () => Navigator.push(
+                        context, MaterialPageRoute(builder: (_) => CourseLibraryScreen(course: _c))),
                   ),
-                  for (final g in _c.groups) ..._groupSection(g, p, small, nextIdx),
-                  if (_c.freeNote.isNotEmpty && !_isOrion)
-                    Padding(padding: getPadding(top: 10), child: Text(_c.freeNote, style: small)),
                   // The long "not a diagnosis / helplines / sources" text lives in the
                   // panel that slides down from the top; this is just the way to it.
-                  Center(
-                    child: TextButton.icon(
-                      onPressed: _openInfo,
-                      icon: Icon(Icons.info_outline_rounded, size: getSize(16), color: courseMuted(false)),
-                      label: Text('course_important'.tr(),
-                          style: courseBody().copyWith(color: courseMuted(false))),
-                    ),
+                  _row(
+                    icon: Icons.info_outline_rounded,
+                    title: 'course_important'.tr(),
+                    subtitle: '',
+                    onTap: _openInfo,
                   ),
+                  if (_c.freeNote.isNotEmpty && !_isOrion)
+                    Padding(padding: getPadding(top: 12), child: Text(_c.freeNote, style: small)),
                   // Room for the floating "urge" button above the bottom menu.
                   SizedBox(height: getVerticalSize(70)),
                 ],
@@ -454,6 +398,78 @@ class _CourseScreenState extends State<CourseScreen> {
     );
   }
 
+  // "Сейчас тяжело", "Инструменты" and (where the course has it) "На каждый
+  // день": quiet capsules; what they hold opens in a floating sheet.
+  Widget _capsules(CourseTool? urge) {
+    final calm = _c.calmStepId == null ? -1 : _c.steps.indexWhere((x) => x.id == _c.calmStepId);
+    final VoidCallback? hard = _c.helpBlock
+        ? () => showCourseSheet(context, image: _c.cover, dark: _g, builder: (_) => _helpBlock(urge))
+        : (calm >= 0 ? () => _openStep(calm) : null);
+    final capsules = <Widget>[
+      if (hard != null)
+        CourseCapsule(icon: Icons.favorite_border_rounded, label: 'course_capsule_hard'.tr(), onTap: hard, dark: _g),
+      if (_c.tools.isNotEmpty)
+        CourseCapsule(icon: Icons.handyman_outlined, label: 'course_capsule_tools'.tr(), onTap: _openTools, dark: _g),
+    ];
+    return Column(
+      children: [
+        if (capsules.isNotEmpty)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < capsules.length; i++) ...[
+                  if (i > 0) SizedBox(width: getHorizontalSize(10)),
+                  Expanded(child: capsules[i]),
+                ],
+              ],
+            ),
+          ),
+        if (_c.dailyThought) ...[
+          SizedBox(height: getVerticalSize(10)),
+          SizedBox(
+            width: double.infinity,
+            child: CourseCapsule(
+              icon: Icons.edit_note_rounded,
+              label: 'course_chip_daily'.tr(),
+              dark: _g,
+              onTap: () => showCourseSheet(context,
+                  image: _c.cover, dark: _g, builder: (_) => const DailyThoughtCard()),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  void _openTools() {
+    showCourseSheet(
+      context,
+      image: _c.cover,
+      title: 'course_my_tools'.tr(),
+      dark: _g,
+      builder: (_) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final t in _c.tools)
+            _row(
+              icon: _toolIcon(t.id),
+              title: t.title,
+              subtitle: t.subtitle,
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => SituationToolScreen(course: _c, tool: t))),
+            ),
+          if (_showShortcutHint && _c.tools.any((t) => t.id == 'contact'))
+            Padding(
+              padding: getPadding(top: 14),
+              child: Text('course_shortcut_hint'.tr(),
+                  style: courseCaption().copyWith(color: courseMuted(_g), height: 1.45)),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _row({required IconData icon, required String title, required String subtitle, required VoidCallback onTap}) {
     return InkWell(
       onTap: onTap,
@@ -465,8 +481,8 @@ class _CourseScreenState extends State<CourseScreen> {
             Container(
               width: getSize(34),
               height: getSize(34),
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primaryLight),
-              child: Icon(icon, size: getSize(18), color: AppColors.primary),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: _tint),
+              child: Icon(icon, size: getSize(18), color: _accent),
             ),
             SizedBox(width: getHorizontalSize(14)),
             Expanded(
@@ -475,49 +491,22 @@ class _CourseScreenState extends State<CourseScreen> {
                 children: [
                   Text(title,
                       style: AppStyle.txtSFProDisplayLight16
-                          .copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
+                          .copyWith(color: _ink, fontWeight: FontWeight.w600)),
                   if (subtitle.isNotEmpty)
                     Text(subtitle,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: courseCaption().copyWith(color: courseMuted(false))),
+                        style: courseCaption().copyWith(color: courseMuted(_g))),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: courseMuted(false)),
+            Icon(Icons.chevron_right_rounded, color: courseMuted(_g)),
           ],
         ),
       ),
     );
   }
 
-  Widget _toolCard(CourseTool t) {
-    return SizedBox(
-      width: getHorizontalSize(156),
-      child: SoftCard(
-        padding: getPadding(left: 14, top: 14, right: 12, bottom: 12),
-        onTap: () => Navigator.push(
-            context, MaterialPageRoute(builder: (_) => SituationToolScreen(course: _c, tool: t))),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Container(
-              width: getSize(34),
-              height: getSize(34),
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primaryLight),
-              child: Icon(_toolIcon(t.id), size: getSize(18), color: AppColors.primary),
-            ),
-            Text(t.title,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: courseBody()
-                    .copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600, height: 1.25)),
-          ],
-        ),
-      ),
-    );
-  }
 
   // "Today": the one thing to do now. A large card of its own — the step's
   // artwork behind, its number, its name, one line on what it is, and a big
@@ -529,9 +518,9 @@ class _CourseScreenState extends State<CourseScreen> {
       return Container(
         width: double.infinity,
         padding: getPadding(left: 18, top: 18, right: 18, bottom: 16),
-        decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(24)),
+        decoration: BoxDecoration(color: _tint, borderRadius: BorderRadius.circular(24)),
         child: Text('course_all_done'.tr(),
-            style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textPrimary, height: 1.5)),
+            style: AppStyle.txtSFProDisplayLight16.copyWith(color: _ink, height: 1.5)),
       );
     }
     final step = _c.steps[next];
@@ -545,7 +534,7 @@ class _CourseScreenState extends State<CourseScreen> {
       borderRadius: BorderRadius.circular(28),
       child: Container(
         width: double.infinity,
-        constraints: BoxConstraints(minHeight: getVerticalSize(290)),
+        constraints: BoxConstraints(minHeight: getVerticalSize(220)),
         decoration: BoxDecoration(
           color: const Color(0xFF16302C),
           boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.14), blurRadius: 18, offset: const Offset(0, 8))],
@@ -583,16 +572,9 @@ class _CourseScreenState extends State<CourseScreen> {
                             .copyWith(color: white, letterSpacing: 1.2, fontWeight: FontWeight.w600)),
                   ),
                   SizedBox(height: getVerticalSize(48)),
-                  Text(step.title,
+                  WholeWords(child: Text(step.title,
                       style: AppStyle.txtH1.copyWith(
-                          color: white, fontSize: getFontSize(26), fontWeight: FontWeight.w300, height: 1.15)),
-                  if (step.card.isNotEmpty) ...[
-                    SizedBox(height: getVerticalSize(10)),
-                    Text(step.card,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: courseBody().copyWith(color: white.withOpacity(0.86), height: 1.45)),
-                  ],
+                          color: white, fontSize: getFontSize(26), fontWeight: FontWeight.w300, height: 1.15))),
                   SizedBox(height: getVerticalSize(20)),
                   if (!_hintSeen)
                     Padding(
@@ -655,89 +637,87 @@ class _CourseScreenState extends State<CourseScreen> {
     );
   }
 
-  // A named block of steps (the support blocks have no numbers).
-  List<Widget> _groupSection(CourseGroup g, CourseProgress p, TextStyle small, int? nextIdx) {
-    final idx = [for (var i = 0; i < _c.steps.length; i++) if (_c.steps[i].groupId == g.id) i];
-    if (idx.isEmpty) return const [];
-    // With a numbered path present, the support blocks fold away so the path is
-    // what stands out; their title and subtitle stay, so they are easy to find.
-    final foldable = !g.numbered && _c.groups.any((x) => x.numbered);
-    final open = !foldable || _openGroups.contains(g.id);
-    final header = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (g.title.isNotEmpty)
-          Text(g.title,
-              style: AppStyle.txtH2.copyWith(
-                  color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: getFontSize(22), height: 1.2))
-        else
-          SectionLabel('course_steps_title'.tr()),
-        if (g.subtitle.isNotEmpty) Padding(padding: getPadding(top: 4), child: Text(g.subtitle, style: small)),
-      ],
-    );
-    return [
-      SizedBox(height: getVerticalSize(38)),
-      if (foldable)
-        Semantics(
-          button: true,
-          expanded: open,
-          label: g.title,
-          excludeSemantics: true,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => setState(() => open ? _openGroups.remove(g.id) : _openGroups.add(g.id)),
-            child: Padding(
-              padding: getPadding(top: 4, bottom: 4),
+  // A block's title; its longer description opens from the small "i".
+  Widget _groupTitle(CourseGroup g, {String? right}) => Padding(
+        padding: getPadding(bottom: 12),
+        child: Row(
+          children: [
+            // The title takes all the room that is left, so words stay whole.
+            Expanded(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Expanded(child: header),
-                  SizedBox(width: getHorizontalSize(10)),
-                  AnimatedRotation(
-                    turns: open ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 220),
-                    child: Icon(Icons.expand_more_rounded, color: courseMuted(false), size: getSize(26)),
+                  Flexible(
+                    child: WholeWords(child: Text(g.title.isNotEmpty ? g.title : 'course_steps_title'.tr(),
+                        style: AppStyle.txtH2.copyWith(
+                            color: _ink, fontWeight: FontWeight.w600, fontSize: getFontSize(19), height: 1.2))),
                   ),
+                  if (g.subtitle.isNotEmpty)
+                    IconButton(
+                      tooltip: 'course_read_more'.tr(),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => showCourseSheet(context,
+                          image: _c.cover,
+                          title: g.title,
+                          dark: _g,
+                          builder: (_) =>
+                              Text(g.subtitle, style: courseBody().copyWith(color: courseSoft(_g), height: 1.6))),
+                      icon: Icon(Icons.info_outline_rounded, size: getSize(18), color: courseMuted(_g)),
+                    ),
                 ],
               ),
             ),
+            if (right != null) Text(right, style: courseCaption().copyWith(color: courseMuted(_g))),
+          ],
+        ),
+      );
+
+  List<Widget> _groupSection(CourseGroup g, CourseProgress p, TextStyle small, int? nextIdx) {
+    final idx = [for (var i = 0; i < _c.steps.length; i++) if (_c.steps[i].groupId == g.id) i];
+    if (idx.isEmpty) return const [];
+    final out = <Widget>[SizedBox(height: getVerticalSize(30))];
+    final done = idx.where((i) => p.step(_c.steps[i].id).complete).length;
+    out.add(_groupTitle(g,
+        right: g.numbered
+            ? 'course_progress_of'.tr(namedArgs: {'done': '$done', 'total': '${idx.length}'})
+            : null));
+    if (g.numbered && _c.modules.isNotEmpty) {
+      out.addAll(_moduleCards(idx, p, nextIdx));
+    } else if (g.numbered) {
+      // Three steps from where the person is; the rest on request.
+      final all = _openGroups.contains('all_${g.id}');
+      var from = nextIdx == null ? 0 : idx.indexOf(nextIdx);
+      if (from < 0) from = 0;
+      if (from > idx.length - 3) from = idx.length - 3;
+      if (from < 0) from = 0;
+      final shown = all || idx.length <= 3 ? idx : idx.sublist(from, from + 3);
+      out.addAll([for (final i in shown) _stepTile(i, p, isNext: i == nextIdx)]);
+      if (idx.length > 3) {
+        out.add(Center(
+          child: TextButton(
+            onPressed: () => setState(
+                () => all ? _openGroups.remove('all_${g.id}') : _openGroups.add('all_${g.id}')),
+            child: Text(
+                all ? 'hub_show_less'.tr() : 'course_all_steps'.tr(namedArgs: {'n': '${idx.length}'}),
+                style: courseBody().copyWith(color: _accent, fontWeight: FontWeight.w600)),
           ),
-        )
-      else
-        header,
-      if (!open) SizedBox(height: getVerticalSize(4)),
-      if (open) ...[
-      if (g.numbered)
-        Builder(builder: (_) {
-          final done = idx.where((i) => p.step(_c.steps[i].id).complete).length;
-          return Padding(
-            padding: getPadding(top: 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
-                    child: LinearProgressIndicator(
-                      value: idx.isEmpty ? 0 : done / idx.length,
-                      minHeight: 3,
-                      backgroundColor: AppColors.divider,
-                      valueColor: const AlwaysStoppedAnimation(AppColors.primary),
-                    ),
-                  ),
-                ),
-                SizedBox(width: getHorizontalSize(12)),
-                Text('course_progress_of'.tr(namedArgs: {'done': '$done', 'total': '${idx.length}'}), style: small),
-              ],
+        ));
+      }
+    } else {
+      out.add(CourseTileGrid(
+        perRow: idx.length == 3 ? 3 : 2,
+        tiles: [
+          for (final i in idx)
+            CoursePictureTile(
+              image: stepCoverAsset(_c.steps[i]),
+              title: _c.steps[i].title,
+              locked: !_c.steps[i].free && !_isOrion,
+              done: p.step(_c.steps[i].id).complete,
+              onTap: () => _openStep(i),
             ),
-          );
-        }),
-      SizedBox(height: getVerticalSize(16)),
-      if (g.numbered && _c.modules.isNotEmpty)
-        ..._moduleCards(idx, p, nextIdx)
-      else
-        for (final i in idx) _stepTile(i, p, isNext: i == nextIdx),
-      ],
-    ];
+        ],
+      ));
+    }
+    return out;
   }
 
   // The numbered weeks as modules: each module is one card with its own
@@ -762,10 +742,10 @@ class _CourseScreenState extends State<CourseScreen> {
         padding: getPadding(bottom: 12),
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: _surface,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: done == steps.length ? AppColors.primary.withOpacity(0.5) : AppColors.divider),
-            boxShadow: [BoxShadow(color: AppColors.primary.withOpacity(0.05), blurRadius: 16, offset: const Offset(0, 6))],
+            border: Border.all(color: done == steps.length ? _accent.withOpacity(0.5) : _line),
+            boxShadow: [BoxShadow(color: _accent.withOpacity(0.05), blurRadius: 16, offset: const Offset(0, 6))],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -786,22 +766,22 @@ class _CourseScreenState extends State<CourseScreen> {
                         Row(
                           children: [
                             Expanded(
-                              child: Text(m.title,
+                              child: WholeWords(child: Text(m.title,
                                   style: AppStyle.txtH2.copyWith(
-                                      color: AppColors.textPrimary, fontWeight: FontWeight.w700, height: 1.2)),
+                                      color: _ink, fontWeight: FontWeight.w700, height: 1.2))),
                             ),
                             AnimatedRotation(
                               turns: open ? 0.5 : 0,
                               duration: const Duration(milliseconds: 220),
-                              child: Icon(Icons.expand_more_rounded, color: courseMuted(false), size: getSize(26)),
+                              child: Icon(Icons.expand_more_rounded, color: courseMuted(_g), size: getSize(26)),
                             ),
                           ],
                         ),
-                        if (m.subtitle.isNotEmpty)
+                        if (m.subtitle.isNotEmpty && open)
                           Padding(
                             padding: getPadding(top: 3, right: 8),
                             child: Text(m.subtitle,
-                                style: courseBody().copyWith(color: courseSoft(false), height: 1.4)),
+                                style: courseBody().copyWith(color: courseSoft(_g), height: 1.4)),
                           ),
                         SizedBox(height: getVerticalSize(12)),
                         Row(
@@ -814,10 +794,10 @@ class _CourseScreenState extends State<CourseScreen> {
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(3),
                                     color: p.step(_c.steps[steps[k]].id).complete
-                                        ? AppColors.primary
+                                        ? _accent
                                         : (p.step(_c.steps[steps[k]].id).started
-                                            ? AppColors.primary.withOpacity(0.4)
-                                            : AppColors.divider),
+                                            ? _accent.withOpacity(0.4)
+                                            : _line),
                                   ),
                                 ),
                               ),
@@ -826,7 +806,7 @@ class _CourseScreenState extends State<CourseScreen> {
                         ),
                         SizedBox(height: getVerticalSize(6)),
                         Text('course_module_weeks'.tr(namedArgs: {'done': '$done', 'total': '${steps.length}'}),
-                            style: courseCaption().copyWith(color: courseMuted(false))),
+                            style: courseCaption().copyWith(color: courseMuted(_g))),
                       ],
                     ),
                   ),
@@ -862,17 +842,17 @@ class _CourseScreenState extends State<CourseScreen> {
       width: double.infinity,
       padding: getPadding(left: 18, top: 16, right: 18, bottom: 16),
       decoration: BoxDecoration(
-        color: AppColors.primaryLight,
+        color: _tint,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('course_help_title'.tr(),
-              style: AppStyle.txtH2.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w700, height: 1.2)),
+              style: AppStyle.txtH2.copyWith(color: _ink, fontWeight: FontWeight.w700, height: 1.2)),
           SizedBox(height: getVerticalSize(4)),
           Text('course_help_body'.tr(),
-              style: courseBody().copyWith(color: courseSoft(false), height: 1.45)),
+              style: courseBody().copyWith(color: courseSoft(_g), height: 1.45)),
           if (tool != null) ...[
             SizedBox(height: getVerticalSize(14)),
             CapsuleButton(
@@ -897,12 +877,12 @@ class _CourseScreenState extends State<CourseScreen> {
                       alignment: Alignment.center,
                       padding: getPadding(left: 14, right: 14, top: 8, bottom: 8),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.7),
+                        color: _g ? Colors.white.withOpacity(0.12) : Colors.white.withOpacity(0.7),
                         borderRadius: BorderRadius.circular(22),
                       ),
-                      child: Text(_c.steps[i].title,
+                      child: WholeWords(child: Text(_c.steps[i].title,
                           style: courseBody()
-                              .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                              .copyWith(color: _accent, fontWeight: FontWeight.w600))),
                     ),
                   ),
               ],
@@ -994,7 +974,7 @@ class _CourseScreenState extends State<CourseScreen> {
                                 border: Border.all(color: white.withOpacity(0.85), width: 1.2),
                               ),
                               child: state.complete
-                                  ? Icon(Icons.check_rounded, size: getSize(16), color: AppColors.primary)
+                                  ? Icon(Icons.check_rounded, size: getSize(16), color: _accent)
                                   : Text('${step.number}',
                                       style: courseCaption()
                                           .copyWith(color: white, fontWeight: FontWeight.w700)),
@@ -1007,9 +987,9 @@ class _CourseScreenState extends State<CourseScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 // Never cut a title short: the tile grows instead.
-                                Text(step.title,
+                                WholeWords(child: Text(step.title,
                                     style: AppStyle.txtSFProDisplayLight16
-                                        .copyWith(color: white, fontWeight: FontWeight.w600, height: 1.2)),
+                                        .copyWith(color: white, fontWeight: FontWeight.w600, height: 1.2))),
                                 if (meta.isNotEmpty) ...[
                                   SizedBox(height: getVerticalSize(4)),
                                   Text(meta,

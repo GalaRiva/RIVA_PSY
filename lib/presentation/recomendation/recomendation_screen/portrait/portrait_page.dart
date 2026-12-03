@@ -12,6 +12,7 @@ import 'bloc/portrait_state.dart';
 import 'pages/library/portrait_library_page.dart';
 import 'pages/question/portrait_question_page.dart';
 import 'pages/result/portrait_result_page.dart';
+import 'widgets/projection_background.dart';
 
 const _kOnboardingShownKey = 'portrait_onboarding_shown';
 
@@ -98,8 +99,7 @@ class _PortraitOnboarding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(color: Color(0xFF0B1917)),
+    return ProjectionBackground(
       // No scroll view here before — on a shorter screen (or with a longer
       // translation) the title/body/button just overflowed off the bottom,
       // under K70Screen's own bottom nav, with no way to reach them.

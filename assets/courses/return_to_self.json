@@ -1,5 +1,7 @@
 {
  "id": "return_to_self",
+ "glass_dark": true,
+ "soft_backdrop": true,
  "order": 3,
  "languages": [
   "ru",
@@ -85,6 +87,7 @@
  "weekly": [
   {
    "id": "pain",
+   "short": {"ru": "Эмоциональная боль", "es": "Dolor emocional"},
    "label": {
     "ru": "Насколько сильной была эмоциональная боль на этой неделе?",
     "es": "¿Qué intensidad tuvo el dolor emocional esta semana?"
@@ -99,6 +102,7 @@
   },
   {
    "id": "urge",
+   "short": {"ru": "Тянуло написать или проверить", "es": "Ganas de escribir o comprobar"},
    "label": {
     "ru": "Насколько сильно тянуло написать или проверить на этой неделе?",
     "es": "¿Con qué fuerza sentiste el impulso de escribir o de comprobar esta semana?"
@@ -113,6 +117,7 @@
   },
   {
    "id": "checks",
+   "short": {"ru": "Проверки вчера, 10 и больше", "es": "Comprobaciones de ayer, 10 o más"},
    "label": {
     "ru": "Сколько проверяющих действий было вчера? (от 0 до 10, где 10 означает десять и больше)",
     "es": "¿Cuántas acciones de comprobación hiciste ayer? (de 0 a 10, donde 10 significa diez o más)"
@@ -127,6 +132,7 @@
   },
   {
    "id": "support",
+   "short": {"ru": "Опора в себе или в людях", "es": "Apoyo en ti o en otras personas"},
    "label": {
     "ru": "Насколько я чувствовал(а) опору в себе или в людях?",
     "es": "¿Cuánto apoyo sentí esta semana, en mí o en otras personas?"

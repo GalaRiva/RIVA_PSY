@@ -35,6 +35,8 @@ class FormTaskScreen extends StatefulWidget {
 }
 
 class _FormTaskScreenState extends State<FormTaskScreen> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course?.glass ?? false;
   final Map<String, TextEditingController> _text = {};
   final Map<String, bool> _check = {};
   final Map<String, double> _scale = {};
@@ -170,12 +172,12 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
       children: [
         Text(f.label,
             style: AppStyle.txtSFProDisplayLight16
-                .copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600, height: 1.25)),
+                .copyWith(color: courseText(_d), fontWeight: FontWeight.w600, height: 1.25)),
         if (f.hint.isNotEmpty)
           Padding(
             padding: getPadding(top: 3),
             child: Text(f.hint,
-                style: courseCaption().copyWith(color: courseMuted(false), height: 1.4)),
+                style: courseCaption().copyWith(color: courseMuted(_d), height: 1.4)),
           ),
       ],
     );
@@ -191,10 +193,10 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
           children: [
             Expanded(
               child: Text(f.label,
-                  style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textPrimary)),
+                  style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d))),
             ),
             Icon(on ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                color: on ? AppColors.primary : courseMuted(false), size: getSize(26)),
+                color: on ? courseAccent(_d) : courseMuted(_d), size: getSize(26)),
           ],
         ),
       );
@@ -210,7 +212,7 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
               children: [
                 Expanded(child: _label(f)),
                 Text('${v.round()}',
-                    style: AppStyle.txtH1.copyWith(color: AppColors.primary, fontSize: getFontSize(30))),
+                    style: AppStyle.txtH1.copyWith(color: courseAccent(_d), fontSize: getFontSize(30))),
               ],
             ),
             SliderTheme(
@@ -223,8 +225,8 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
                 min: 0,
                 max: 10,
                 divisions: 10,
-                activeColor: AppColors.primary,
-                inactiveColor: AppColors.primary.withOpacity(0.15),
+                activeColor: courseAccent(_d),
+                inactiveColor: courseAccent(_d).withOpacity(0.15),
                 onChanged: (x) => setState(() => _scale[f.id] = x),
               ),
             ),
@@ -246,18 +248,18 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
               child: Container(
                 padding: getPadding(left: 18, right: 18, top: 11, bottom: 11),
                 decoration: BoxDecoration(
-                  color: t == null ? Colors.transparent : AppColors.primaryLight,
+                  color: t == null ? Colors.transparent : courseTint(_d),
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: AppColors.primary.withOpacity(0.45)),
+                  border: Border.all(color: courseAccent(_d).withOpacity(0.45)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.schedule_rounded, size: getSize(18), color: AppColors.primary),
+                    Icon(Icons.schedule_rounded, size: getSize(18), color: courseAccent(_d)),
                     SizedBox(width: getHorizontalSize(8)),
                     Text(t == null ? 'course_pick_time'.tr() : t.format(context),
                         style: AppStyle.txtSFProDisplayLight16
-                            .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                            .copyWith(color: courseAccent(_d), fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -267,7 +269,7 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
             Padding(
               padding: getPadding(top: 6),
               child: Text('course_time_reminder_note'.tr(namedArgs: {'min': '${f.notifyBefore}'}),
-                  style: courseCaption().copyWith(color: courseMuted(false))),
+                  style: courseCaption().copyWith(color: courseMuted(_d))),
             ),
         ],
       );
@@ -282,16 +284,16 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
           controller: ctrl,
           minLines: 1,
           maxLines: 5,
-          style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textPrimary, height: 1.4),
-          cursorColor: AppColors.primary,
+          style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d), height: 1.4),
+          cursorColor: courseAccent(_d),
           decoration: InputDecoration(
             filled: true,
-            fillColor: AppColors.surface,
+            fillColor: courseSurface(_d),
             contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
             enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.divider)),
+                borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: courseLine(_d))),
             focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.primary, width: 1.4)),
+                borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: courseAccent(_d), width: 1.4)),
           ),
         ),
         if (f.chips.isNotEmpty)
@@ -312,12 +314,12 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
                     child: Container(
                       padding: getPadding(left: 12, right: 12, top: 7, bottom: 7),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryLight.withOpacity(0.6),
+                        color: courseTint(_d).withOpacity(0.6),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: Text(c,
                           style: courseCaption()
-                              .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                              .copyWith(color: courseAccent(_d), fontWeight: FontWeight.w600)),
                     ),
                   ),
               ],
@@ -328,7 +330,8 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _multi ? _buildStepper(context) : _buildBody(context));
+  Widget build(BuildContext context) => courseShell(
+      _d, widget.course?.cover, CourseTextScale(child: _multi ? _buildStepper(context) : _buildBody(context)));
 
   // One question per screen: the explanation on top, a single field, "Дальше".
   // Back goes to the previous question, not out of the task. Nothing is lost:
@@ -343,7 +346,7 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
         if (!didPop && _page > 0) setState(() => _page--);
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: courseBg(_d),
         body: SafeArea(
           child: Column(
             children: [
@@ -363,14 +366,14 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
                         child: LinearProgressIndicator(
                           value: (_page + 1) / fields.length,
                           minHeight: 4,
-                          backgroundColor: AppColors.divider,
-                          valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+                          backgroundColor: courseLine(_d),
+                          valueColor: AlwaysStoppedAnimation(courseAccent(_d)),
                         ),
                       ),
                     ),
                     SizedBox(width: getHorizontalSize(14)),
                     Text('course_progress_of'.tr(namedArgs: {'done': '${_page + 1}', 'total': '${fields.length}'}),
-                        style: courseCaption().copyWith(color: courseMuted(false))),
+                        style: courseCaption().copyWith(color: courseMuted(_d))),
                   ],
                 ),
               ),
@@ -383,12 +386,12 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
                     children: [
                       Text(widget.task.title,
                           style: AppStyle.txtH1.copyWith(
-                              color: AppColors.textPrimary, fontSize: getFontSize(_page == 0 ? 27 : 22), height: 1.15)),
+                              color: courseText(_d), fontSize: getFontSize(_page == 0 ? 27 : 22), height: 1.15)),
                       if (_page == 0 && widget.task.intro.isNotEmpty) ...[
                         SizedBox(height: getVerticalSize(10)),
                         Text(widget.task.intro,
                             style: AppStyle.txtSFProDisplayLight16
-                                .copyWith(color: AppColors.textPrimary.withOpacity(0.8), height: 1.55)),
+                                .copyWith(color: courseText(_d).withOpacity(0.8), height: 1.55)),
                       ],
                       SizedBox(height: getVerticalSize(26)),
                       AnimatedSwitcher(
@@ -426,7 +429,7 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
 
   Widget _buildBody(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: courseBg(_d),
       body: SafeArea(
         child: Column(
           children: [
@@ -444,12 +447,12 @@ class _FormTaskScreenState extends State<FormTaskScreen> {
                         onImage: false),
                     SizedBox(height: getVerticalSize(20)),
                     Text(widget.task.title,
-                        style: AppStyle.txtH1
-                            .copyWith(color: AppColors.textPrimary, fontSize: getFontSize(27), height: 1.15)),
+                        style: AppStyle.txtH1.copyWith(color: courseText(_d))
+                            .copyWith(color: courseText(_d), fontSize: getFontSize(27), height: 1.15)),
                     SizedBox(height: getVerticalSize(10)),
                     Text(widget.task.intro,
                         style: AppStyle.txtSFProDisplayLight16
-                            .copyWith(color: AppColors.textPrimary.withOpacity(0.75), height: 1.55)),
+                            .copyWith(color: courseText(_d).withOpacity(0.75), height: 1.55)),
                     SizedBox(height: getVerticalSize(24)),
                     for (final f in widget.task.fields)
                       Padding(padding: getPadding(bottom: 22), child: _field(f)),

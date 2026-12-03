@@ -37,7 +37,7 @@ class BreathingScreen extends StatelessWidget {
                 Text('breathing_screen_body'.tr(),
                     style: AppStyle.txtSFProDisplayLight16.copyWith(
                         color: AppColors.textPrimary.withOpacity(0.78), height: 1.6, fontSize: getFontSize(17))),
-                Center(child: const BreathCircle(inhale: 4, exhale: 6, cycles: 10)),
+                Center(child: const BreathCircle(inhale: 4, exhale: 6, cycles: 10, feedbackKey: 'breath_4_6')),
                 SizedBox(height: getVerticalSize(22)),
                 Text('breathing_dizzy_note'.tr(),
                     style: courseCaption().copyWith(color: courseMuted(false), height: 1.5)),

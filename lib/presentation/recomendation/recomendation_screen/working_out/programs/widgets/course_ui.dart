@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riva_psy/core/app_export.dart';
@@ -24,6 +26,103 @@ TextStyle courseCaption() => AppStyle.txtSFProDisplayRegular11.copyWith(fontSize
 TextStyle courseBody() => AppStyle.txtSFProDisplayLight14.copyWith(fontSize: getFontSize(15));
 Color courseAccent(bool dark) => dark ? kNightAccent : AppColors.primary;
 
+// The rest of the palette, so every course screen reads the same in the light
+// and in the dark glass look.
+Color courseBg(bool dark) => dark ? Colors.transparent : AppColors.background;
+Color courseSheetBg(bool dark) => dark ? const Color(0xFF12241F) : AppColors.background;
+Color courseSurface(bool dark) => dark ? Colors.white.withOpacity(0.08) : AppColors.surface;
+Color courseLine(bool dark) => dark ? Colors.white.withOpacity(0.16) : AppColors.divider;
+Color courseTint(bool dark) => dark ? Colors.white.withOpacity(0.12) : AppColors.primaryLight;
+Color courseOnAccent(bool dark) => dark ? kNightBg : Colors.white;
+
+/// Marks the screens of a course drawn as dark glass over its own picture
+/// (see [CourseBackdrop]); cards below it turn into frosted glass.
+class CourseGlass extends InheritedWidget {
+  const CourseGlass({Key? key, required Widget child}) : super(key: key, child: child);
+
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<CourseGlass>() != null;
+
+  @override
+  bool updateShouldNotify(CourseGlass oldWidget) => false;
+}
+
+/// The picture stays still behind the page while everything on it moves over
+/// it, as in «Хлебные крошки»: dark ground, the course art, a veil for
+/// reading, then the page.
+class CourseBackdrop extends StatelessWidget {
+  final String? asset;
+  final Widget child;
+  // Soft, out of focus: for a screen whose header already shows the picture.
+  final bool blur;
+  const CourseBackdrop({Key? key, required this.asset, required this.child, this.blur = false}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return CourseGlass(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: kNightBg),
+          if (asset != null)
+            blur
+                ? ImageFiltered(
+                    imageFilter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+                    child: Image.asset(asset!, fit: BoxFit.cover))
+                : Image.asset(asset!, fit: BoxFit.cover),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x730B1917), Color(0xA60B1917)],
+              ),
+            ),
+          ),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// A screen of a course: dark glass over the course picture when it asks.
+Widget courseShell(bool glass, String? cover, Widget page) =>
+    glass ? CourseBackdrop(asset: cover, blur: true, child: page) : page;
+
+/// For sheets, which open in their own route and lose [CourseGlass].
+Widget courseSheetShell(bool glass, Widget sheet) => glass ? CourseGlass(child: sheet) : sheet;
+
+/// A translucent blurred pane, the card of the dark glass screens.
+class Frosted extends StatelessWidget {
+  final Widget child;
+  final double radius;
+  final Color? tint;
+  final EdgeInsetsGeometry? padding;
+  const Frosted({Key? key, required this.child, this.radius = 20, this.tint, this.padding}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 8, offset: const Offset(0, 3))],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          child: Container(
+            width: double.infinity,
+            padding: padding,
+            color: tint ?? Colors.white.withOpacity(0.09),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class SoftCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
@@ -38,6 +137,17 @@ class SoftCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (CourseGlass.of(context)) {
+      final pane = Frosted(
+          radius: radius,
+          padding: padding ?? getPadding(left: 16, top: 14, right: 16, bottom: 14),
+          child: child);
+      if (onTap == null) return pane;
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(borderRadius: BorderRadius.circular(radius), onTap: onTap, child: pane),
+      );
+    }
     final box = Container(
       width: double.infinity,
       padding: padding ?? getPadding(left: 16, top: 14, right: 16, bottom: 14),
@@ -78,10 +188,11 @@ class CapsuleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = courseAccent(dark);
+    final night = dark || CourseGlass.of(context);
+    final accent = courseAccent(night);
     final enabled = onTap != null;
     final fill = outlined ? Colors.transparent : accent;
-    final fg = outlined ? accent : (dark ? kNightBg : Colors.white);
+    final fg = outlined ? accent : courseOnAccent(night);
     return Semantics(
       button: true,
       enabled: enabled,
@@ -104,12 +215,15 @@ class CapsuleButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[Icon(icon, size: getSize(20), color: fg), SizedBox(width: getHorizontalSize(8))],
+                  // A long label gets a little smaller; it is never cut off.
                   Flexible(
-                    child: Text(label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppStyle.txtSFProDisplayLight16
-                            .copyWith(color: fg, fontWeight: FontWeight.w600, letterSpacing: 0.2)),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(label,
+                          maxLines: 1,
+                          style: AppStyle.txtSFProDisplayLight16
+                              .copyWith(color: fg, fontWeight: FontWeight.w600, letterSpacing: 0.2)),
+                    ),
                   ),
                 ],
               ),
@@ -129,8 +243,8 @@ class SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(text.toUpperCase(),
-        style: courseCaption()
-            .copyWith(color: courseMuted(dark), letterSpacing: 1.1, fontWeight: FontWeight.w600));
+        style: courseCaption().copyWith(
+            color: courseMuted(dark || CourseGlass.of(context)), letterSpacing: 1.1, fontWeight: FontWeight.w600));
   }
 }
 
@@ -157,9 +271,9 @@ class RoundIconButton extends StatelessWidget {
           height: getSize(40),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: onImage ? Colors.black.withOpacity(0.28) : AppColors.surface,
+            color: onImage ? Colors.black.withOpacity(0.28) : courseSurface(CourseGlass.of(context)),
           ),
-          child: Icon(icon, size: getSize(22), color: onImage ? Colors.white : AppColors.textPrimary),
+          child: Icon(icon, size: getSize(22), color: onImage ? Colors.white : courseText(CourseGlass.of(context))),
         ),
       ),
     );
@@ -178,6 +292,21 @@ class CoverHeader extends StatelessWidget {
   // Cover with the picture on the right (e.g. a bubble): darken only the
   // left, where the title sits, instead of the bottom.
   final bool leftScrim;
+  // No picture of its own: the soft backdrop behind simply carries on.
+  final bool plain;
+
+  static Widget _melt(bool on, Widget picture) => !on
+      ? picture
+      : ShaderMask(
+          shaderCallback: (r) => const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.white, Colors.white, Colors.transparent],
+            stops: [0.0, 0.55, 1.0],
+          ).createShader(r),
+          blendMode: BlendMode.dstIn,
+          child: picture,
+        );
 
   const CoverHeader({
     Key? key,
@@ -188,16 +317,20 @@ class CoverHeader extends StatelessWidget {
     required this.child,
     this.dark = false,
     this.leftScrim = false,
+    this.plain = false,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final pageBg = dark ? kNightBg : AppColors.background;
+    // On a glass course the cover fades into the picture behind, not a colour.
+    final glass = CourseGlass.of(context);
+    final pageBg = glass ? kNightBg : (dark ? kNightBg : AppColors.background);
     final top = MediaQuery.of(context).padding.top;
     return Stack(
       children: [
+        if (!plain)
         Positioned.fill(
-          child: Stack(
+          child: _melt(glass, Stack(
             fit: StackFit.expand,
             children: [
               if (coverAsset != null)
@@ -249,7 +382,7 @@ class CoverHeader extends StatelessWidget {
                   ),
                 ),
               // Fade into the page so the cover doesn't end on a hard edge.
-              Align(
+              if (!glass) Align(
                 alignment: Alignment.bottomCenter,
                 child: Container(
                   height: getVerticalSize(26),
@@ -257,13 +390,13 @@ class CoverHeader extends StatelessWidget {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [pageBg.withOpacity(0), pageBg],
+                      colors: [pageBg.withOpacity(0), glass ? pageBg.withOpacity(0.55) : pageBg],
                     ),
                   ),
                 ),
               ),
             ],
-          ),
+          )),
         ),
         // The title block decides the height (never less than [height]) and
         // always starts below the button row, so a long title can't run
@@ -420,28 +553,27 @@ class UrgePill extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: AppColors.surface,
+        color: courseSheetBg(CourseGlass.of(context)),
         elevation: 6,
-        shadowColor: AppColors.primary.withOpacity(0.25),
-        shape: StadiumBorder(side: BorderSide(color: AppColors.primary.withOpacity(0.25))),
+        shadowColor: courseAccent(CourseGlass.of(context)).withOpacity(0.25),
+        shape: StadiumBorder(side: BorderSide(color: courseAccent(CourseGlass.of(context)).withOpacity(0.25))),
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
           child: Container(
-            height: getVerticalSize(48),
-            padding: getPadding(left: 16, right: 20),
-            constraints: BoxConstraints(maxWidth: getHorizontalSize(300)),
+            padding: getPadding(left: 16, right: 20, top: 6, bottom: 6),
+            constraints: BoxConstraints(minHeight: getVerticalSize(48), maxWidth: getHorizontalSize(320)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.spa_outlined, color: AppColors.primary, size: getSize(20)),
+                Icon(Icons.spa_outlined, color: courseAccent(CourseGlass.of(context)), size: getSize(20)),
                 SizedBox(width: getHorizontalSize(8)),
                 Flexible(
                   child: Text(label,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppStyle.txtSFProDisplayLight14
-                          .copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                          .copyWith(color: courseAccent(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
                 ),
               ],
             ),

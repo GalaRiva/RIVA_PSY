@@ -1,3 +1,4 @@
+import 'package:riva_psy/widgets/fit_words_text.dart';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -174,6 +175,11 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
   @override
   Widget build(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
+    final media = MediaQuery.of(context);
+    // The picture takes the top of the screen, anchored at its top edge so the
+    // face and the neck are whole; the question starts below it.
+    final headerHeight = (media.size.height * 0.38).clamp(240.0, 360.0);
+    final navHeight = getVerticalSize(48);
     return WillPopScope(
       // First launch: no system back (nothing to go back to). Settings: normal.
       onWillPop: () async => widget.fromSettings,
@@ -181,14 +187,15 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
         backgroundColor: AppColors.background,
         body: Stack(
           children: [
-            // Soft art fading into the page background.
+            // Art fading into the page background.
             SizedBox(
-              height: getVerticalSize(260),
+              height: headerHeight,
               width: w,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset('assets/images/onboarding_header.jpg', fit: BoxFit.cover),
+                  Image.asset('assets/images/onboarding_header.jpg',
+                      fit: BoxFit.cover, alignment: Alignment.topCenter),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -197,9 +204,10 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
                         colors: [
                           Colors.black.withOpacity(0.18),
                           Colors.transparent,
+                          AppColors.background.withOpacity(0),
                           AppColors.background,
                         ],
-                        stops: const [0.0, 0.45, 1.0],
+                        stops: const [0.0, 0.3, 0.84, 1.0],
                       ),
                     ),
                   ),
@@ -215,30 +223,39 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
                     onBack: widget.fromSettings ? () => Navigator.pop(context) : null,
                     onClose: () => _exitFlow(context, widget.fromSettings),
                   ),
+                  // Keeps the picture clear: the page scrolls only below it.
+                  SizedBox(height: (headerHeight - media.padding.top - navHeight - 6).clamp(0.0, 400.0)),
                   Expanded(
                     child: SingleChildScrollView(
                       padding: getPadding(left: 18, right: 18, bottom: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: getVerticalSize(96)),
                           Text('onb_title'.tr(), style: AppStyle.txtH1.copyWith(fontSize: getFontSize(26), height: 1.2)),
                           SizedBox(height: getVerticalSize(8)),
                           Text('onb_subtitle'.tr(),
                               style: AppStyle.txtSFProDisplayLight16
                                   .copyWith(color: ColorConstant.gray800.withOpacity(0.8))),
                           SizedBox(height: getVerticalSize(18)),
-                          GridView.count(
-                            crossAxisCount: 2,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            mainAxisSpacing: 10,
-                            crossAxisSpacing: 10,
-                            childAspectRatio: 1.45,
-                            children: [
-                              for (final c in OnboardingConcern.values) _concernCard(c),
-                            ],
-                          ),
+                          // Rows as tall as their longest label needs (a fixed
+                          // grid ratio cut three-line labels off).
+                          for (var row = 0; row < OnboardingConcern.values.length; row += 2)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(child: _concernCard(OnboardingConcern.values[row])),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                        child: row + 1 < OnboardingConcern.values.length
+                                            ? _concernCard(OnboardingConcern.values[row + 1])
+                                            : const SizedBox.shrink()),
+                                  ],
+                                ),
+                              ),
+                            ),
                           SizedBox(height: getVerticalSize(6)),
                           Center(
                             child: TextButton(
@@ -272,6 +289,7 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
         onTap: _picked == null ? () => _pick(c) : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
+          constraints: BoxConstraints(minHeight: getVerticalSize(104)),
           padding: getPadding(left: 14, top: 12, right: 12, bottom: 12),
           decoration: BoxDecoration(
             color: selected ? ColorConstant.cyan700.withOpacity(0.12) : Colors.white,
@@ -300,13 +318,14 @@ class _OnboardingConcernScreenState extends State<OnboardingConcernScreen> {
                 ),
                 child: Icon(_iconFor(c), size: getSize(19), color: ColorConstant.cyan700),
               ),
-              Text(
+              const SizedBox(height: 8),
+              WholeWords(child: Text(
                 c.labelKey.tr(),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: AppStyle.txtSFProDisplayLight14
                     .copyWith(color: ColorConstant.gray800, fontWeight: FontWeight.w500, height: 1.2),
-              ),
+              )),
             ],
           ),
         ),

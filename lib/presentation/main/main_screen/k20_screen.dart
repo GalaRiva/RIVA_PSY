@@ -460,7 +460,6 @@ class K20Screen extends GetWidget<K20Controller> {
                       const NextStepCard(),
                       const CheckInNudgeCard(),
                       FirstStepsChecklist(
-                        compact: true,
                         onNoteState: () => Navigator.pushNamed(context, AppRoutes.whatHappened,
                             arguments: DayEventModel().copyWith(
                                 howDoYouFeel: controller.sliderValue.round(), showInCharts: true)),

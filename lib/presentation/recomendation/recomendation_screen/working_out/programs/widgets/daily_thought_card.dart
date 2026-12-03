@@ -202,7 +202,8 @@ class _DailyThoughtCardState extends State<DailyThoughtCard> with WidgetsBinding
   }
 
   Widget _row(String labelKey, bool done, VoidCallback onTap, {String? hint}) {
-    final dark = widget.dark;
+    // On a dark glass course the card is dark too.
+    final dark = widget.dark || CourseGlass.of(context);
     final accent = courseAccent(dark);
     return InkWell(
       borderRadius: BorderRadius.circular(14),
@@ -283,7 +284,8 @@ class _DailyThoughtCardState extends State<DailyThoughtCard> with WidgetsBinding
 
   @override
   Widget build(BuildContext context) {
-    final dark = widget.dark;
+    // On a dark glass course the card is dark too.
+    final dark = widget.dark || CourseGlass.of(context);
     final all = _loaded && _recorded > 0 && _worked > 0;
     return SoftCard(
       dark: dark,

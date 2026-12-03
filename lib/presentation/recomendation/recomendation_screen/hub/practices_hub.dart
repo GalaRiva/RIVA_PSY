@@ -1,12 +1,11 @@
+import 'package:riva_psy/widgets/fit_words_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/core/services/negative_emotion_tabs.dart';
-import 'package:riva_psy/presentation/initial_setup/onboarding/first_steps_checklist.dart';
 import 'package:riva_psy/theme/app_colors.dart';
 import 'package:riva_psy/widgets/go_to_new_tariff_widget.dart';
-import 'package:riva_psy/widgets/hero_banner.dart';
 
 import '../controller.dart';
 import '../widgets/tab_widget.dart';
@@ -23,11 +22,12 @@ import '../working_out/programs/pages/course_screen.dart';
 import '../working_out/programs/programs_page.dart';
 import '../working_out/working_out_irrational/bloc/cubit.dart';
 import '../working_out/working_out_irrational/working_out_irrational_tab.dart';
+import 'daily_set_screen.dart';
 import 'emotion_tile.dart';
 import 'hub_section_screen.dart';
 import 'parallax_backdrop.dart';
 import 'sos_screen.dart';
-import 'package:riva_psy/presentation/initial_setup/onboarding/onboarding_flow.dart';
+
 
 TextStyle _ts(double size, {FontWeight? w, Color? color, double? height, double? spacing}) =>
     AppStyle.txtSFProDisplayRegular11.copyWith(
@@ -246,26 +246,57 @@ class _PracticesHubState extends State<PracticesHub> {
     );
   }
 
-  Widget _sos() => Padding(
-        padding: getPadding(top: 12, bottom: 14),
+  Widget _sos() => Semantics(
+        button: true,
+        label: 'hub_sos'.tr(),
+        excludeSemantics: true,
+        child: Material(
+          color: AppColors.primaryLight,
+          shape: const StadiumBorder(),
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: _openSos,
+            child: Container(
+              constraints: BoxConstraints(minHeight: getVerticalSize(52)),
+              padding: getPadding(left: 18, right: 18, top: 8, bottom: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.favorite_border_rounded, color: AppColors.primary, size: getSize(20)),
+                  SizedBox(width: getHorizontalSize(10)),
+                  Flexible(
+                      child: Text('hub_sos'.tr(),
+                          textAlign: TextAlign.center, style: _ts(15, w: FontWeight.w600, color: AppColors.primary))),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+  /// «Мой набор на сегодня»: three marks, then a short path built from the
+  /// catalog. Opens its own screen; everything it remembers stays on the phone.
+  Widget _mySet() => Padding(
+        padding: getPadding(bottom: 14),
         child: Semantics(
           button: true,
-          label: 'hub_sos'.tr(),
+          label: 'ds_title'.tr(),
           excludeSemantics: true,
           child: Material(
             color: Colors.transparent,
             child: InkWell(
               borderRadius: BorderRadius.circular(22),
-              onTap: _openSos,
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => DailySetScreen(onOpenDesires: _openDesires, onOpenHappiness: _openHappiness))),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(22),
                 child: SizedBox(
-                  height: getVerticalSize(64),
+                  height: getVerticalSize(132),
                   width: double.infinity,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.asset('assets/images/hub/star_14.jpg', fit: BoxFit.cover),
+                      Image.asset('assets/images/hub/star_10.jpg', fit: BoxFit.cover),
                       Container(color: const Color(0xFF0E2628).withOpacity(0.52)),
                       Padding(
                         padding: getPadding(left: 14, right: 12),
@@ -276,51 +307,13 @@ class _PracticesHubState extends State<PracticesHub> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('hub_sos'.tr(), style: _ts(15, w: FontWeight.w600, color: Colors.white)),
+                                  Text('ds_title'.tr(), style: _ts(15, w: FontWeight.w600, color: Colors.white)),
+                                  SizedBox(height: getVerticalSize(2)),
+                                  Text('ds_hub_sub'.tr(), style: _ts(12, color: const Color(0xFFDBE7E5))),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-
-  /// "Мой запрос": the short path (what is hardest right now -> a practice for
-  /// it -> how do you feel). Always here, unlike the "Начните здесь" block,
-  /// which goes away once its three steps are done.
-  Widget _request() => Padding(
-        padding: getPadding(bottom: 14),
-        child: Semantics(
-          button: true,
-          label: 'hub_request'.tr(),
-          excludeSemantics: true,
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(22),
-              onTap: () => startOnboardingFlow(context, fromSettings: true),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(22),
-                child: SizedBox(
-                  height: getVerticalSize(64),
-                  width: double.infinity,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset('assets/images/hub/star_13.jpg', fit: BoxFit.cover),
-                      Container(color: const Color(0xFF0E2628).withOpacity(0.52)),
-                      Padding(
-                        padding: getPadding(left: 14, right: 12),
-                        child: Row(
-                          children: [
-                            Expanded(child: Text('hub_request'.tr(), style: _ts(15, w: FontWeight.w600, color: Colors.white))),
+                            Icon(Icons.chevron_right_rounded, color: Colors.white.withOpacity(0.9)),
                           ],
                         ),
                       ),
@@ -399,26 +392,45 @@ class _PracticesHubState extends State<PracticesHub> {
     );
   }
 
+  // A section title standing on the page itself (no frame around the section).
+  Widget _sectionTitle(String title, {String? action, VoidCallback? onAction}) => Padding(
+        padding: getPadding(left: 2, bottom: 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(child: Text(title, style: _ts(18, w: FontWeight.w600))),
+            if (action != null)
+              InkWell(
+                onTap: onAction,
+                child: Padding(
+                  padding: getPadding(left: 8, top: 6),
+                  child: Text(action, style: _ts(13, w: FontWeight.w600, color: AppColors.primary)),
+                ),
+              ),
+          ],
+        ),
+      );
+
   Widget _programs() {
     final courses = _courses;
     if (courses == null || courses.isEmpty) return const SizedBox.shrink();
-    return _block(
-      title: 'hub_programs'.tr(),
-      titleSize: 18,
-      action: 'hub_all'.tr(),
-      onAction: _openPrograms,
-      // All courses in a row that scrolls sideways: the next card peeks in, and a
-      // tap opens the course straight away.
-      child: SizedBox(
-        height: getVerticalSize(200),
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          clipBehavior: Clip.none,
-          itemCount: courses.length,
-          separatorBuilder: (_, __) => SizedBox(width: getHorizontalSize(8)),
-          itemBuilder: (_, i) => SizedBox(width: getHorizontalSize(236), child: _programCard(courses[i])),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle('hub_programs'.tr(), action: 'hub_all'.tr(), onAction: _openPrograms),
+        // All courses in a row that scrolls sideways: the next card peeks in,
+        // and a tap opens the course straight away.
+        SizedBox(
+          height: getVerticalSize(196),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            itemCount: courses.length,
+            separatorBuilder: (_, __) => SizedBox(width: getHorizontalSize(12)),
+            itemBuilder: (_, i) => SizedBox(width: getHorizontalSize(272), child: _programCard(courses[i])),
+          ),
         ),
-      ),
+      ],
     );
   }
 
@@ -428,10 +440,10 @@ class _PracticesHubState extends State<PracticesHub> {
       label: c.cardTitle,
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
         onTap: () => _openCourse(c),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -458,10 +470,10 @@ class _PracticesHubState extends State<PracticesHub> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(c.cardTitle,
+                      WholeWords(child: Text(c.cardTitle,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: _ts(19, w: FontWeight.w600, color: Colors.white, height: 1.15)),
+                          style: _ts(19, w: FontWeight.w600, color: Colors.white, height: 1.15))),
                     ],
                   ),
                 ),
@@ -473,60 +485,83 @@ class _PracticesHubState extends State<PracticesHub> {
     );
   }
 
+  // The six shown first; the others open on "show all".
+  static const _firstEmotions = ['wrath', 'panic', 'fear2', 'sorrow', 'resentment', 'loneliness'];
+  bool _allEmotions = false;
+
   Widget _emotions() {
-    final tabs = NegativeEmotionTabs.tabs;
-    // Every emotion in its own colour from the app's palette, two to a row,
-    // so the tiles fill the block evenly. "Депрессия" stays reachable here
-    // until it becomes a program.
+    final all = NegativeEmotionTabs.tabs;
+    final first = [
+      for (final tag in _firstEmotions) ...all.where((t) => t.tag == tag),
+    ];
+    // If the tags ever change, fall back to showing everything.
+    final collapsible = first.length == _firstEmotions.length && all.length > first.length;
+    final tabs = !collapsible
+        ? all
+        : (_allEmotions ? [...first, ...all.where((t) => !_firstEmotions.contains(t.tag))] : first);
+    // "Депрессия" stays reachable here until it becomes a program.
     final tiles = <Widget>[
       for (final t in tabs)
         EmotionTile(label: t.title, color: emotionTileColor(t.tag), onTap: () => _openEmotion(t.tabIndex)),
       // Hidden (not removed) where the "Меланхолия" program exists, which is now
       // the place for it; English has no such program yet, so it stays there.
-      if (!const {'ru', 'es'}.contains('app_lang_code'.tr()))
+      if ((_allEmotions || !collapsible) && !const {'ru', 'es'}.contains('app_lang_code'.tr()))
         EmotionTile(label: 'depression'.tr(), color: emotionTileColor('depression'), onTap: _openDepression),
     ];
     final gap = getHorizontalSize(8);
-    // A colourful backdrop that drifts slower than the page, so the glass tiles
-    // have something that changes behind them as the screen moves.
-    return Container(
-      width: double.infinity,
-      margin: getMargin(bottom: 14),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(22)),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          const Positioned.fill(child: ParallaxBackdrop(asset: 'assets/images/hub/glass_backdrop.jpg')),
-          Positioned.fill(child: Container(color: const Color(0xFF031A22).withOpacity(0.12))),
-          Padding(
-            padding: getPadding(left: 14, top: 14, right: 14, bottom: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('hub_emotions'.tr(), style: _ts(15, w: FontWeight.w600, color: Colors.white)),
-                SizedBox(height: getVerticalSize(12)),
-                for (var i = 0; i < tiles.length; i += 2)
-                  Padding(
-                    padding: EdgeInsets.only(bottom: i + 2 < tiles.length ? gap : 0),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(child: tiles[i]),
-                          // An odd last tile takes the whole row instead of leaving a gap.
-                          if (i + 1 < tiles.length) ...[
-                            SizedBox(width: gap),
-                            Expanded(child: tiles[i + 1]),
-                          ],
-                        ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle('hub_emotions'.tr()),
+        // A colourful backdrop that drifts slower than the page, so the glass
+        // tiles have something that changes behind them as the screen moves.
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(24)),
+          clipBehavior: Clip.antiAlias,
+          child: Stack(
+            children: [
+              const Positioned.fill(child: ParallaxBackdrop(asset: 'assets/images/hub/glass_backdrop.jpg')),
+              Positioned.fill(child: Container(color: const Color(0xFF031A22).withOpacity(0.12))),
+              Padding(
+                padding: getPadding(left: 14, top: 16, right: 14, bottom: collapsible ? 6 : 16),
+                child: Column(
+                  children: [
+                    for (var i = 0; i < tiles.length; i += 2)
+                      Padding(
+                        padding: EdgeInsets.only(bottom: i + 2 < tiles.length ? gap : 0),
+                        child: IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(child: tiles[i]),
+                              // An odd last tile takes the whole row instead of leaving a gap.
+                              if (i + 1 < tiles.length) ...[
+                                SizedBox(width: gap),
+                                Expanded(child: tiles[i + 1]),
+                              ],
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-              ],
-            ),
+                    if (collapsible)
+                      InkWell(
+                        onTap: () => setState(() => _allEmotions = !_allEmotions),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Center(
+                            child: Text((_allEmotions ? 'hub_show_less' : 'hub_show_all').tr(),
+                                style: _ts(14, w: FontWeight.w600, color: Colors.white)),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -555,7 +590,7 @@ class _PracticesHubState extends State<PracticesHub> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(title, style: _ts(13, w: FontWeight.w600, color: Colors.white)),
+                            WholeWords(child: Text(title, style: _ts(13, w: FontWeight.w600, color: Colors.white))),
                           ],
                         ),
                       ),
@@ -651,33 +686,30 @@ class _PracticesHubState extends State<PracticesHub> {
         ),
       );
 
+  // The space between sections.
+  Widget get _air => SizedBox(height: getVerticalSize(28));
+
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: getPadding(left: 16, right: 16, top: 12, bottom: 24),
+      padding: getPadding(left: 18, right: 18, top: 26, bottom: 24),
       children: [
-        HeroBanner(
-          asset: 'assets/images/hub/star_06.jpg',
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('hub_title'.tr(), style: AppStyle.txtH1.copyWith(color: Colors.white)),
-            ],
-          ),
+        Padding(
+          padding: getPadding(left: 2),
+          child: Text('hub_title'.tr(), style: AppStyle.txtH1.copyWith(color: AppColors.textPrimary)),
         ),
+        SizedBox(height: getVerticalSize(18)),
         _sos(),
-        _request(),
-        FirstStepsChecklist(
-          onNoteState: () {
-            AppRoutes.currentRoute = AppRoutes.main;
-            Navigator.pushNamed(context, AppRoutes.main);
-          },
-        ),
+        SizedBox(height: getVerticalSize(16)),
+        _mySet(),
+        _air,
         _continue(),
         _programs(),
+        _air,
         _emotions(),
+        _air,
         _audio(),
+        SizedBox(height: getVerticalSize(14)),
         _b612(),
       ],
     );

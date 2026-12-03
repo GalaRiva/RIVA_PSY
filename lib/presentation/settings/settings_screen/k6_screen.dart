@@ -2,6 +2,8 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kDebugMode;
 import '../sources_screen/sources_screen.dart';
 import '../help_now_screen/help_now_screen.dart';
+import '../what_helps_screen/what_helps_screen.dart';
+import '../my_words_screen/my_words_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/app_export.dart';
@@ -122,6 +124,30 @@ class K6Screen extends GetWidget {
                               svgIcon: ImageConstant.imgUser,
                               controller: controller,
                               svgSize: 24,
+                            ),
+                            CardSettingsButtonWidget(
+                              context,
+                              onTap: () => Navigator.push(context,
+                                  MaterialPageRoute(builder: (_) => const WhatHelpsScreen())),
+                              title: 'wh_title',
+                              svgIcon: ImageConstant.imgHeart,
+                              controller: controller,
+                              svgSize: 20,
+                            ),
+                            SizedBox(
+                              height: getVerticalSize(21),
+                            ),
+                            CardSettingsButtonWidget(
+                              context,
+                              onTap: () => Navigator.push(context,
+                                  MaterialPageRoute(builder: (_) => const MyWordsScreen())),
+                              title: 'mw_title',
+                              svgIcon: ImageConstant.imgUser,
+                              controller: controller,
+                              svgSize: 24,
+                            ),
+                            SizedBox(
+                              height: getVerticalSize(21),
                             ),
                             GetBuilder(
                               builder: (K6Controller _c) => CardSettingsButtonWidget(context,

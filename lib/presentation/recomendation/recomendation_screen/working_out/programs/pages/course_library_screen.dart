@@ -20,6 +20,8 @@ class CourseLibraryScreen extends StatefulWidget {
 }
 
 class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
   List<CourseCard> _cards = [];
   bool _loaded = false;
   bool _hasPlan = false;
@@ -56,10 +58,11 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => Container(
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => courseSheetShell(_d, Container(
         padding: getPadding(left: 20, right: 20, top: 24, bottom: 28),
         decoration: BoxDecoration(
-          color: ColorConstant.whiteA700,
+          color: courseSheetBg(_d),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: SingleChildScrollView(
@@ -67,7 +70,7 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(task?.title ?? card.cardType, style: AppStyle.txtH2),
+              Text(task?.title ?? card.cardType, style: AppStyle.txtH2.copyWith(color: courseText(_d))),
               SizedBox(height: getVerticalSize(12)),
               if (task?.visual == 'chain')
                 ChainVisual(fields: task!.fields, values: card.values)
@@ -80,9 +83,9 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(f.label,
-                            style: courseCaption().copyWith(color: ColorConstant.gray500)),
+                            style: courseCaption().copyWith(color: courseMuted(_d))),
                         Text(card.values[f.id] == '1' ? '✓' : card.values[f.id]!,
-                            style: AppStyle.txtSFProDisplayLight16.copyWith(color: ColorConstant.gray800)),
+                            style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d))),
                       ],
                     ),
                   ),
@@ -96,28 +99,29 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
                       _reload();
                     },
                     child: Text('course_delete'.tr(),
-                        style: courseBody().copyWith(color: ColorConstant.gray500)),
+                        style: courseBody().copyWith(color: courseMuted(_d))),
                   ),
                   TextButton(
                     onPressed: () => Navigator.pop(ctx),
                     child: Text('close'.tr(),
-                        style: courseBody().copyWith(color: ColorConstant.gray800)),
+                        style: courseBody().copyWith(color: courseText(_d))),
                   ),
                 ],
               ),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _buildBody(context));
+  Widget build(BuildContext context) =>
+      courseShell(_d, widget.course.cover, CourseTextScale(child: _buildBody(context)));
 
   Widget _buildBody(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: courseBg(_d),
       body: SafeArea(
         child: Padding(
           padding: getPadding(left: 20, right: 20, top: 10, bottom: 12),
@@ -131,12 +135,12 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
                   onImage: false),
               SizedBox(height: getVerticalSize(20)),
               Text('course_my_library'.tr(),
-                  style: AppStyle.txtH1.copyWith(color: AppColors.textPrimary, fontSize: getFontSize(27))),
+                  style: AppStyle.txtH1.copyWith(color: courseText(_d), fontSize: getFontSize(27))),
               SizedBox(height: getVerticalSize(14)),
               if (_loaded && _cards.isEmpty)
                 Text('course_library_empty'.tr(),
                     style: AppStyle.txtSFProDisplayLight16
-                        .copyWith(color: AppColors.textPrimary.withOpacity(0.75), height: 1.55)),
+                        .copyWith(color: courseText(_d).withOpacity(0.75), height: 1.55)),
               if (_hasPlan)
                 Padding(
                   padding: getPadding(bottom: 14),
@@ -166,17 +170,17 @@ class _CourseLibraryScreenState extends State<CourseLibraryScreen> {
                                   children: [
                                     Text(_taskFor(c.cardType)?.title ?? c.cardType,
                                         style: AppStyle.txtSFProDisplayLight16.copyWith(
-                                            color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
+                                            color: courseText(_d), fontWeight: FontWeight.w600)),
                                     SizedBox(height: getVerticalSize(3)),
                                     Text(
                                         '${'course_card_round'.tr(namedArgs: {'n': '${c.round}'})} · '
                                         '${c.createdAt.day.toString().padLeft(2, '0')}.${c.createdAt.month.toString().padLeft(2, '0')}.${c.createdAt.year}',
                                         style: courseCaption()
-                                            .copyWith(color: courseMuted(false))),
+                                            .copyWith(color: courseMuted(_d))),
                                   ],
                                 ),
                               ),
-                              Icon(Icons.chevron_right_rounded, color: courseMuted(false)),
+                              Icon(Icons.chevron_right_rounded, color: courseMuted(_d)),
                             ],
                           ),
                         ),

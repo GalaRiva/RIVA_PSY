@@ -34,14 +34,14 @@ class ChainVisual extends StatelessWidget {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: ColorConstant.cyan700,
+                          color: courseAccent(CourseGlass.of(context)),
                         ),
                         child: Text('${i + 1}',
-                            style: courseCaption().copyWith(color: Colors.white)),
+                            style: courseCaption().copyWith(color: courseOnAccent(CourseGlass.of(context)))),
                       ),
                       if (i != nodes.length - 1)
                         Expanded(
-                          child: Container(width: 2, color: ColorConstant.cyan700.withOpacity(0.3)),
+                          child: Container(width: 2, color: courseAccent(CourseGlass.of(context)).withOpacity(0.3)),
                         ),
                     ],
                   ),
@@ -53,10 +53,10 @@ class ChainVisual extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(nodes[i].label,
-                            style: courseCaption().copyWith(color: ColorConstant.gray500)),
+                            style: courseCaption().copyWith(color: courseMuted(CourseGlass.of(context)))),
                         Text(values[nodes[i].id]!,
                             style: AppStyle.txtSFProDisplayLight16
-                                .copyWith(color: ColorConstant.gray800, height: 1.35)),
+                                .copyWith(color: courseText(CourseGlass.of(context)), height: 1.35)),
                       ],
                     ),
                   ),

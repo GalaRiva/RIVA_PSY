@@ -20,6 +20,8 @@ class CourseWelcomeScreen extends StatefulWidget {
 }
 
 class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
   final _page = PageController();
   int _index = 0;
 
@@ -56,9 +58,12 @@ class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     final last = _index >= _pages.length - 1;
-    return CourseTextScale(
+    return courseShell(
+        _d,
+        widget.course.cover,
+        CourseTextScale(
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: courseBg(_d),
         body: SafeArea(
           child: Column(
             children: [
@@ -70,7 +75,7 @@ class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
                     TextButton(
                       onPressed: () => Navigator.pop(context),
                       child: Text('onb_skip'.tr(),
-                          style: courseBody().copyWith(color: courseMuted(false))),
+                          style: courseBody().copyWith(color: courseMuted(_d))),
                     ),
                   ],
                 ),
@@ -88,17 +93,17 @@ class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
                         Container(
                           width: getSize(84),
                           height: getSize(84),
-                          decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primaryLight),
-                          child: Icon(_icon(_pages[i].icon), size: getSize(38), color: AppColors.primary),
+                          decoration: BoxDecoration(shape: BoxShape.circle, color: courseTint(_d)),
+                          child: Icon(_icon(_pages[i].icon), size: getSize(38), color: courseAccent(_d)),
                         ),
                         SizedBox(height: getVerticalSize(30)),
                         Text(_pages[i].title,
                             style: AppStyle.txtH1.copyWith(
-                                color: AppColors.textPrimary, fontSize: getFontSize(28), height: 1.15)),
+                                color: courseText(_d), fontSize: getFontSize(28), height: 1.15)),
                         SizedBox(height: getVerticalSize(16)),
                         Text(_pages[i].body,
                             style: AppStyle.txtSFProDisplayLight16.copyWith(
-                                color: AppColors.textPrimary.withOpacity(0.78),
+                                color: courseText(_d).withOpacity(0.78),
                                 height: 1.6,
                                 fontSize: getFontSize(17))),
                       ],
@@ -117,7 +122,7 @@ class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
                       height: 7,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4),
-                        color: i == _index ? AppColors.primary : AppColors.primary.withOpacity(0.2),
+                        color: i == _index ? courseAccent(_d) : courseAccent(_d).withOpacity(0.2),
                       ),
                     ),
                 ],
@@ -131,6 +136,6 @@ class _CourseWelcomeScreenState extends State<CourseWelcomeScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

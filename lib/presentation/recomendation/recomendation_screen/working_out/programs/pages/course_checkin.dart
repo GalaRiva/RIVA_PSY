@@ -5,6 +5,9 @@ import 'package:riva_psy/widgets/custom_button.dart';
 import 'package:riva_psy/widgets/helpline_link.dart';
 import 'package:riva_psy/widgets/pause_content.dart';
 
+import 'package:riva_psy/core/services/personalization/my_words.dart';
+import 'package:riva_psy/core/services/personalization/practice_marks.dart';
+
 import '../data/course_progress_store.dart';
 import '../models/course.dart';
 import '../widgets/course_ui.dart';
@@ -23,7 +26,8 @@ Future<void> showCourseCheckin({
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _CheckinSheet(course: course, progress: progress, onOpenStep: onOpenStep),
+    builder: (_) => courseSheetShell(
+        course.glass, _CheckinSheet(course: course, progress: progress, onOpenStep: onOpenStep)),
   );
 }
 
@@ -38,10 +42,20 @@ class _CheckinSheet extends StatefulWidget {
 }
 
 class _CheckinSheetState extends State<_CheckinSheet> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
   bool _worse = false;
 
   Future<void> _answer(String a) async {
     final p = widget.progress;
+    // The answer doubles as the "did it help?" mark (stored on the phone only).
+    PracticeMarks.add(PracticeMark(
+      key: 'course/${widget.course.id}',
+      kind: PracticeKind.course,
+      verdict: a == 'better' ? PracticeVerdict.helped : (a == 'same' ? PracticeVerdict.some : PracticeVerdict.no),
+      at: DateTime.now(),
+      word: PersonalizationContext.word(),
+    ));
     if (a == 'worse') {
       p.worseStreak += 1;
       await CourseProgressStore.save(widget.course.id, p);
@@ -64,10 +78,10 @@ class _CheckinSheetState extends State<_CheckinSheet> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(23),
-            border: Border.all(color: ColorConstant.cyan700.withOpacity(0.35)),
+            border: Border.all(color: courseAccent(_d).withOpacity(0.35)),
           ),
           child: Text(key.tr(),
-              style: AppStyle.txtSFProDisplayLight16.copyWith(color: ColorConstant.gray800)),
+              style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d))),
         ),
       ),
     );
@@ -75,13 +89,13 @@ class _CheckinSheetState extends State<_CheckinSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final body = AppStyle.txtSFProDisplayLight16.copyWith(color: ColorConstant.gray800, height: 1.5);
+    final body = AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d), height: 1.5);
     final calmId = widget.course.calmStepId;
     final calm = calmId == null ? null : widget.course.steps.where((s) => s.id == calmId).toList();
     return Container(
       padding: getPadding(left: 20, right: 20, top: 22, bottom: 26),
       decoration: BoxDecoration(
-        color: ColorConstant.whiteA700,
+        color: courseSheetBg(_d),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea(
@@ -95,18 +109,18 @@ class _CheckinSheetState extends State<_CheckinSheet> {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(color: ColorConstant.gray50, borderRadius: BorderRadius.circular(2)),
+                  decoration: BoxDecoration(color: courseLine(_d), borderRadius: BorderRadius.circular(2)),
                 ),
               ),
               SizedBox(height: getVerticalSize(18)),
               if (!_worse) ...[
-                Text('course_checkin_title'.tr(), style: AppStyle.txtH2),
+                Text('course_checkin_title'.tr(), style: AppStyle.txtH2.copyWith(color: courseText(_d))),
                 SizedBox(height: getVerticalSize(14)),
                 _option('course_checkin_better', 'better'),
                 _option('course_checkin_same', 'same'),
                 _option('course_checkin_worse', 'worse'),
               ] else ...[
-                Text('course_checkin_worse_title'.tr(), style: AppStyle.txtH2),
+                Text('course_checkin_worse_title'.tr(), style: AppStyle.txtH2.copyWith(color: courseText(_d))),
                 SizedBox(height: getVerticalSize(12)),
                 const PauseContent(),
                 SizedBox(height: getVerticalSize(12)),
@@ -130,13 +144,13 @@ class _CheckinSheetState extends State<_CheckinSheet> {
                     },
                   ),
                 ],
-                const HelplineLink(),
+                HelplineLink(color: courseMuted(_d)),
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: Text('close'.tr(),
-                        style: courseBody().copyWith(color: ColorConstant.gray800)),
+                        style: courseBody().copyWith(color: courseText(_d))),
                   ),
                 ),
               ],

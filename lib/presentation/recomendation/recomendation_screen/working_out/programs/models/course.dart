@@ -312,7 +312,9 @@ class WeeklyQuestion {
   final String id;
   final String label;
   final ScaleRecord? record;
-  WeeklyQuestion(this.id, this.label, [this.record]);
+  // A few words for the compact weekly card; the question itself if none given.
+  final String short;
+  WeeklyQuestion(this.id, this.label, [this.record, String? short]) : short = short ?? label;
 }
 
 class ScreeningQuestion {
@@ -373,6 +375,10 @@ class Course {
   final bool dailyThought;
   // Reading cards ("micro") say "Прочитано" once marked and fold away.
   final bool microRead;
+  // The course is drawn dark, as translucent glass over its own picture.
+  final bool glass;
+  // On the course page the picture behind is far out of focus, a mood only.
+  final bool softBackdrop;
   final List<AboutBlock> about;
   final List<CourseModule> modules;
   // A calm "if it is hard right now" block at the top of the course page.
@@ -407,6 +413,8 @@ class Course {
     this.gateDays = 1,
     this.dailyThought = false,
     this.microRead = false,
+    this.glass = false,
+    this.softBackdrop = false,
     this.about = const [],
     this.modules = const [],
     this.helpBlock = false,
@@ -440,7 +448,8 @@ class Course {
         specialistTitle: j['specialist_title'] == null ? null : loc(j['specialist_title'], lang),
         specialistBody: j['specialist_body'] == null ? null : loc(j['specialist_body'], lang),
         weekly: ((j['weekly'] as List?) ?? [])
-            .map((w) => WeeklyQuestion(w['id'] as String, loc(w['label'], lang), ScaleRecord.fromJson(w['record'], lang)))
+            .map((w) => WeeklyQuestion(w['id'] as String, loc(w['label'], lang), ScaleRecord.fromJson(w['record'], lang),
+                w['short'] == null ? null : loc(w['short'], lang)))
             .toList(),
         planTypes: ((j['plan_types'] as List?) ?? []).map((e) => e.toString()).toList(),
         introAudioDocId: j['intro_audio_doc_id'] as String?,
@@ -509,6 +518,8 @@ class Course {
         gateDays: (j['gate_days'] as num?)?.toInt() ?? 1,
         dailyThought: (j['daily_thought'] as bool?) ?? false,
         microRead: (j['micro_read'] as bool?) ?? false,
+        glass: (j['glass_dark'] as bool?) ?? false,
+        softBackdrop: (j['soft_backdrop'] as bool?) ?? false,
         helpBlock: (j['help_block'] as bool?) ?? false,
         modules: ((j['modules'] as List?) ?? [])
             .map((m) => CourseModule(

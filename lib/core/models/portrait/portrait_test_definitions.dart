@@ -37,6 +37,9 @@ const List<PortraitTestId> kPortraitNumberedOrder = [
   PortraitTestId.futureOutlook,
 ];
 
+/// How long after a finished test the next one opens.
+const Duration kPortraitUnlockGap = Duration(hours: 8);
+
 // Tests 1-6 free, paywall shown after test 6 and when attempting to open
 // test 7 — confirmed final decision, PROJECT_CONTEXT.md §62.
 const int kPortraitFreeTestCount = 6;

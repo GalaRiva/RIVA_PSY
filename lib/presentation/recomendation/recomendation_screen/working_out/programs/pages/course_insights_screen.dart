@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:riva_psy/core/app_export.dart';
-import 'package:riva_psy/theme/app_colors.dart';
 
 import '../data/course_progress_store.dart';
 import '../data/course_records.dart';
@@ -25,6 +24,10 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
   List<CourseCard> _cards = [];
   final Map<String, double> _weekly = {};
   bool _saving = false;
+  bool _saved = false; // this week's marks are stored and not changed since
+
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
 
   @override
   void initState() {
@@ -67,122 +70,240 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
     }
     await _reload();
     if (mounted) {
-      setState(() => _saving = false);
+      setState(() {
+        _saving = false;
+        _saved = true;
+      });
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('course_saved'.tr())));
     }
   }
 
   static const _seriesColors = [Color(0xFF1499A1), Color(0xFFC9A227), Color(0xFF7B6FA8), Color(0xFFC46B5A)];
 
-  Widget _title(String key) => Padding(
-        padding: getPadding(top: 22, bottom: 8),
-        child: Text(key.tr().toUpperCase(),
-            style: courseCaption()
-                .copyWith(color: ColorConstant.cyan700, letterSpacing: 0.5)),
+  Widget _heading(String text) => Padding(
+        padding: getPadding(top: 26, bottom: 10, left: 4),
+        child: Text(text, style: AppStyle.txtH2.copyWith(color: courseText(_d), fontWeight: FontWeight.w600)),
       );
 
-  Widget _weeklySection() {
+  List<CourseCard> get _history => _of('weekly').reversed.toList(); // oldest first
+
+  // One card for the whole week: a short name, the number, a thin slider.
+  Widget _weekCard() {
     final qs = widget.course.weekly;
     if (qs.isEmpty) return const SizedBox.shrink();
-    final small = courseCaption().copyWith(color: ColorConstant.gray500);
-    final history = _of('weekly').reversed.toList(); // oldest first
-    final last = history.length > 12 ? history.sublist(history.length - 12) : history;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _title('course_dyn_week'),
-        for (final q in qs)
-          Padding(
-            padding: getPadding(bottom: 10),
-            child: SoftCard(
-              padding: getPadding(left: 16, top: 12, right: 12, bottom: 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    final history = _history;
+    final lastAt = history.isEmpty ? null : history.last.createdAt;
+    String two(int n) => n.toString().padLeft(2, '0');
+    return Padding(
+      padding: getPadding(top: 18),
+      child: SoftCard(
+        radius: 26,
+        padding: getPadding(left: 18, top: 16, right: 18, bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Expanded(
+                  child: Text('course_dyn_this_week'.tr(),
+                      style: AppStyle.txtH2.copyWith(color: courseText(_d), fontWeight: FontWeight.w600)),
+                ),
+                Text('course_dyn_scale'.tr(), style: courseCaption().copyWith(color: courseMuted(_d))),
+              ],
+            ),
+            for (final q in qs) ...[
+              SizedBox(height: getVerticalSize(14)),
+              Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(q.label,
-                            style: courseBody()
-                                .copyWith(color: AppColors.textPrimary, height: 1.35)),
-                      ),
-                      SizedBox(width: getHorizontalSize(10)),
-                      Text('${(_weekly[q.id] ?? 5).round()}',
-                          style: AppStyle.txtH1.copyWith(color: AppColors.primary, fontSize: getFontSize(26))),
-                    ],
+                  Expanded(
+                    child: Text(q.short, style: courseBody().copyWith(color: courseSoft(_d), height: 1.3)),
                   ),
-                  SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                        trackHeight: 4, thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8)),
+                  SizedBox(width: getHorizontalSize(10)),
+                  Text('${(_weekly[q.id] ?? 5).round()}',
+                      style: AppStyle.txtH2.copyWith(color: courseAccent(_d), fontWeight: FontWeight.w600)),
+                ],
+              ),
+              Semantics(
+                label: q.label,
+                child: SliderTheme(
+                  data: SliderTheme.of(context).copyWith(
+                      trackHeight: 4,
+                      thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
+                      overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+                      tickMarkShape: SliderTickMarkShape.noTickMark),
+                  child: SizedBox(
+                    height: getVerticalSize(34),
                     child: Slider(
                       value: _weekly[q.id] ?? 5,
                       min: 0,
                       max: 10,
                       divisions: 10,
-                      activeColor: AppColors.primary,
-                      inactiveColor: AppColors.primary.withOpacity(0.15),
-                      onChanged: (v) => setState(() => _weekly[q.id] = v),
+                      activeColor: courseAccent(_d),
+                      inactiveColor: courseAccent(_d).withOpacity(0.18),
+                      onChanged: (v) => setState(() {
+                        _weekly[q.id] = v;
+                        _saved = false;
+                      }),
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
-        SizedBox(height: getVerticalSize(4)),
-        CapsuleButton(label: 'course_save'.tr(), onTap: _saving ? null : _saveWeekly),
-        SizedBox(height: getVerticalSize(12)),
-        if (last.length < 2)
-          Text('course_dyn_chart_hint'.tr(), style: small)
-        else ...[
-          SizedBox(
-            height: getVerticalSize(150),
-            child: LineChart(
-              LineChartData(
-                minY: 0,
-                maxY: 10,
-                gridData: FlGridData(
-                    show: true,
-                    drawVerticalLine: false,
-                    horizontalInterval: 5,
-                    getDrawingHorizontalLine: (_) =>
-                        FlLine(color: ColorConstant.gray50, strokeWidth: 1)),
-                titlesData: const FlTitlesData(show: false),
-                borderData: FlBorderData(show: false),
-                lineTouchData: const LineTouchData(enabled: false),
-                lineBarsData: [
-                  for (var qi = 0; qi < qs.length; qi++)
-                    LineChartBarData(
-                      spots: [
-                        for (var i = 0; i < last.length; i++)
-                          FlSpot(i.toDouble(), double.tryParse(last[i].values[qs[qi].id] ?? '') ?? 0),
-                      ],
-                      isCurved: true,
-                      color: _seriesColors[qi % _seriesColors.length],
-                      barWidth: 2.5,
-                      dotData: const FlDotData(show: true),
-                    ),
-                ],
+            ],
+            SizedBox(height: getVerticalSize(16)),
+            CapsuleButton(
+                label: (_saved ? 'course_dyn_marked' : 'course_dyn_mark').tr(),
+                icon: _saved ? Icons.check_rounded : null,
+                onTap: _saving || _saved ? null : _saveWeekly),
+            if (lastAt != null && !_saved) ...[
+              SizedBox(height: getVerticalSize(8)),
+              Center(
+                child: Text(
+                    'course_dyn_last_mark'.tr(namedArgs: {'date': '${two(lastAt.day)}.${two(lastAt.month)}'}),
+                    style: courseCaption().copyWith(color: courseMuted(_d))),
               ),
-            ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _historySection() {
+    final qs = widget.course.weekly;
+    final history = _history;
+    if (qs.isEmpty || history.length < 2) return const SizedBox.shrink();
+    final last = history.length > 12 ? history.sublist(history.length - 12) : history;
+    final small = courseCaption().copyWith(color: courseMuted(_d));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _heading('course_dyn_history'.tr()),
+        SoftCard(
+          radius: 26,
+          padding: getPadding(left: 16, top: 18, right: 16, bottom: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: getVerticalSize(150),
+                child: LineChart(
+                  LineChartData(
+                    minY: 0,
+                    maxY: 10,
+                    gridData: FlGridData(
+                        show: true,
+                        drawVerticalLine: false,
+                        horizontalInterval: 5,
+                        getDrawingHorizontalLine: (_) => FlLine(color: courseLine(_d), strokeWidth: 1)),
+                    titlesData: const FlTitlesData(show: false),
+                    borderData: FlBorderData(show: false),
+                    lineTouchData: const LineTouchData(enabled: false),
+                    lineBarsData: [
+                      for (var qi = 0; qi < qs.length; qi++)
+                        LineChartBarData(
+                          spots: [
+                            for (var i = 0; i < last.length; i++)
+                              FlSpot(i.toDouble(), double.tryParse(last[i].values[qs[qi].id] ?? '') ?? 0),
+                          ],
+                          isCurved: true,
+                          preventCurveOverShooting: true,
+                          color: _seriesColors[qi % _seriesColors.length],
+                          barWidth: 2.5,
+                          dotData: const FlDotData(show: true),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: getVerticalSize(14)),
+              for (var qi = 0; qi < qs.length; qi++)
+                Padding(
+                  padding: getPadding(bottom: 6),
+                  child: Row(
+                    children: [
+                      Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle, color: _seriesColors[qi % _seriesColors.length])),
+                      SizedBox(width: getHorizontalSize(8)),
+                      Expanded(child: Text(qs[qi].short, style: small)),
+                    ],
+                  ),
+                ),
+              SizedBox(height: getVerticalSize(4)),
+              Text('course_dyn_not_score'.tr(), style: small),
+            ],
           ),
-          SizedBox(height: getVerticalSize(8)),
-          for (var qi = 0; qi < qs.length; qi++)
-            Padding(
-              padding: getPadding(bottom: 4),
-              child: Row(
+        ),
+      ],
+    );
+  }
+
+  bool get _hasChains => _of('chain').isNotEmpty || widget.course.steps.any((s) => s.task.cardType == 'chain');
+
+  bool get _hasWaves =>
+      _of('wave').isNotEmpty ||
+      widget.course.tools.any((t) =>
+          t.pages.any((p) => p.scaleId == 'before') && t.pages.any((p) => p.scaleId == 'after'));
+
+  // What is not there yet, together in one quiet card with how far along it is,
+  // instead of a heading and a grey sentence for each.
+  Widget _laterCard() {
+    final rows = <Widget>[];
+    void add(IconData icon, String title, String how, int done, int total) {
+      if (done >= total) return;
+      rows.add(Padding(
+        padding: getPadding(top: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: getSize(38),
+              height: getSize(38),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: courseTint(_d)),
+              child: Icon(icon, size: getSize(19), color: courseAccent(_d)),
+            ),
+            SizedBox(width: getHorizontalSize(12)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                      width: 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle, color: _seriesColors[qi % _seriesColors.length])),
-                  SizedBox(width: getHorizontalSize(8)),
-                  Expanded(child: Text(qs[qi].label, style: small)),
+                  Text(title, style: courseBody().copyWith(color: courseText(_d), fontWeight: FontWeight.w600)),
+                  SizedBox(height: getVerticalSize(2)),
+                  Text(how, style: courseCaption().copyWith(color: courseMuted(_d))),
                 ],
               ),
             ),
-          Text('course_dyn_not_score'.tr(), style: small),
-        ],
+            SizedBox(width: getHorizontalSize(8)),
+            Text('course_dyn_progress'.tr(namedArgs: {'done': '$done', 'total': '$total'}),
+                style: courseCaption().copyWith(color: courseMuted(_d))),
+          ],
+        ),
+      ));
+    }
+
+    if (widget.course.weekly.isNotEmpty) {
+      add(Icons.show_chart_rounded, 'course_dyn_chart_title'.tr(), 'course_dyn_chart_how'.tr(), _history.length, 2);
+    }
+    if (_hasChains) {
+      add(Icons.link_rounded, 'course_dyn_triggers'.tr(), 'course_dyn_triggers_how'.tr(), _of('chain').length, 3);
+    }
+    if (_hasWaves) {
+      add(Icons.waves_rounded, 'course_dyn_wave'.tr(), 'course_dyn_wave_how'.tr(), _of('wave').length, 3);
+    }
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _heading('course_dyn_later'.tr()),
+        SoftCard(
+          radius: 26,
+          padding: getPadding(left: 16, top: 2, right: 16, bottom: 16),
+          child: Column(children: rows),
+        ),
       ],
     );
   }
@@ -191,16 +312,8 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
   // per field, and lists what repeats.
   Widget _triggersSection() {
     final chains = _of('chain');
-    final small = courseCaption().copyWith(color: ColorConstant.gray500);
-    if (chains.length < 3) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _title('course_dyn_triggers'),
-          Text('course_dyn_triggers_hint'.tr(), style: small),
-        ],
-      );
-    }
+    if (chains.length < 3) return const SizedBox.shrink();
+    final small = courseCaption().copyWith(color: courseMuted(_d));
     CourseTask? task;
     for (final s in widget.course.steps) {
       if (s.task.cardType == 'chain') task = s.task;
@@ -244,18 +357,18 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
                       child: Text(display[e.key]!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: courseBody().copyWith(color: ColorConstant.gray800)),
+                          style: courseBody().copyWith(color: courseText(_d))),
                     ),
                     Expanded(
                       child: Stack(
                         children: [
-                          Container(height: 8, decoration: BoxDecoration(color: ColorConstant.gray50, borderRadius: BorderRadius.circular(4))),
+                          Container(height: 8, decoration: BoxDecoration(color: courseLine(_d), borderRadius: BorderRadius.circular(4))),
                           FractionallySizedBox(
                             widthFactor: (e.value / chains.length).clamp(0.05, 1.0),
                             child: Container(
                                 height: 8,
                                 decoration: BoxDecoration(
-                                    color: ColorConstant.cyan700.withOpacity(0.7),
+                                    color: courseAccent(_d).withOpacity(0.7),
                                     borderRadius: BorderRadius.circular(4))),
                           ),
                         ],
@@ -273,25 +386,26 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _title('course_dyn_triggers'),
-        if (blocks.isEmpty) Text('course_dyn_nothing_repeats'.tr(), style: small) else ...blocks,
-        Text('course_dyn_descr_only'.tr(), style: small),
+        _heading('course_dyn_triggers'.tr()),
+        SoftCard(
+          radius: 26,
+          padding: getPadding(left: 16, top: 16, right: 16, bottom: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (blocks.isEmpty) Text('course_dyn_nothing_repeats'.tr(), style: small) else ...blocks,
+              Text('course_dyn_descr_only'.tr(), style: small),
+            ],
+          ),
+        ),
       ],
     );
   }
 
   Widget _waveSection() {
     final waves = _of('wave');
-    final small = courseCaption().copyWith(color: ColorConstant.gray500);
-    if (waves.length < 3) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _title('course_dyn_wave'),
-          Text('course_dyn_wave_hint'.tr(), style: small),
-        ],
-      );
-    }
+    if (waves.length < 3) return const SizedBox.shrink();
+    final small = courseCaption().copyWith(color: courseMuted(_d));
     double avg(String k) =>
         waves.map((w) => double.tryParse(w.values[k] ?? '') ?? 0).reduce((a, b) => a + b) / waves.length;
     final b = avg('before');
@@ -300,30 +414,40 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _title('course_dyn_wave'),
-        Text(
-            'course_dyn_wave_text'.tr(namedArgs: {
-              'before': b.toStringAsFixed(1),
-              'after': a.toStringAsFixed(1),
-              'n': '${waves.length}',
-              'lower': '$lower',
-            }),
-            style: AppStyle.txtSFProDisplayLight16.copyWith(color: ColorConstant.gray800, height: 1.5)),
-        SizedBox(height: getVerticalSize(6)),
-        Text('course_dyn_wave_note'.tr(), style: small),
+        _heading('course_dyn_wave'.tr()),
+        SoftCard(
+          radius: 26,
+          padding: getPadding(left: 16, top: 16, right: 16, bottom: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  'course_dyn_wave_text'.tr(namedArgs: {
+                    'before': b.toStringAsFixed(1),
+                    'after': a.toStringAsFixed(1),
+                    'n': '${waves.length}',
+                    'lower': '$lower',
+                  }),
+                  style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d), height: 1.5)),
+              SizedBox(height: getVerticalSize(6)),
+              Text('course_dyn_wave_note'.tr(), style: small),
+            ],
+          ),
+        ),
       ],
     );
   }
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _buildBody(context));
+  Widget build(BuildContext context) =>
+      courseShell(_d, widget.course.cover, CourseTextScale(child: _buildBody(context)));
 
   Widget _buildBody(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: courseBg(_d),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: getPadding(left: 20, right: 20, top: 10, bottom: 28),
+          padding: getPadding(left: 20, right: 20, top: 10, bottom: 32),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -332,16 +456,28 @@ class _CourseInsightsScreenState extends State<CourseInsightsScreen> {
                   onTap: () => Navigator.pop(context),
                   tooltip: 'back'.tr(),
                   onImage: false),
-              SizedBox(height: getVerticalSize(20)),
+              SizedBox(height: getVerticalSize(18)),
               Text('course_dynamics'.tr(),
-                  style: AppStyle.txtH1.copyWith(color: AppColors.textPrimary, fontSize: getFontSize(27))),
-              SizedBox(height: getVerticalSize(8)),
-              Text('course_dyn_intro'.tr(),
-                  style: AppStyle.txtSFProDisplayLight16
-                      .copyWith(color: AppColors.textPrimary.withOpacity(0.75), height: 1.55)),
-              _weeklySection(),
+                  style: AppStyle.txtH1.copyWith(color: courseText(_d), fontSize: getFontSize(27))),
+              SizedBox(height: getVerticalSize(6)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: getPadding(top: 2),
+                    child: Icon(Icons.lock_outline_rounded, size: getSize(16), color: courseMuted(_d)),
+                  ),
+                  SizedBox(width: getHorizontalSize(6)),
+                  Expanded(
+                    child: Text('course_dyn_private'.tr(), style: courseCaption().copyWith(color: courseMuted(_d))),
+                  ),
+                ],
+              ),
+              _weekCard(),
+              _historySection(),
               _triggersSection(),
               _waveSection(),
+              _laterCard(),
             ],
           ),
         ),

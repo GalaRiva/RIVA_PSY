@@ -23,6 +23,7 @@ import 'core/utils/color_constant.dart';
 import 'theme/app_theme.dart';
 import 'widgets/fullscreen_audio_player_screen.dart';
 import 'widgets/mini_player_bar.dart';
+import 'widgets/practice_feedback.dart';
 
 void main() async {
     final _mainSw = Stopwatch()..start();
@@ -201,6 +202,8 @@ class MyApp extends StatelessWidget {
             children: [
               child!,
               const MiniPlayerBar(),
+              // "Did it help?" after a catalog audio ends (answers stay on the phone).
+              const PracticeFeedbackHost(),
             ],
           ),
         ),

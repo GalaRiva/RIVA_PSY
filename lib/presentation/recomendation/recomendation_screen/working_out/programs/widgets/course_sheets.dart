@@ -29,7 +29,7 @@ Future<void> showStepDoneSheet({
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => CourseTextScale(
+    builder: (ctx) => courseSheetShell(course.glass, CourseTextScale(
       child: _SheetFrame(
         child: _DoneBody(
           course: course,
@@ -43,7 +43,7 @@ Future<void> showStepDoneSheet({
           onClose: () => Navigator.pop(ctx),
         ),
       ),
-    ),
+    )),
   );
 }
 
@@ -57,7 +57,7 @@ Future<void> showTomorrowSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => CourseTextScale(
+    builder: (ctx) => courseSheetShell(course.glass, CourseTextScale(
       child: _SheetFrame(
         child: Padding(
           padding: getPadding(left: 24, right: 24, top: 8, bottom: 8),
@@ -65,7 +65,7 @@ Future<void> showTomorrowSheet(
               course: course, step: step, onClose: () => Navigator.pop(ctx), previousFirst: previousFirst),
         ),
       ),
-    ),
+    )),
   );
 }
 
@@ -76,8 +76,8 @@ class _SheetFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.background,
+      decoration: BoxDecoration(
+        color: courseSheetBg(CourseGlass.of(context)),
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: SafeArea(
@@ -90,7 +90,7 @@ class _SheetFrame extends StatelessWidget {
               Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(color: AppColors.divider, borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(color: courseLine(CourseGlass.of(context)), borderRadius: BorderRadius.circular(2)),
               ),
               SizedBox(height: getVerticalSize(8)),
               child,
@@ -130,16 +130,16 @@ class _DoneBody extends StatelessWidget {
           Container(
             width: getSize(48),
             height: getSize(48),
-            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.primaryLight),
-            child: Icon(Icons.check_rounded, color: AppColors.primary, size: getSize(26)),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: courseTint(CourseGlass.of(context))),
+            child: Icon(Icons.check_rounded, color: courseAccent(CourseGlass.of(context)), size: getSize(26)),
           ),
           SizedBox(height: getVerticalSize(16)),
           Text('course_step_done_title'.tr(),
-              style: AppStyle.txtH1.copyWith(color: AppColors.textPrimary, fontSize: getFontSize(26), height: 1.15)),
+              style: AppStyle.txtH1.copyWith(color: courseText(CourseGlass.of(context)), fontSize: getFontSize(26), height: 1.15)),
           SizedBox(height: getVerticalSize(8)),
           // When the next step opens only tomorrow, don't say "now or later".
           Text((step != null && nextBlocked ? 'course_step_done_wait' : 'course_step_done_body').tr(),
-              style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseSoft(false), height: 1.5)),
+              style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseSoft(CourseGlass.of(context)), height: 1.5)),
           if (step != null) ...[
             SizedBox(height: getVerticalSize(20)),
             if (nextBlocked)
@@ -153,7 +153,7 @@ class _DoneBody extends StatelessWidget {
               onPressed: onClose,
               style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
               child: Text('course_later'.tr(),
-                  style: courseBody().copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                  style: courseBody().copyWith(color: courseAccent(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
             ),
           ),
         ],
@@ -187,7 +187,7 @@ class _NextTile extends StatelessWidget {
             if (cover != null) SizedBox(width: getHorizontalSize(14)),
             Expanded(
               child: Text(step.title,
-                  style: AppStyle.txtH2.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600, height: 1.2)),
+                  style: AppStyle.txtH2.copyWith(color: courseText(CourseGlass.of(context)), fontWeight: FontWeight.w600, height: 1.2)),
             ),
           ],
         ),
@@ -245,20 +245,20 @@ class _TomorrowCardState extends State<_TomorrowCard> {
       children: [
         Row(
           children: [
-            Icon(Icons.wb_twilight_rounded, color: AppColors.primary, size: getSize(22)),
+            Icon(Icons.wb_twilight_rounded, color: courseAccent(CourseGlass.of(context)), size: getSize(22)),
             SizedBox(width: getHorizontalSize(10)),
             Expanded(
               child: Text((widget.previousFirst ? 'course_prev_first_title' : 'course_next_tomorrow_title').tr(),
-                  style: AppStyle.txtH2.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600, height: 1.2)),
+                  style: AppStyle.txtH2.copyWith(color: courseText(CourseGlass.of(context)), fontWeight: FontWeight.w600, height: 1.2)),
             ),
           ],
         ),
         SizedBox(height: getVerticalSize(8)),
         Text((widget.previousFirst ? 'course_prev_first_body' : 'course_next_tomorrow_body').tr(),
-            style: courseBody().copyWith(color: courseSoft(false), height: 1.5)),
+            style: courseBody().copyWith(color: courseSoft(CourseGlass.of(context)), height: 1.5)),
         SizedBox(height: getVerticalSize(8)),
         Text(widget.step.title,
-            style: courseBody().copyWith(color: courseMuted(false), fontWeight: FontWeight.w600)),
+            style: courseBody().copyWith(color: courseMuted(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
         SizedBox(height: getVerticalSize(16)),
         if (widget.previousFirst)
           const SizedBox.shrink()
@@ -267,7 +267,7 @@ class _TomorrowCardState extends State<_TomorrowCard> {
         else
           Text((_set! ? 'course_reminder_set' : 'course_reminder_off').tr(),
               style: courseBody()
-                  .copyWith(color: _set! ? AppColors.primary : courseMuted(false), fontWeight: FontWeight.w600)),
+                  .copyWith(color: _set! ? courseAccent(CourseGlass.of(context)) : courseMuted(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
         if (!widget.embedded) ...[
           SizedBox(height: getVerticalSize(6)),
           Center(
@@ -275,7 +275,7 @@ class _TomorrowCardState extends State<_TomorrowCard> {
               onPressed: widget.onClose,
               style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
               child: Text('course_later'.tr(),
-                  style: courseBody().copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                  style: courseBody().copyWith(color: courseAccent(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
             ),
           ),
         ],
@@ -285,7 +285,7 @@ class _TomorrowCardState extends State<_TomorrowCard> {
     return Container(
       width: double.infinity,
       padding: getPadding(left: 16, top: 16, right: 16, bottom: 16),
-      decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(color: courseTint(CourseGlass.of(context)), borderRadius: BorderRadius.circular(22)),
       child: inner,
     );
   }

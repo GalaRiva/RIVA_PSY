@@ -61,7 +61,7 @@ class _ProgramsPageState extends State<ProgramsPage> {
           else
             for (final c in courses)
               Padding(
-                padding: getPadding(bottom: 12),
+                padding: getPadding(bottom: 22),
                 child: _CourseCard(
                   course: c,
                   done: _done[c.id] ?? 0,

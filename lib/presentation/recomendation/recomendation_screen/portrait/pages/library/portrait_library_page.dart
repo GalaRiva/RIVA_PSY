@@ -10,6 +10,7 @@ import '../../../../../../core/user_data/user.dart';
 import '../../bloc/portrait_cubit.dart';
 import '../../bloc/portrait_state.dart';
 import '../../widgets/portrait_countdown.dart';
+import '../../widgets/projection_background.dart';
 import '../../widgets/projection_orb.dart';
 import '../finale/portrait_finale_page.dart';
 import '../paywall/portrait_paywall_page.dart';
@@ -34,8 +35,7 @@ class PortraitLibraryPage extends StatelessWidget {
           );
         }
 
-        return ColoredBox(
-          color: _kProjectionBg,
+        return ProjectionBackground(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -96,12 +96,18 @@ class PortraitLibraryPage extends StatelessWidget {
   }
 
   void _openTest(BuildContext context, PortraitTestId id, int index) {
+    // Their own finished result stays readable, tariff or not.
+    final cubit = context.read<PortraitCubit>();
+    if (cubit.state.hasResultFor(id)) {
+      cubit.openResult(id);
+      return;
+    }
     final requiresTariff = index >= kPortraitFreeTestCount;
     if (requiresTariff && !CurrentUser.tariffIsOrion()) {
       Navigator.push(context, MaterialPageRoute(builder: (_) => const PortraitPaywallPage()));
       return;
     }
-    context.read<PortraitCubit>().selectTest(id);
+    cubit.selectTest(id);
   }
 }
 

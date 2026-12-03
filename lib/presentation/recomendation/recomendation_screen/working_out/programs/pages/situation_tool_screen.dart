@@ -28,6 +28,8 @@ class SituationToolScreen extends StatefulWidget {
 }
 
 class _SituationToolScreenState extends State<SituationToolScreen> {
+  // Dark glass over the course picture (see CourseBackdrop).
+  bool get _d => widget.course.glass;
   int _index = 0;
   // Latest saved card per card type, loaded once (see initState).
   final Map<String, CourseCard?> _cards = {};
@@ -220,10 +222,10 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
           children: [
             Text(inline.label,
                 style: AppStyle.txtSFProDisplayLight16
-                    .copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
+                    .copyWith(color: courseText(_d), fontWeight: FontWeight.w600)),
             SizedBox(height: getVerticalSize(4)),
             Text('course_inline_hint'.tr(),
-                style: courseCaption().copyWith(color: courseMuted(false), height: 1.4)),
+                style: courseCaption().copyWith(color: courseMuted(_d), height: 1.4)),
             SizedBox(height: getVerticalSize(12)),
             Wrap(
               spacing: 8,
@@ -239,12 +241,12 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                     child: Container(
                       padding: getPadding(left: 12, right: 12, top: 8, bottom: 8),
                       decoration: BoxDecoration(
-                        color: ctrl.text == c ? AppColors.primary : AppColors.primaryLight.withOpacity(0.7),
+                        color: ctrl.text == c ? courseAccent(_d) : courseTint(_d).withOpacity(0.7),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: Text(c,
                           style: courseBody().copyWith(
-                              color: ctrl.text == c ? Colors.white : AppColors.primary,
+                              color: ctrl.text == c ? courseOnAccent(_d) : courseAccent(_d),
                               fontWeight: FontWeight.w600)),
                     ),
                   ),
@@ -256,18 +258,18 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
               minLines: 1,
               maxLines: 3,
               onChanged: (_) => setState(() {}),
-              style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textPrimary),
-              cursorColor: AppColors.primary,
+              style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d)),
+              cursorColor: courseAccent(_d),
               decoration: InputDecoration(
                 hintText: 'course_inline_own'.tr(),
                 filled: true,
-                fillColor: AppColors.background,
+                fillColor: courseBg(_d),
                 contentPadding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                 enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.divider)),
+                    borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: courseLine(_d))),
                 focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 1.4)),
+                    borderSide: BorderSide(color: courseAccent(_d), width: 1.4)),
               ),
             ),
             SizedBox(height: getVerticalSize(12)),
@@ -303,18 +305,18 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
           Padding(
             padding: getPadding(top: 20),
             child: SoftCard(
-              color: AppColors.primaryLight,
+              color: courseTint(_d),
               padding: getPadding(left: 18, top: 16, right: 18, bottom: 16),
               radius: 22,
               child: Text(values.first,
-                  style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textPrimary, height: 1.55)),
+                  style: AppStyle.txtSFProDisplayLight16.copyWith(color: courseText(_d), height: 1.55)),
             ),
           ),
           TextButton(
             onPressed: () => setState(() => _editing.add(_index)),
             style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36)),
             child: Text('course_inline_change'.tr(),
-                style: courseBody().copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                style: courseBody().copyWith(color: courseAccent(_d), fontWeight: FontWeight.w600)),
           ),
         ],
       );
@@ -326,12 +328,12 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
     return Padding(
       padding: getPadding(top: 20),
       child: SoftCard(
-        color: hasOwn ? AppColors.primaryLight : null,
+        color: hasOwn ? courseTint(_d) : null,
         padding: getPadding(left: 18, top: 16, right: 18, bottom: 16),
         radius: 22,
         child: Text(text,
             style: AppStyle.txtSFProDisplayLight16.copyWith(
-                color: hasOwn ? AppColors.textPrimary : courseMuted(false),
+                color: hasOwn ? courseText(_d) : courseMuted(_d),
                 height: 1.55,
                 fontStyle: hasOwn ? FontStyle.normal : FontStyle.italic)),
       ),
@@ -355,11 +357,11 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
               children: [
                 Expanded(
                   child: Text(page.scaleLabel,
-                      style: courseBody().copyWith(color: courseMuted(false), height: 1.3)),
+                      style: courseBody().copyWith(color: courseMuted(_d), height: 1.3)),
                 ),
                 SizedBox(width: getHorizontalSize(12)),
-                Text(set ? '${v.round()}' : '–',
-                    style: AppStyle.txtH1.copyWith(color: AppColors.primary, fontSize: getFontSize(34))),
+                Text(set ? '${v.round()}' : '',
+                    style: AppStyle.txtH1.copyWith(color: courseAccent(_d), fontSize: getFontSize(34))),
               ],
             ),
             SliderTheme(
@@ -373,8 +375,8 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                 min: 0,
                 max: 10,
                 divisions: 10,
-                activeColor: AppColors.primary,
-                inactiveColor: AppColors.primary.withOpacity(0.15),
+                activeColor: courseAccent(_d),
+                inactiveColor: courseAccent(_d).withOpacity(0.15),
                 onChanged: (x) => setState(() => _scales[id] = x),
               ),
             ),
@@ -405,12 +407,12 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                     value: progress,
                     strokeWidth: 6,
                     strokeCap: StrokeCap.round,
-                    backgroundColor: AppColors.primary.withOpacity(0.12),
-                    valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+                    backgroundColor: courseAccent(_d).withOpacity(0.12),
+                    valueColor: AlwaysStoppedAnimation(courseAccent(_d)),
                   ),
                 ),
                 Text(_mmss(left),
-                    style: AppStyle.txtH1.copyWith(color: AppColors.textPrimary, fontSize: getFontSize(36))),
+                    style: AppStyle.txtH1.copyWith(color: courseText(_d), fontSize: getFontSize(36))),
               ],
             ),
           ),
@@ -434,14 +436,15 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => CourseTextScale(child: _buildBody(context));
+  Widget build(BuildContext context) =>
+      courseShell(_d, widget.course.cover, CourseTextScale(child: _buildBody(context)));
 
   Widget _buildBody(BuildContext context) {
     final page = widget.tool.pages[_index];
     final isLast = _index == widget.tool.pages.length - 1;
     final total = widget.tool.pages.length;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: courseBg(_d),
       body: SafeArea(
         child: Column(
           children: [
@@ -451,14 +454,14 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                 children: [
                   Expanded(
                     child: Text(widget.tool.title,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: courseCaption()
-                            .copyWith(color: courseMuted(false), letterSpacing: 0.4)),
+                            .copyWith(color: courseMuted(_d), letterSpacing: 0.4)),
                   ),
                   IconButton(
                     tooltip: 'close'.tr(),
-                    icon: const Icon(Icons.close_rounded, color: AppColors.textPrimary),
+                    icon: Icon(Icons.close_rounded, color: courseText(_d)),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -478,7 +481,7 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                           margin: EdgeInsets.only(right: i == total - 1 ? 0 : 6),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(2),
-                            color: i <= _index ? AppColors.primary : AppColors.primary.withOpacity(0.15),
+                            color: i <= _index ? courseAccent(_d) : courseAccent(_d).withOpacity(0.15),
                           ),
                         ),
                       ),
@@ -504,26 +507,29 @@ class _SituationToolScreenState extends State<SituationToolScreen> {
                     children: [
                       Text(page.title,
                           style: AppStyle.txtH1.copyWith(
-                              color: AppColors.textPrimary, fontSize: getFontSize(28), height: 1.15)),
+                              color: courseText(_d), fontSize: getFontSize(28), height: 1.15)),
                       SizedBox(height: getVerticalSize(14)),
                       Text(page.body,
                           style: AppStyle.txtSFProDisplayLight16.copyWith(
-                              color: AppColors.textPrimary.withOpacity(0.8), height: 1.6, fontSize: getFontSize(17))),
+                              color: courseText(_d).withOpacity(0.8), height: 1.6, fontSize: getFontSize(17))),
                       _card(page),
                       _scale(page),
                       if (page.breathCycles != null)
                         BreathCircle(
-                            inhale: page.breathIn ?? 4, exhale: page.breathOut ?? 6, cycles: page.breathCycles!),
+                            inhale: page.breathIn ?? 4,
+                            exhale: page.breathOut ?? 6,
+                            cycles: page.breathCycles!,
+                            feedbackKey: 'breath_tool'),
                       if (page.timerMinutes != null) _timerBlock(page),
                       if (page.helpline) ...[
                         SizedBox(height: getVerticalSize(18)),
-                        const HelplineLink(),
+                        HelplineLink(color: courseMuted(_d)),
                         TextButton(
                           onPressed: () => Navigator.push(
                               context, MaterialPageRoute(builder: (_) => const HelpNowScreen())),
                           style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 32)),
                           child: Text('helpline_settings'.tr(),
-                              style: courseCaption().copyWith(color: courseMuted(false))),
+                              style: courseCaption().copyWith(color: courseMuted(_d))),
                         ),
                       ],
                     ],

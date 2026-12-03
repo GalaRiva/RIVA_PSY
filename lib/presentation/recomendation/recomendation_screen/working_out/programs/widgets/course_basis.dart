@@ -31,7 +31,7 @@ class CourseSourcesList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (var i = 0; i < items.length; i++) ...[
-          if (i > 0) const Divider(height: 1, color: AppColors.divider),
+          if (i > 0) Divider(height: 1, color: courseLine(CourseGlass.of(context))),
           Semantics(
             link: true,
             label: items[i].citation,
@@ -47,12 +47,12 @@ class CourseSourcesList extends StatelessWidget {
                     Expanded(
                       child: Text(items[i].citation,
                           style: AppStyle.txtSFProDisplayRegular11
-                              .copyWith(color: AppColors.textPrimary, fontSize: getFontSize(13), height: 1.4)),
+                              .copyWith(color: courseText(CourseGlass.of(context)), fontSize: getFontSize(13), height: 1.4)),
                     ),
                     SizedBox(width: getHorizontalSize(10)),
                     Padding(
                       padding: getPadding(top: 2),
-                      child: Icon(Icons.open_in_new_rounded, size: getSize(16), color: AppColors.primary),
+                      child: Icon(Icons.open_in_new_rounded, size: getSize(16), color: courseAccent(CourseGlass.of(context))),
                     ),
                   ],
                 ),
@@ -82,12 +82,13 @@ List<String> _paragraphs(String text) {
 /// "Научная основа" of one step, in a bottom sheet: the method in short
 /// paragraphs, the limits and the sources as folding lists, a cross on top.
 void showCourseBasisSheet(BuildContext context, {required String text, required List<String> refIds}) {
+  final glass = CourseGlass.of(context);
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    backgroundColor: AppColors.background,
+    backgroundColor: courseSheetBg(glass),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (ctx) => CourseTextScale(
+    builder: (ctx) => courseSheetShell(glass, CourseTextScale(
       child: SafeArea(
         top: false,
         child: ConstrainedBox(
@@ -100,17 +101,17 @@ void showCourseBasisSheet(BuildContext context, {required String text, required 
                 padding: getPadding(left: 22, right: 8, top: 10),
                 child: Row(
                   children: [
-                    Icon(Icons.menu_book_outlined, color: AppColors.primary, size: getSize(22)),
+                    Icon(Icons.menu_book_outlined, color: courseAccent(CourseGlass.of(context)), size: getSize(22)),
                     SizedBox(width: getHorizontalSize(10)),
                     Expanded(
                       child: Text('course_basis_title'.tr(),
                           style: AppStyle.txtH2.copyWith(
-                              color: AppColors.textPrimary, fontWeight: FontWeight.w700, height: 1.2)),
+                              color: courseText(CourseGlass.of(context)), fontWeight: FontWeight.w700, height: 1.2)),
                     ),
                     IconButton(
                       tooltip: 'close'.tr(),
                       onPressed: () => Navigator.pop(ctx),
-                      icon: Icon(Icons.close_rounded, color: courseMuted(false)),
+                      icon: Icon(Icons.close_rounded, color: courseMuted(CourseGlass.of(context))),
                     ),
                   ],
                 ),
@@ -124,7 +125,7 @@ void showCourseBasisSheet(BuildContext context, {required String text, required 
                       for (final para in _paragraphs(text)) ...[
                         Text(para,
                             style: AppStyle.txtSFProDisplayLight16
-                                .copyWith(color: AppColors.textPrimary, height: 1.55)),
+                                .copyWith(color: courseText(CourseGlass.of(context)), height: 1.55)),
                         SizedBox(height: getVerticalSize(12)),
                       ],
                       SizedBox(height: getVerticalSize(6)),
@@ -133,7 +134,7 @@ void showCourseBasisSheet(BuildContext context, {required String text, required 
                         title: 'course_basis_limits'.tr(),
                         child: Text('course_basis_note'.tr(),
                             style: courseBody()
-                                .copyWith(color: courseSoft(false), height: 1.5)),
+                                .copyWith(color: courseSoft(CourseGlass.of(context)), height: 1.5)),
                       ),
                       if (refIds.isNotEmpty) ...[
                         SizedBox(height: getVerticalSize(10)),
@@ -152,7 +153,7 @@ void showCourseBasisSheet(BuildContext context, {required String text, required 
           ),
         ),
       ),
-    ),
+    )),
   );
 }
 

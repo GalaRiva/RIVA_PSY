@@ -153,8 +153,17 @@ class K39Screen extends GetWidget {
                 ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: getPadding(left: 26, top: 14, bottom: 10, right: 26),
+            // A solid light strip under the help link and the button: over the
+            // pictures the link was nearly unreadable. The page scrolls above.
+            child: Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: AppColors.background,
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 18, offset: const Offset(0, -4)),
+                ],
+              ),
+              padding: getPadding(left: 26, top: 8, bottom: 10, right: 26),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -172,9 +181,10 @@ class K39Screen extends GetWidget {
                         child: Text(
                           'helpnow_k39_link'.tr(),
                           style: AppStyle.txtSFProDisplayRegular11.copyWith(
-                            color: ColorConstant.gray500,
+                            fontSize: getFontSize(14),
+                            color: ColorConstant.gray800,
                             decoration: TextDecoration.underline,
-                            decorationColor: ColorConstant.gray500,
+                            decorationColor: ColorConstant.gray800,
                           ),
                         ),
                       ),

@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/theme/app_colors.dart';
 
+import 'package:riva_psy/core/services/personalization/practice_marks.dart';
+import 'package:riva_psy/widgets/practice_feedback.dart';
+
 import 'course_ui.dart';
 
 // A slow breathing guide: the circle grows on the breath in and shrinks on
@@ -13,7 +16,11 @@ class BreathCircle extends StatefulWidget {
   final int inhale;
   final int exhale;
   final int cycles;
-  const BreathCircle({Key? key, required this.inhale, required this.exhale, required this.cycles})
+
+  /// When set, a finished run offers "Did it help?" (stored on the phone).
+  final String? feedbackKey;
+  const BreathCircle(
+      {Key? key, required this.inhale, required this.exhale, required this.cycles, this.feedbackKey})
       : super(key: key);
 
   @override
@@ -24,6 +31,7 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
   late final AnimationController _c;
   bool _running = false;
   bool _done = false;
+  int _runs = 0; // how many times it was started (a fresh question per run)
   int _cycle = 0; // breaths finished
   bool _inPhase = true;
 
@@ -67,6 +75,7 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
     setState(() {
       _running = true;
       _done = false;
+      _runs++;
       _cycle = 0;
       _inPhase = true;
     });
@@ -114,7 +123,7 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
                       height: size,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.primary.withOpacity(0.12), width: 1.5),
+                        border: Border.all(color: courseAccent(CourseGlass.of(context)).withOpacity(0.12), width: 1.5),
                       ),
                     ),
                     Container(
@@ -123,13 +132,13 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
-                          colors: [AppColors.primary.withOpacity(0.28), AppColors.primary.withOpacity(0.12)],
+                          colors: [courseAccent(CourseGlass.of(context)).withOpacity(0.28), courseAccent(CourseGlass.of(context)).withOpacity(0.12)],
                         ),
                       ),
                     ),
                     Text(label,
                         textAlign: TextAlign.center,
-                        style: AppStyle.txtH2.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                        style: AppStyle.txtH2.copyWith(color: courseAccent(CourseGlass.of(context)), fontWeight: FontWeight.w600)),
                   ],
                 );
               },
@@ -137,16 +146,22 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
           ),
           SizedBox(height: getVerticalSize(12)),
           Text('${_running || _done ? _cycle.clamp(0, widget.cycles) : 0} / ${widget.cycles}',
-              style: courseCaption().copyWith(color: courseMuted(false), letterSpacing: 0.6)),
+              style: courseCaption().copyWith(color: courseMuted(CourseGlass.of(context)), letterSpacing: 0.6)),
           SizedBox(height: getVerticalSize(14)),
           SizedBox(
-            width: getHorizontalSize(190),
+            width: getHorizontalSize(240),
             child: CapsuleButton(
               outlined: true,
               label: (_running ? 'course_timer_stop' : (_done ? 'course_breath_again' : 'course_timer_start')).tr(),
               onTap: _running ? _stop : _start,
             ),
           ),
+          if (_done && widget.feedbackKey != null)
+            PracticeFeedbackInline(
+                key: ValueKey('breath_done_${_runs}'),
+                practiceKey: widget.feedbackKey!,
+                kind: PracticeKind.breath,
+                minutes: ((widget.inhale + widget.exhale) * widget.cycles / 60).round()),
         ],
       ),
     );

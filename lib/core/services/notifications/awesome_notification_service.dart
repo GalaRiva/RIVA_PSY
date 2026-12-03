@@ -1,3 +1,4 @@
+import 'package:riva_psy/core/models/portrait/portrait_test_definitions.dart';
 import 'dart:io';
 
 import 'channel_texts.dart';
@@ -275,15 +276,21 @@ class AwesomeNotificationService extends NotificationService {
     );
   }
 
-  /// One-off notification for the "Мой портрет" 24h test-unlock gate —
-  /// fires exactly at `anchor + 24h`. Reuses the already-registered
+  /// One-off notification for the "Мой портрет" test-unlock gate: fires
+  /// [kPortraitUnlockGap] after `anchor`, moved to 9:00 if that is at night. Reuses the already-registered
   /// 'scheduled' channel (see scheduleInsightNotification above) rather than
   /// a dedicated 'portrait' channel — channel registration here is tied to
   /// the pill-reminder workmanager flow (see workmanager_service.dart),
   /// which isn't guaranteed to have run for a user who never set a pill
   /// reminder, so a new channel could silently never register.
   Future schedulePortraitUnlockNotification({required DateTime anchor}) async {
-    final target = anchor.add(const Duration(hours: 24));
+    var target = anchor.add(kPortraitUnlockGap);
+    // Never wake anyone: 22:00 to 9:00 waits for the morning.
+    if (target.hour >= 22) {
+      target = DateTime(target.year, target.month, target.day + 1, 9);
+    } else if (target.hour < 9) {
+      target = DateTime(target.year, target.month, target.day, 9);
+    }
     if (target.isBefore(DateTime.now())) return;
     final id = ('portrait_unlock_${target.toIso8601String()}').hashCode & 0x7FFFFFFF;
     final translations = await OfflineTranslations.load();

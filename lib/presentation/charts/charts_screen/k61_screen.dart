@@ -66,7 +66,8 @@ class K61Screen extends GetWidget{
                   child: Container(
                     height: getVerticalSize(70),
                     width: MediaQuery.of(context).size.width - 32,
-                    child: TabBar(
+                    child: GetBuilder<K61Controller>(
+                      builder: (_) => TabBar(
                       controller: controller.tabController,
                       isScrollable: true,
                       // Tabs sit closer together: narrower fixed width per
@@ -94,7 +95,8 @@ class K61Screen extends GetWidget{
                         fontWeight: FontWeight.w300,
                       ),
                       labelColor: AppColors.primary,
-                      tabs: _tabs(),
+                      tabs: _tabs(controller),
+                    ),
                     ),
                   ),
                 ),
@@ -127,18 +129,21 @@ class K61Screen extends GetWidget{
   Widget _chrome(Widget child) =>
       GetBuilder<K70Controller>(builder: (c) => c.immersiveMode ? const SizedBox.shrink() : child);
 
-  List<Widget> _tabs() {
-    const keys = [
+  // «Проекция Я» goes first until its tests are done, then to the end.
+  static List<T> _ordered<T>(List<T> others, T portrait, bool finished) =>
+      finished ? [...others, portrait] : [portrait, ...others];
+
+  List<Widget> _tabs(K61Controller controller) {
+    final keys = _ordered(const [
       'state_diagnosis',
       'what_emotions_am_I_feeling',
       'tab_body_map',
       'tab_places',
       'tab_medication_dynamics',
-      'self_eyebrow',
       'energy_matrix',
       'synergy_heatmap',
       'social_battery',
-    ];
+    ], 'self_eyebrow', controller.portraitFinished);
     return keys
         .map((key) => SizedBox(
               width: getHorizontalSize(104),
@@ -160,7 +165,7 @@ class K61Screen extends GetWidget{
 
   List<Widget> _buildTabContents(K61Controller controller) {
     Widget scrollable(Widget child) => SingleChildScrollView(child: child);
-    return [
+    final others = <Widget>[
       scrollable(DiagnosticOfTheConditionWidget(
         start: controller.dateStart,
         end: controller.dateEnd,
@@ -185,12 +190,12 @@ class K61Screen extends GetWidget{
       )),
       scrollable(WhereAndWhatEmotionsWidget(controller: controller)),
       scrollable(AdmissionScheduleWidget()),
-      // "О себе" (Проекция «Я»): one of the charts, not a card above them. It
-      // scrolls on its own, and hides this screen's chrome while a test runs.
-      const PortraitPage(),
       scrollable(EnergyMatrixWidget(points: controller.energyMatrixPoints)),
       scrollable(SynergyHeatmapWidget(events: controller.allDayEvents)),
       scrollable(SocialBatteryWidget(events: controller.allDayEvents)),
     ];
+    // "О себе" (Проекция «Я»): one of the charts, not a card above them. It
+    // scrolls on its own, and hides this screen's chrome while a test runs.
+    return _ordered<Widget>(others, const PortraitPage(key: ValueKey('portrait')), controller.portraitFinished);
   }
 }

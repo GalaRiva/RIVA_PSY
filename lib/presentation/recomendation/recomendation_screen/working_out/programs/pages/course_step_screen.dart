@@ -16,8 +16,11 @@ import 'situation_tool_screen.dart';
 import 'course_checkin.dart';
 import 'form_task_screen.dart';
 import 'night_box_screen.dart';
+import 'package:riva_psy/widgets/practice_feedback.dart';
+import 'package:riva_psy/widgets/fit_words_text.dart';
 import '../widgets/course_ui.dart';
 import '../widgets/course_basis.dart';
+import '../widgets/course_page_parts.dart';
 import '../widgets/daily_thought_card.dart';
 
 
@@ -42,18 +45,27 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
   final _audioKey = GlobalKey();
   final _microKey = GlobalKey();
   final _dailyKey = GlobalKey();
-  // Reading cards folded into one line until opened (courses with `micro_read`).
-  bool? _microSecOpen;
+  // Which part of the lesson is unfolded; null follows what is to be done now.
+  String? _openPhase;
+  // Bumped on every change so the floating reading sheet redraws too.
+  final _tick = ValueNotifier<int>(0);
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _tick.value++;
+  }
+
   int _dailyCount = 0;
   // Soft glow around the task card after the audio ends.
   bool _glow = false;
   // Soft glow around the player when the big button says "listen".
   bool _audioGlow = false;
-  // The step description is shown as three lines, opened on request.
-  bool _descOpen = false;
 
   @override
   void dispose() {
+    PracticeFeedback.inCourse--;
+    _tick.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -63,6 +75,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
   // skill, and it is easy to miss below the fold.
   Future<void> _focusTask() async {
     if (_progress == null || _state.taskDone || widget.step.night) return;
+    await _unfold('do');
     await Future.delayed(const Duration(milliseconds: 350));
     final ctx = _taskKey.currentContext;
     if (!mounted || ctx == null) return;
@@ -80,6 +93,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
   @override
   void initState() {
     super.initState();
+    PracticeFeedback.inCourse++;
     CourseProgressStore.load(widget.course.id).then((p) {
       if (mounted) setState(() => _progress = p);
     });
@@ -107,14 +121,52 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
   int get _unreadRequired => widget.step.micro.where((m) => m.required && !_state.microDone.contains(m.id)).length;
 
   Future<void> _focusMicro() async {
-    if (_reads && _microSecOpen != true) {
-      setState(() => _microSecOpen = true);
-      await Future.delayed(const Duration(milliseconds: 80));
+    if (_reads) {
+      await _openReading();
+      return;
     }
+    await _unfold('keep');
     final ctx = _microKey.currentContext;
     if (ctx == null) return;
     await Scrollable.ensureVisible(ctx,
         duration: const Duration(milliseconds: 500), curve: Curves.easeInOut, alignment: 0.05);
+  }
+
+  Future<void> _unfold(String phase) async {
+    if (!mounted) return;
+    setState(() => _openPhase = phase);
+    await Future.delayed(const Duration(milliseconds: 320));
+  }
+
+  String get _autoPhase {
+    if (_hasAudio && !_state.audioOk) return 'listen';
+    if (!_state.taskDone) return 'do';
+    return 'keep';
+  }
+
+  bool get _isDark => widget.step.night || widget.course.glass;
+
+  // The reading cards ("прочитать перед записью") in a floating sheet.
+  Future<void> _openReading() async {
+    final dark = _isDark;
+    await showCourseSheet(
+      context,
+      image: stepCoverAsset(widget.step),
+      title: (_hasAudio ? 'course_read_before_audio' : 'course_read_before').tr(),
+      dark: dark,
+      builder: (_) => ValueListenableBuilder<int>(
+        valueListenable: _tick,
+        builder: (_, __, ___) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('course_micro_hint_read'.tr(),
+                style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
+            SizedBox(height: getVerticalSize(12)),
+            for (final m in widget.step.micro) _micro(m, dark),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _persist() async {
@@ -173,6 +225,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
 
   // The big button says "listen": bring the player into view and let it glow.
   Future<void> _focusAudio() async {
+    await _unfold('listen');
     final ctx = _audioKey.currentContext;
     if (ctx == null) return;
     await Scrollable.ensureVisible(ctx,
@@ -226,162 +279,79 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     );
   }
 
-  // Three status chips — Audio, Task, Every day — that say at a glance what is
-  // done; each one is a shortcut to its part of the page.
-  Widget _chips(bool dark) {
-    final accent = courseAccent(dark);
-    final step = widget.step;
+  // The big button at the bottom always says the one next thing to do.
+  Widget _bottomBar(bool dark) {
     final c = widget.course;
-    Widget chip(IconData icon, String labelKey, String status, bool done, VoidCallback onTap, {bool partial = false}) {
-      final on = done || partial;
-      return Expanded(
-        child: Semantics(
-          button: true,
-          label: '${labelKey.tr()}, $status',
-          excludeSemantics: true,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: onTap,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 88),
-              padding: getPadding(left: 10, top: 10, right: 8, bottom: 10),
-              decoration: BoxDecoration(
-                color: done
-                    ? accent.withOpacity(0.14)
-                    : (dark ? Colors.white.withOpacity(0.06) : AppColors.surface),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: on ? accent.withOpacity(0.55) : (dark ? Colors.white12 : AppColors.divider)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(icon, size: getSize(20), color: on ? accent : courseMuted(dark)),
-                      const Spacer(),
-                      if (done) Icon(Icons.check_circle_rounded, size: getSize(18), color: accent),
-                    ],
-                  ),
-                  SizedBox(height: getVerticalSize(6)),
-                  Text(labelKey.tr(),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: courseBody().copyWith(
-                          color: courseText(dark), fontWeight: FontWeight.w600, height: 1.2)),
-                  SizedBox(height: getVerticalSize(2)),
-                  Text(status,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: courseCaption().copyWith(color: on ? accent : courseMuted(dark), height: 1.25)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
+    final p = _progress!;
+    final s = _state;
+    final next = nextStepIndexAfter(c, p, widget.index);
+    final String label;
+    final IconData icon;
+    final VoidCallback onTap;
+    if (!s.audioOk) {
+      label = 'course_cta_listen';
+      icon = Icons.headphones_rounded;
+      onTap = _focusAudio;
+    } else if (!s.taskDone) {
+      label = 'course_task_open';
+      icon = Icons.edit_outlined;
+      onTap = _openTask;
+    } else if (_unreadRequired > 0) {
+      label = 'course_cta_read';
+      icon = Icons.menu_book_outlined;
+      onTap = _focusMicro;
+    } else if (next != null) {
+      label = 'course_next_step';
+      icon = Icons.arrow_forward_rounded;
+      onTap = () => Navigator.pop(context, next);
+    } else {
+      label = 'course_cta_done';
+      icon = Icons.check_rounded;
+      onTap = () => Navigator.pop(context);
     }
-
-    final items = <Widget>[
-      if (_hasAudio)
-        chip(Icons.headphones_rounded, 'course_chip_audio', (_state.audioDone ? 'course_chip_done' : 'course_chip_todo').tr(),
-            _state.audioDone, _focusAudio),
-      chip(Icons.edit_outlined, 'course_chip_task', (_state.taskDone ? 'course_chip_done' : 'course_chip_todo').tr(),
-          _state.taskDone, () async {
-        final ctx = _taskKey.currentContext;
-        if (ctx != null) {
-          await Scrollable.ensureVisible(ctx,
-              duration: const Duration(milliseconds: 450), curve: Curves.easeInOut, alignment: 0.1);
-        }
-      }),
-      if (c.dailyThought && step.number != null)
-        chip(Icons.edit_note_rounded, 'course_chip_daily',
-            'course_chip_daily_n'.tr(namedArgs: {'n': '$_dailyCount'}), _dailyCount >= 3, () async {
-          final ctx = _dailyKey.currentContext;
-          if (ctx != null) {
-            await Scrollable.ensureVisible(ctx,
-                duration: const Duration(milliseconds: 450), curve: Curves.easeInOut, alignment: 0.1);
-          }
-        }, partial: _dailyCount > 0)
-      else if (step.micro.isNotEmpty && !_reads)
-        chip(Icons.event_note_outlined, 'course_part_days_short',
-            (step.micro.every((m) => _state.microDone.contains(m.id)) ? 'course_chip_done' : 'course_chip_todo').tr(),
-            step.micro.every((m) => _state.microDone.contains(m.id)), () {}),
-    ];
-    // Equal height chips: IntrinsicHeight, because the page scrolls (no bounded height).
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < items.length; i++) ...[
-            if (i > 0) SizedBox(width: getHorizontalSize(8)),
-            items[i],
-          ],
-        ],
-      ),
-    );
-  }
-
-  // The reading cards as one line "Коротко о главном · прочитано 2 из 5" that opens
-  // the cards. Open by itself while a required card is still unread.
-  Widget _microSection(bool dark) {
-    final step = widget.step;
+    final urge = urgeTool(c);
     final accent = courseAccent(dark);
-    final done = step.micro.where((m) => _state.microDone.contains(m.id)).length;
-    final open = _microSecOpen ?? (_unreadRequired > 0);
-    return Column(
-      key: _microKey,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SoftCard(
-          dark: dark,
-          padding: getPadding(left: 16, top: 12, right: 10, bottom: 12),
-          onTap: () => setState(() => _microSecOpen = !open),
+    return Container(
+      decoration: BoxDecoration(
+        color: widget.course.glass ? kNightBg.withOpacity(0.72) : (dark ? kNightBg : AppColors.background),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(dark ? 0.35 : 0.07), blurRadius: 18, offset: const Offset(0, -4))],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: getPadding(left: 20, right: 20, top: 12, bottom: 12),
           child: Row(
             children: [
-              Icon(Icons.menu_book_outlined, size: getSize(22), color: accent),
-              SizedBox(width: getHorizontalSize(12)),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('course_micro_summary'.tr(),
-                        style: AppStyle.txtSFProDisplayLight16
-                            .copyWith(color: courseText(dark), fontWeight: FontWeight.w600)),
-                    Text(
-                        'course_micro_summary_n'.tr(namedArgs: {'done': '$done', 'total': '${step.micro.length}'}) +
-                            (_unreadRequired > 0 ? '  ·  ' + 'course_micro_required'.tr() : ''),
-                        style: courseCaption().copyWith(color: _unreadRequired > 0 ? accent : courseMuted(dark))),
-                  ],
+              if (urge != null) ...[
+                Semantics(
+                  button: true,
+                  label: urge.title,
+                  excludeSemantics: true,
+                  child: Tooltip(
+                    message: urge.title,
+                    child: Material(
+                      color: Colors.transparent,
+                      shape: CircleBorder(side: BorderSide(color: accent.withOpacity(0.55))),
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: () => Navigator.push(
+                            context, MaterialPageRoute(builder: (_) => SituationToolScreen(course: c, tool: urge))),
+                        child: SizedBox(
+                          width: getVerticalSize(52),
+                          height: getVerticalSize(52),
+                          child: Icon(Icons.spa_outlined, color: accent, size: getSize(24)),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              AnimatedRotation(
-                turns: open ? 0.5 : 0,
-                duration: const Duration(milliseconds: 220),
-                child: Icon(Icons.expand_more_rounded, color: courseMuted(dark), size: getSize(26)),
-              ),
+                SizedBox(width: getHorizontalSize(12)),
+              ],
+              Expanded(child: CapsuleButton(label: label.tr(), icon: icon, dark: dark, onTap: onTap)),
             ],
           ),
         ),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 280),
-          curve: Curves.easeInOut,
-          alignment: Alignment.topCenter,
-          child: open
-              ? Padding(
-                  padding: getPadding(top: 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('course_micro_hint_read'.tr(),
-                          style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
-                      SizedBox(height: getVerticalSize(10)),
-                      for (final m in step.micro) _micro(m, dark),
-                    ],
-                  ),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
-      ],
+      ),
     );
   }
 
@@ -507,86 +477,185 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     );
   }
 
-  // The big button at the bottom always says the one next thing to do.
-  Widget _bottomBar(bool dark) {
-    final c = widget.course;
-    final p = _progress!;
-    final s = _state;
-    final next = nextStepIndexAfter(c, p, widget.index);
-    final String label;
-    final IconData icon;
-    final VoidCallback onTap;
-    if (!s.audioOk) {
-      label = 'course_cta_listen';
-      icon = Icons.headphones_rounded;
-      onTap = _focusAudio;
-    } else if (!s.taskDone) {
-      label = 'course_task_open';
-      icon = Icons.edit_outlined;
-      onTap = _openTask;
-    } else if (_unreadRequired > 0) {
-      label = 'course_cta_read';
-      icon = Icons.menu_book_outlined;
-      onTap = _focusMicro;
-    } else if (next != null) {
-      label = 'course_next_step';
-      icon = Icons.arrow_forward_rounded;
-      onTap = () => Navigator.pop(context, next);
-    } else {
-      label = 'course_cta_done';
-      icon = Icons.check_rounded;
-      onTap = () => Navigator.pop(context);
-    }
-    final urge = urgeTool(c);
+  Widget _textLink(String label, Color color, VoidCallback onTap) => InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            child: Text(label, style: courseBody().copyWith(color: color, fontWeight: FontWeight.w600)),
+          ),
+        ),
+      );
+
+  // The way into the reading cards; says how many are read and if any is required.
+  Widget _readingRow(bool dark) {
+    final step = widget.step;
     final accent = courseAccent(dark);
-    return Container(
-      decoration: BoxDecoration(
-        color: dark ? kNightBg : AppColors.background,
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(dark ? 0.35 : 0.07), blurRadius: 18, offset: const Offset(0, -4))],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: getPadding(left: 20, right: 20, top: 12, bottom: 12),
-          child: Row(
-            children: [
-              if (urge != null) ...[
-                Semantics(
-                  button: true,
-                  label: urge.title,
-                  excludeSemantics: true,
-                  child: Tooltip(
-                    message: urge.title,
-                    child: Material(
-                      color: Colors.transparent,
-                      shape: CircleBorder(side: BorderSide(color: accent.withOpacity(0.55))),
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: () => Navigator.push(
-                            context, MaterialPageRoute(builder: (_) => SituationToolScreen(course: c, tool: urge))),
-                        child: SizedBox(
-                          width: getVerticalSize(52),
-                          height: getVerticalSize(52),
-                          child: Icon(Icons.spa_outlined, color: accent, size: getSize(24)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: getHorizontalSize(12)),
+    final done = step.micro.where((m) => _state.microDone.contains(m.id)).length;
+    return SoftCard(
+      dark: dark,
+      padding: getPadding(left: 16, top: 12, right: 12, bottom: 12),
+      onTap: _openReading,
+      child: Row(
+        children: [
+          Icon(Icons.menu_book_outlined, size: getSize(22), color: accent),
+          SizedBox(width: getHorizontalSize(12)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text((_hasAudio ? 'course_read_before_audio' : 'course_read_before').tr(),
+                    style: AppStyle.txtSFProDisplayLight16
+                        .copyWith(color: courseText(dark), fontWeight: FontWeight.w600)),
+                Text(
+                    'course_read_count'.tr(namedArgs: {'n': '$done', 'total': '${step.micro.length}'}) +
+                        (_unreadRequired > 0 ? '  ·  ' + 'course_micro_required'.tr() : ''),
+                    style: courseCaption().copyWith(color: _unreadRequired > 0 ? accent : courseMuted(dark))),
               ],
-              Expanded(child: CapsuleButton(label: label.tr(), icon: icon, dark: dark, onTap: onTap)),
+            ),
+          ),
+          Icon(Icons.chevron_right_rounded, color: courseMuted(dark)),
+        ],
+      ),
+    );
+  }
+
+  // "Послушать", "Сделать", "Закрепить": one is open at a time.
+  List<Widget> _phases(bool dark, bool taskDone) {
+    final step = widget.step;
+    final c = widget.course;
+    final accent = courseAccent(dark);
+    final open = _openPhase ?? _autoPhase;
+    final daily = c.dailyThought && step.number != null;
+    final practices = step.micro.isNotEmpty && !_reads;
+    var n = 0;
+    void toggle(String id) => setState(() => _openPhase = open == id ? 'none' : id);
+    return [
+      if (_hasAudio)
+        CoursePhase(
+          number: '${++n}',
+          title: 'course_phase_listen'.tr(),
+          subtitle: (_state.audioDone ? 'course_chip_done' : 'course_chip_todo').tr(),
+          open: open == 'listen',
+          done: _state.audioDone,
+          dark: dark,
+          onToggle: () => toggle('listen'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AnimatedContainer(
+                key: _audioKey,
+                duration: const Duration(milliseconds: 350),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: _audioGlow
+                      ? [BoxShadow(color: accent.withOpacity(0.40), blurRadius: 24, spreadRadius: 2)]
+                      : const [],
+                ),
+                child: CourseAudioPlayer(
+                  docId: step.audioDocId,
+                  listened: _state.audioDone,
+                  dark: dark,
+                  onListened: () {
+                    _state.audioDone = true;
+                    _persist();
+                  },
+                  onFinished: _onAudioFinished,
+                ),
+              ),
+              // More audios of the same step (not part of "listened").
+              for (final id in step.extraAudioDocIds) ...[
+                SizedBox(height: getVerticalSize(12)),
+                CourseAudioPlayer(
+                    key: ValueKey('extra_$id'),
+                    docId: id,
+                    listened: false,
+                    dark: dark,
+                    showMark: false,
+                    onListened: () {}),
+              ],
+            ],
+          ),
+        ),
+      CoursePhase(
+        number: '${++n}',
+        title: 'course_phase_do'.tr(),
+        subtitle: step.task.title,
+        open: open == 'do',
+        done: taskDone,
+        dark: dark,
+        onToggle: () => toggle('do'),
+        child: AnimatedContainer(
+          key: _taskKey,
+          duration: const Duration(milliseconds: 350),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: _glow
+                ? [BoxShadow(color: accent.withOpacity(0.45), blurRadius: 26, spreadRadius: 2)]
+                : const [],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (step.task.intro.isNotEmpty) ...[
+                Text(step.task.intro, style: courseBody().copyWith(color: courseSoft(dark), height: 1.55)),
+                SizedBox(height: getVerticalSize(14)),
+              ],
+              CapsuleButton(
+                dark: dark,
+                label: (taskDone ? 'course_task_again' : 'course_task_open').tr(),
+                onTap: _openTask,
+              ),
+              if (taskDone)
+                Padding(
+                  padding: getPadding(top: 8),
+                  child: Text('course_task_done'.tr(), style: courseCaption().copyWith(color: accent)),
+                ),
             ],
           ),
         ),
       ),
-    );
+      if (daily || practices)
+        CoursePhase(
+          number: '${++n}',
+          title: 'course_phase_keep'.tr(),
+          subtitle: daily
+              ? 'course_chip_daily_n'.tr(namedArgs: {'n': '$_dailyCount'})
+              : step.micro.first.title,
+          open: open == 'keep',
+          done: daily ? _dailyCount >= 3 : step.micro.every((m) => _state.microDone.contains(m.id)),
+          dark: dark,
+          onToggle: () => toggle('keep'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (daily)
+                DailyThoughtCard(
+                    key: _dailyKey,
+                    dark: dark,
+                    onChanged: (v) {
+                      if (mounted && v != _dailyCount) setState(() => _dailyCount = v);
+                    }),
+              if (practices) ...[
+                SizedBox(key: _microKey, height: daily ? getVerticalSize(14) : 0),
+                Text('course_micro_hint'.tr(),
+                    style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
+                SizedBox(height: getVerticalSize(10)),
+                for (final m in step.micro) _micro(m, dark),
+              ],
+            ],
+          ),
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final step = widget.step;
-    final dark = step.night;
+    final glass = widget.course.glass;
+    final dark = step.night || glass;
     final accent = courseAccent(dark);
     final body = AppStyle.txtSFProDisplayLight16.copyWith(color: courseSoft(dark), height: 1.55);
     final numbered = widget.course.steps.where((s) => s.number != null).length;
@@ -596,9 +665,8 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
     final taskDone = _progress != null && _state.taskDone;
     final lead = _lead(step.card);
     final longDesc = lead.length < step.card.length;
-    return CourseTextScale(
-        child: Scaffold(
-      backgroundColor: dark ? kNightBg : AppColors.background,
+    final page = Scaffold(
+      backgroundColor: glass ? Colors.transparent : (dark ? kNightBg : AppColors.background),
       bottomNavigationBar: _progress == null ? null : _bottomBar(dark),
       body: SafeArea(top: false, bottom: false, child: _progress == null
           ? CourseSkeleton(dark: dark)
@@ -610,7 +678,7 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                 children: [
                   CoverHeader(
                     coverAsset: stepCoverAsset(step),
-                    height: 236,
+                    height: glass ? 300 : 280,
                     dark: dark,
                     leftScrim: step.cover != null || (audioCoverAsset(step.coverKey)?.contains('/program_') ?? false),
                     onBack: () => Navigator.pop(context),
@@ -627,168 +695,66 @@ class _CourseStepScreenState extends State<CourseStepScreen> {
                             SizedBox(height: getVerticalSize(10)),
                           ],
                           // The step number is in the pill above, not in the title.
-                          Text(step.title,
+                          WholeWords(
+                              child: Text(step.title,
                               style: AppStyle.txtH1.copyWith(
-                                  color: Colors.white, fontSize: getFontSize(28), fontWeight: FontWeight.w300, height: 1.15)),
+                                  color: Colors.white, fontSize: getFontSize(28), fontWeight: FontWeight.w300, height: 1.15))),
                         ],
                       ),
                     ),
                   ),
                   Padding(
-                    padding: getPadding(left: 20, right: 20, top: 4, bottom: 28),
+                    padding: getPadding(left: 20, right: 20, top: 16, bottom: 28),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // The description: three lines, the rest on request, so the
-                        // player is in view without scrolling.
-                        Text(_descOpen ? step.card : lead,
-                            maxLines: _descOpen ? null : 3,
-                            overflow: _descOpen ? TextOverflow.visible : TextOverflow.ellipsis,
-                            style: body),
-                        if (longDesc)
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => setState(() => _descOpen = !_descOpen),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 44),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                widthFactor: 1,
-                                child: Text((_descOpen ? 'course_read_less' : 'course_read_more').tr(),
-                                    style: courseBody()
-                                        .copyWith(color: accent, fontWeight: FontWeight.w600)),
-                              ),
-                            ),
-                          ),
-                        if (dark) ...[
-                          SizedBox(height: getVerticalSize(10)),
+                        // One sentence on what the step is; the rest floats up on request.
+                        Text(lead, style: body),
+                        Wrap(
+                          spacing: getHorizontalSize(20),
+                          children: [
+                            if (longDesc)
+                              _textLink(
+                                  'course_read_more'.tr(),
+                                  accent,
+                                  () => showCourseSheet(context,
+                                      image: stepCoverAsset(step),
+                                      title: 'course_about_step'.tr(),
+                                      dark: dark,
+                                      builder: (_) => Text(step.card,
+                                          style: courseBody()
+                                              .copyWith(color: courseSoft(dark), height: 1.65)))),
+                            if (step.basis.isNotEmpty)
+                              CourseBasisRow(text: step.basis, refIds: step.basisRefs, accent: accent),
+                          ],
+                        ),
+                        // The sleep advice belongs to the night step only, not to
+                        // every dark screen.
+                        if (step.night) ...[
+                          SizedBox(height: getVerticalSize(6)),
                           Text('course_night_sleep_hint'.tr(),
                               style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
                         ],
-                        if (step.basis.isNotEmpty) ...[
-                          SizedBox(height: getVerticalSize(6)),
-                          CourseBasisRow(text: step.basis, refIds: step.basisRefs, accent: accent),
-                        ],
                         SizedBox(height: getVerticalSize(18)),
-                        _chips(dark),
                         if (_reads && step.micro.isNotEmpty) ...[
-                          SizedBox(height: getVerticalSize(16)),
-                          _microSection(dark),
-                        ],
-                        if (_hasAudio) ...[
-                        SizedBox(height: getVerticalSize(26)),
-                        SectionLabel('course_part_audio'.tr(), dark: dark),
-                        SizedBox(height: getVerticalSize(10)),
-                        AnimatedContainer(
-                          key: _audioKey,
-                          duration: const Duration(milliseconds: 350),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            boxShadow: _audioGlow
-                                ? [BoxShadow(color: accent.withOpacity(0.40), blurRadius: 24, spreadRadius: 2)]
-                                : const [],
-                          ),
-                          child: CourseAudioPlayer(
-                            docId: step.audioDocId,
-                            listened: _state.audioDone,
-                            dark: dark,
-                            onListened: () {
-                              _state.audioDone = true;
-                              _persist();
-                            },
-                            onFinished: _onAudioFinished,
-                          ),
-                        ),
-                        // More audios of the same step (not part of "listened").
-                        for (final id in step.extraAudioDocIds) ...[
+                          _readingRow(dark),
                           SizedBox(height: getVerticalSize(12)),
-                          CourseAudioPlayer(
-                              key: ValueKey('extra_$id'),
-                              docId: id,
-                              listened: false,
-                              dark: dark,
-                              showMark: false,
-                              onListened: () {}),
                         ],
-                        ],
+                        ..._phases(dark, taskDone),
+                        SizedBox(height: getVerticalSize(8)),
                         _help(dark),
-                        SizedBox(height: getVerticalSize(28)),
-                        SectionLabel('course_part_task'.tr(), dark: dark),
-                        SizedBox(height: getVerticalSize(10)),
-                        AnimatedContainer(
-                          key: _taskKey,
-                          duration: const Duration(milliseconds: 350),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: _glow
-                                ? [BoxShadow(color: accent.withOpacity(0.45), blurRadius: 26, spreadRadius: 2)]
-                                : const [],
-                          ),
-                          child: SoftCard(
-                          dark: dark,
-                          padding: getPadding(left: 16, top: 16, right: 16, bottom: 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(step.task.title,
-                                        style: AppStyle.txtH2.copyWith(
-                                            color: courseText(dark), fontWeight: FontWeight.w600, height: 1.2)),
-                                  ),
-                                  if (taskDone) Icon(Icons.check_circle_rounded, color: accent, size: getSize(22)),
-                                ],
-                              ),
-                              if (step.task.intro.isNotEmpty) ...[
-                                SizedBox(height: getVerticalSize(8)),
-                                Text(step.task.intro,
-                                    style: courseBody()
-                                        .copyWith(color: courseSoft(dark), height: 1.5)),
-                              ],
-                              SizedBox(height: getVerticalSize(16)),
-                              CapsuleButton(
-                                dark: dark,
-                                label: (taskDone ? 'course_task_again' : 'course_task_open').tr(),
-                                onTap: _openTask,
-                              ),
-                              if (taskDone)
-                                Padding(
-                                  padding: getPadding(top: 8),
-                                  child: Text('course_task_done'.tr(), style: courseCaption().copyWith(color: accent)),
-                                ),
-                            ],
-                          ),
-                        ),
-                        ),
-                        if (widget.course.dailyThought && step.number != null) ...[
-                          SizedBox(height: getVerticalSize(22)),
-                          DailyThoughtCard(
-                              key: _dailyKey,
-                              dark: dark,
-                              onChanged: (n) {
-                                if (mounted && n != _dailyCount) setState(() => _dailyCount = n);
-                              }),
-                        ],
-                        if (step.micro.isNotEmpty && !_reads) ...[
-                          SizedBox(key: _microKey, height: getVerticalSize(30)),
-                          SectionLabel((_reads ? 'course_part_days_read' : 'course_part_days').tr(),
-                              dark: dark),
-                          SizedBox(height: getVerticalSize(4)),
-                          Text((_reads ? 'course_micro_hint_read' : 'course_micro_hint').tr(),
-                              style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
-                          SizedBox(height: getVerticalSize(12)),
-                          for (final m in step.micro) _micro(m, dark),
-                        ],
-                        SizedBox(height: getVerticalSize(18)),
+                        SizedBox(height: getVerticalSize(12)),
                         Text('course_step_hint'.tr(),
-                            style: courseCaption().copyWith(color: courseMuted(dark), height: 1.45)),
+                            textAlign: TextAlign.center,
+                            style: courseCaption().copyWith(color: courseMuted(dark), fontSize: getFontSize(13), height: 1.45)),
                       ],
                     ),
                   ),
                 ],
               ),
             )),
-    ));
+    );
+    return CourseTextScale(
+        child: glass ? CourseBackdrop(asset: stepCoverAsset(widget.step), blur: true, child: page) : page);
   }
 }

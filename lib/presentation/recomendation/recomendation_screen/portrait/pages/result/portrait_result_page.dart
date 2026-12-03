@@ -122,8 +122,24 @@ class PortraitResultPage extends StatelessWidget {
                   borderRadius: 14,
                   textStyle: AppStyle.txtSFProDisplayLight16
                       .copyWith(color: Colors.white),
-                  onTap: () => _backToLibrary(context, id),
+                  onTap: () => _backToLibrary(context, id, state.reviewing),
                 ),
+                // Only once the whole set is done: a quiet way to take one again.
+                if (state.allNumberedComplete) ...[
+                  SizedBox(height: getVerticalSize(8)),
+                  Center(
+                    child: TextButton(
+                      onPressed: () => _retake(context, id),
+                      child: Text(
+                        'portrait_retake'.tr(),
+                        style: AppStyle.txtSFProDisplayLight14.copyWith(
+                            color: Colors.white.withOpacity(0.65),
+                            decoration: TextDecoration.underline,
+                            decorationColor: Colors.white.withOpacity(0.4)),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -132,14 +148,26 @@ class PortraitResultPage extends StatelessWidget {
     );
   }
 
-  void _backToLibrary(BuildContext context, PortraitTestId id) {
+  void _retake(BuildContext context, PortraitTestId id) {
+    final index = kPortraitNumberedOrder.indexOf(id);
+    final paid = index < 0 || index >= kPortraitFreeTestCount;
+    if (paid && !CurrentUser.tariffIsOrion()) {
+      Navigator.push(context,
+          MaterialPageRoute(builder: (_) => const PortraitPaywallPage()));
+      return;
+    }
+    // The old result is replaced only when the new attempt is finished.
+    context.read<PortraitCubit>().selectTest(id);
+  }
+
+  void _backToLibrary(BuildContext context, PortraitTestId id, bool reviewing) {
     context.read<PortraitCubit>().backToLibrary();
     // Paywall shows right after test 6 finishes (the last free test) and
     // again if the user taps into test 7 — confirmed decision,
     // PROJECT_CONTEXT.md §62.
     final isLastFreeTest =
         kPortraitNumberedOrder.indexOf(id) == kPortraitFreeTestCount - 1;
-    if (isLastFreeTest && !CurrentUser.tariffIsOrion()) {
+    if (!reviewing && isLastFreeTest && !CurrentUser.tariffIsOrion()) {
       Navigator.push(context,
           MaterialPageRoute(builder: (_) => const PortraitPaywallPage()));
     }

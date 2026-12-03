@@ -15,6 +15,8 @@ import '../../../core/models/day_event_model.dart';
 import '../../../core/models/emotional_state_model.dart';
 import '../../../core/services/dashboards/energy_matrix_service.dart';
 import '../../../core/utils/size_utils.dart';
+import '../../../core/models/portrait/portrait_test_definitions.dart';
+import '../../recomendation/recomendation_screen/portrait/data/portrait_repo.dart';
 
 import 'models/emotion_in_body.dart';
 import 'models/emotion_model.dart';
@@ -27,6 +29,34 @@ class K61Controller extends GetxController with GetSingleTickerProviderStateMixi
 
   static const int tabCount = 9;
   TabController? tabController;
+
+  /// «Проекция Я» is the first chart until all its tests are done, then it
+  /// moves to the end.
+  bool portraitFinished = false;
+  bool _portraitOrderKnown = false;
+
+  Future<void> _loadPortraitOrder() async {
+    var finished = false;
+    try {
+      final ids = (await PortraitRepo().getResults()).map((r) => r.testId).toSet();
+      finished = kPortraitNumberedOrder.every((t) => ids.contains(t.name));
+    } catch (e) {
+      print('[CHARTS] portrait state failed: $e');
+    }
+    if (finished == portraitFinished) {
+      _portraitOrderKnown = true;
+      return;
+    }
+    // Never move the tab out from under someone who is looking at it (e.g.
+    // just finished the last test): the new order applies next time.
+    final onPortrait = tabController != null && tabController!.index == (portraitFinished ? tabCount - 1 : 0);
+    if (_portraitOrderKnown && onPortrait) return;
+    portraitFinished = finished;
+    _portraitOrderKnown = true;
+    currentTab = 1;
+    tabController?.index = 0;
+    update();
+  }
 
   void initTabController() {
     if (tabController != null) return;
@@ -47,7 +77,10 @@ class K61Controller extends GetxController with GetSingleTickerProviderStateMixi
   // (the first chart included) stuck on its empty starting state. Before, one
   // exception anywhere in here ended the function before update() ran.
   Future<void> init() async {
+    // Must be set before the first await: the screen reads it while it is
+    // building, and nothing rebuilds the spinner afterwards.
     loading = false;
+    await _loadPortraitOrder();
     try {
       dataForChart = await getIntensity();
     } catch (e) {

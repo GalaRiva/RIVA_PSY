@@ -1,3 +1,4 @@
+import 'package:riva_psy/widgets/fit_words_text.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ Color emotionTileColor(String tag) {
   return emotionBlobColor(key, EmotionMood.negative);
 }
 
-/// A large "liquid glass" tile in the emotion's own colour: the colour is a
+/// A large "liquid glass" tile in translucent black: the colour is a
 /// translucent, slightly deeper-toward-the-corner fill over a blurred
 /// backdrop, with a glossy highlight on top (like light on a lens), a thin
 /// bright rim and a soft coloured shadow underneath so it looks like a drop of
@@ -38,11 +39,12 @@ class _EmotionTileState extends State<EmotionTile> {
 
   @override
   Widget build(BuildContext context) {
-    final c = widget.color;
-    // Palette colours are dark and dusty; lift them a little so they glow
-    // through the glass instead of looking dull.
-    final light = Color.lerp(c, Colors.white, 0.30)!;
-    final deep = Color.lerp(c, Colors.black, 0.10)!;
+    // The tiles are neutral black glass, not coloured: the picture behind
+    // shows through a translucent black fill (the emotion colour is kept in
+    // the API but no longer tints the tile).
+    const c = Colors.black;
+    final light = Color.lerp(c, Colors.white, 0.10)!;
+    final deep = c;
     final radius = BorderRadius.circular(22);
     return Semantics(
       button: true,
@@ -62,7 +64,7 @@ class _EmotionTileState extends State<EmotionTile> {
             decoration: BoxDecoration(
               borderRadius: radius,
               boxShadow: [
-                BoxShadow(color: c.withOpacity(0.45), blurRadius: 14, offset: const Offset(0, 6)),
+                BoxShadow(color: c.withOpacity(0.28), blurRadius: 14, offset: const Offset(0, 6)),
               ],
             ),
             child: ClipRRect(
@@ -80,7 +82,7 @@ class _EmotionTileState extends State<EmotionTile> {
                             end: Alignment.bottomRight,
                             // Translucent on purpose: the blurred picture behind has to
                             // show through, otherwise it reads as a flat coloured button.
-                            colors: [light.withOpacity(0.30), deep.withOpacity(0.22)],
+                            colors: [light.withOpacity(0.50), deep.withOpacity(0.38)],
                           ),
                         ),
                       ),
@@ -128,7 +130,7 @@ class _EmotionTileState extends State<EmotionTile> {
                     Padding(
                       padding: getPadding(left: 10, right: 10, top: 10, bottom: 10),
                       child: Center(
-                        child: Text(
+                        child: WholeWords(child: Text(
                           widget.label,
                           textAlign: TextAlign.center,
                           maxLines: 2,
@@ -140,7 +142,7 @@ class _EmotionTileState extends State<EmotionTile> {
                             height: 1.2,
                             shadows: [Shadow(color: Colors.black.withOpacity(0.55), blurRadius: 5)],
                           ),
-                        ),
+                        )),
                       ),
                     ),
                   ],

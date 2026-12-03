@@ -11,6 +11,7 @@ class PortraitState {
   final int questionIndex;
   final List<String> answers; // dominant key ('A'..'D') per answered question so far
   final PortraitTestResultModel? lastResult;
+  final bool reviewing; // an old result opened again, not a test just finished
 
   const PortraitState({
     this.loading = true,
@@ -20,6 +21,7 @@ class PortraitState {
     this.questionIndex = 0,
     this.answers = const [],
     this.lastResult,
+    this.reviewing = false,
   });
 
   PortraitState copyWith({
@@ -39,6 +41,7 @@ class PortraitState {
       questionIndex: questionIndex ?? this.questionIndex,
       answers: answers ?? this.answers,
       lastResult: lastResult ?? this.lastResult,
+      reviewing: reviewing,
     );
   }
 
@@ -60,32 +63,32 @@ class PortraitState {
   bool get allNumberedComplete =>
       completedNumberedCount == kPortraitNumberedOrder.length;
 
-  // 24h gate — cadence only, independent of the tariff gate (tests 7+ and
-  // the bonus additionally require Orion, checked separately in the UI).
-  // Test 1 is always open; each later numbered test opens 24h after the
-  // previous one's completedAt; the bonus opens 24h after test 12's.
+  // Cadence only, independent of the tariff gate (tests 7+ and the bonus
+  // additionally require Orion, checked separately in the UI). Test 1 is
+  // always open; each later numbered test opens [kPortraitUnlockGap] after
+  // the previous one's completedAt; the bonus the same after test 12.
   bool isUnlocked(PortraitTestId id) {
     if (id == PortraitTestId.bonusChronotype) {
       final anchor = resultFor(PortraitTestId.futureOutlook)?.completedAt;
       if (anchor == null) return false;
-      return DateTime.now().isAfter(anchor.add(const Duration(hours: 24)));
+      return DateTime.now().isAfter(anchor.add(kPortraitUnlockGap));
     }
     final index = kPortraitNumberedOrder.indexOf(id);
     if (index <= 0) return true;
     final prevResult = resultFor(kPortraitNumberedOrder[index - 1]);
     if (prevResult == null) return false;
-    return DateTime.now().isAfter(prevResult.completedAt.add(const Duration(hours: 24)));
+    return DateTime.now().isAfter(prevResult.completedAt.add(kPortraitUnlockGap));
   }
 
   // Null once unlocked (or for test 1, always null).
   DateTime? unlockAt(PortraitTestId id) {
     if (id == PortraitTestId.bonusChronotype) {
       final anchor = resultFor(PortraitTestId.futureOutlook)?.completedAt;
-      return anchor?.add(const Duration(hours: 24));
+      return anchor?.add(kPortraitUnlockGap);
     }
     final index = kPortraitNumberedOrder.indexOf(id);
     if (index <= 0) return null;
     final prevResult = resultFor(kPortraitNumberedOrder[index - 1]);
-    return prevResult?.completedAt.add(const Duration(hours: 24));
+    return prevResult?.completedAt.add(kPortraitUnlockGap);
   }
 }

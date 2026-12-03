@@ -27,9 +27,9 @@ Widget beforeRecording (BuildContext context) => Container(
           svgPath: ImageConstant.imgMicrophone,
         ),
       ),
-      Padding(
+      Expanded(child: Padding(
         padding: getPadding(
-          left: 38,
+          left: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,16 +47,13 @@ Widget beforeRecording (BuildContext context) => Container(
               ),
               child: Text(
                 'voice_diary_privacy_note'.tr(),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.left,
                 style: AppStyle.txtSFProDisplayLight9,
               ),
             ),
           ],
         ),
-      ),
-      Spacer(),
+      )),
       CustomImageView(
         svgPath: ImageConstant.imgVector46,
         height: getVerticalSize(

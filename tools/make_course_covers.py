@@ -10,6 +10,8 @@ For every (source image -> cover name) pair it writes
   python3 tools/make_course_covers.py
 """
 import os
+import sys
+import unicodedata
 from PIL import Image, ImageFilter, ImageEnhance, ImageDraw
 
 SRC = "/Users/galinaegorova/Documents/Приложение/IZO/IZO расставание"
@@ -39,11 +41,34 @@ MAP = {
 }
 
 
+# Files she named after the exercise (2026-12-02, after the phone test). These
+# win over MAP. File names are matched as she wrote them, typos included.
+NAMED = {
+    "Ловушки мышления": "program_return_traps",
+    "Мои желания": "program_return_wishes",
+    "Отпустить контроль и вернуть границы": "program_return_control",
+    "После срыва. ": "program_return_slip",
+    "Прожить обиду": "program_return_resentment",
+    "Прощание с будущем": "program_return_future",
+    "Разорвать круг навязчивыз мыслей": "program_return_thoughts",
+    "Ревность и сравнение": "program_return_jealousy",
+    "Трудный вечер": "program_return_evening",
+}
+
+
+def find_named(title):
+    nfc = lambda t: unicodedata.normalize("NFC", t)
+    for f in os.listdir(SRC):
+        if nfc(f) == nfc(title + ".png"):
+            return os.path.join(SRC, f)
+    raise SystemExit("missing source: " + title)
+
+
 def find(suffix):
     for f in os.listdir(SRC):
         if f.endswith(suffix + ".png"):
             return os.path.join(SRC, f)
-    raise SystemExit("missing source: " + suffix)
+    return None  # renamed or removed: the cover already built is kept
 
 
 def feather_mask(w, h, left, right):
@@ -83,13 +108,26 @@ def wide(img, name):
     return bg
 
 
+def build(path, name):
+    im = Image.open(path).convert("RGB")
+    sq = im.resize((600, 600), Image.LANCZOS)
+    sq.save(os.path.join(SQ, name + ".jpg"), quality=88, optimize=True, progressive=True)
+    wide(im, name).save(os.path.join(WIDE, name + ".jpg"), quality=86, optimize=True, progressive=True)
+    print("wrote", name)
+
+
 def main():
+    # `--named-only` leaves the covers built from MAP untouched.
+    if "--named-only" in sys.argv:
+        for title, name in NAMED.items():
+            build(find_named(title), name)
+        return
     for suffix, name in MAP.items():
-        im = Image.open(find(suffix)).convert("RGB")
-        sq = im.resize((600, 600), Image.LANCZOS)
-        sq.save(os.path.join(SQ, name + ".jpg"), quality=88, optimize=True, progressive=True)
-        wide(im, name).save(os.path.join(WIDE, name + ".jpg"), quality=86, optimize=True, progressive=True)
-        print("wrote", name)
+        path = find(suffix)
+        if path and name not in NAMED.values():
+            build(path, name)
+    for title, name in NAMED.items():
+        build(find_named(title), name)
 
 
 if __name__ == "__main__":

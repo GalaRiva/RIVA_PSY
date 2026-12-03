@@ -29,6 +29,20 @@ class PortraitCubit extends Cubit<PortraitState> {
     ));
   }
 
+  /// A finished test opens its result, not the questions again.
+  void openResult(PortraitTestId id) {
+    final result = state.resultFor(id);
+    if (result == null) return;
+    emit(PortraitState(
+      loading: false,
+      stage: PortraitStage.result,
+      results: state.results,
+      selectedTestId: id,
+      lastResult: result,
+      reviewing: true,
+    ));
+  }
+
   void answer(String dominantKey) {
     final id = state.selectedTestId;
     if (id == null) return;
@@ -71,7 +85,12 @@ class PortraitCubit extends Cubit<PortraitState> {
     results.add(result);
     await _repo.updateResults(results);
 
-    if (kPortraitNumberedOrder.contains(id)) {
+    // "Your next facet is ready" only while there is a next one to open.
+    final index = kPortraitNumberedOrder.indexOf(id);
+    final next = index + 1 < kPortraitNumberedOrder.length
+        ? kPortraitNumberedOrder[index + 1]
+        : PortraitTestId.bonusChronotype;
+    if (index >= 0 && !results.any((r) => r.testId == next.name)) {
       AwesomeNotificationService()
           .schedulePortraitUnlockNotification(anchor: result.completedAt)
           .catchError((_) {});

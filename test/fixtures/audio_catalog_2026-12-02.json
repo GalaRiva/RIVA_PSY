@@ -1,0 +1,722 @@
+[
+{
+"id": "depression__angedoniya",
+"tab": "depression",
+"name": "Ангедония",
+"duration_ms": 316435
+},
+{
+"id": "depression__bessonnica",
+"tab": "depression",
+"name": "Бессонница",
+"duration_ms": 224345
+},
+{
+"id": "depression__cennosti",
+"tab": "depression",
+"name": "Ценности",
+"duration_ms": 465045
+},
+{
+"id": "depression__chuvstvo_nenuzhnosti_v_poslerodovoy_depressii",
+"tab": "depression",
+"name": "Чувство ненужности в послеродовой депрессии",
+"duration_ms": 164379
+},
+{
+"id": "depression__dni_prosvetleniya",
+"tab": "depression",
+"name": "Дни просветления",
+"duration_ms": 155937
+},
+{
+"id": "depression__emocii_pri_otmene_antidepressantov",
+"tab": "depression",
+"name": "Эмоции при отмене антидепрессантов",
+"duration_ms": 158482
+},
+{
+"id": "depression__gnev_vo_vremya_depressii",
+"tab": "depression",
+"name": "Гнев во время депрессии",
+"duration_ms": 243694
+},
+{
+"id": "depression__katatoniya",
+"tab": "depression",
+"name": "Кататония",
+"duration_ms": 158402
+},
+{
+"id": "depression__mysli_irracionalnye",
+"tab": "depression",
+"name": "Мысли иррациональные",
+"duration_ms": 300456
+},
+{
+"id": "depression__otmena_antidepressantov",
+"tab": "depression",
+"name": "Отмена антидепрессантов",
+"duration_ms": 219031
+},
+{
+"id": "depression__pomosch_blizkomu_v_depressii",
+"tab": "depression",
+"name": "Помощь близкому в депрессии",
+"duration_ms": 171944
+},
+{
+"id": "depression__poslerodovaya_depressiya",
+"tab": "depression",
+"name": "Послеродовая депрессия",
+"duration_ms": 164375
+},
+{
+"id": "depression__prichiny_depressii_neyrobiologicheskie_i_socialnye",
+"tab": "depression",
+"name": "Причины депрессии (нейробиологические и социальные)",
+"duration_ms": 174298
+},
+{
+"id": "depression__reaktivnaya_depressiya",
+"tab": "depression",
+"name": "Реактивная депрессия",
+"duration_ms": 324515
+},
+{
+"id": "depression__rekomendacii_fizicheskaya_sfera",
+"tab": "depression",
+"name": "Рекомендации физическая сфера",
+"duration_ms": 336157
+},
+{
+"id": "depression__rekomendacii_psihologicheskaya_sfera",
+"tab": "depression",
+"name": "Рекомендации психологическая сфера",
+"duration_ms": 400113
+},
+{
+"id": "depression__samoocenka_i_samocennost",
+"tab": "depression",
+"name": "Самооценка и самоценность",
+"duration_ms": 336316
+},
+{
+"id": "depression__simptomy_depressii",
+"tab": "depression",
+"name": "Симптомы депрессии",
+"duration_ms": 159243
+},
+{
+"id": "depression__simptomy_poslerodovoy_depressii",
+"tab": "depression",
+"name": "Симптомы послеродовой депрессии",
+"duration_ms": 117079
+},
+{
+"id": "depression__ubezhdeniya_irracionalnye",
+"tab": "depression",
+"name": "Иррациональные убеждения",
+"duration_ms": 407536
+},
+{
+"id": "depression__ubezhdeniya_racionalnye",
+"tab": "depression",
+"name": "Рациональные убеждения",
+"duration_ms": 321159
+},
+{
+"id": "depression__utro",
+"tab": "depression",
+"name": "Утро",
+"duration_ms": 180253
+},
+{
+"id": "depression__vernut_vkusy",
+"tab": "depression",
+"name": "Вернуть вкусы",
+"duration_ms": 138788
+},
+{
+"id": "depression__vvedenie",
+"tab": "depression",
+"name": "Введение",
+"duration_ms": 176101
+},
+{
+"id": "depression__zabluzhdeniya_o_depressii",
+"tab": "depression",
+"name": "Заблуждения о депрессии",
+"duration_ms": 222896
+},
+{
+"id": "depression__zlost_na_rebenka",
+"tab": "depression",
+"name": "Злость на ребенка при послеродовой депрессии",
+"duration_ms": 144051
+},
+{
+"id": "disgust__anatomiya_granicy",
+"tab": "disgust",
+"name": "Анатомия границы",
+"duration_ms": 288737
+},
+{
+"id": "disgust__bolshe_chem_otrazhenie",
+"tab": "disgust",
+"name": "Больше чем отражение",
+"duration_ms": 234368
+},
+{
+"id": "disgust__slepoe_pyatno",
+"tab": "disgust",
+"name": "Слепое пятно",
+"duration_ms": 229573
+},
+{
+"id": "disgust__svet_skvoz_ten",
+"tab": "disgust",
+"name": "Свет сквозь тень",
+"duration_ms": 338770
+},
+{
+"id": "disgust__zerkalo_nepriyazni",
+"tab": "disgust",
+"name": "Зеркало неприязни",
+"duration_ms": 253030
+},
+{
+"id": "fear2__arhitektura_trevogi",
+"tab": "fear2",
+"name": "Архитектура тревоги",
+"duration_ms": 174109
+},
+{
+"id": "fear2__poezd_strahov",
+"tab": "fear2",
+"name": "Поезд страхов",
+"duration_ms": 436023
+},
+{
+"id": "fear2__strah",
+"tab": "fear2",
+"name": "Страх",
+"duration_ms": 284053
+},
+{
+"id": "fear2__strah_art",
+"tab": "fear2",
+"name": "Страх Арт",
+"duration_ms": 134868
+},
+{
+"id": "fear2__trevoga",
+"tab": "fear2",
+"name": "Тревога",
+"duration_ms": 292280
+},
+{
+"id": "fear2__vozvrat_v_seychas",
+"tab": "fear2",
+"name": "Возврат в сейчас",
+"duration_ms": 147600
+},
+{
+"id": "guilt__chuvstvo_viny",
+"tab": "guilt",
+"name": "Вина",
+"duration_ms": 155169
+},
+{
+"id": "guilt__chuvstvo_viny_razum",
+"tab": "guilt",
+"name": "Чувство вины",
+"duration_ms": 336021
+},
+{
+"id": "guilt__otkrytaya_dver",
+"tab": "guilt",
+"name": "Открытая дверь",
+"duration_ms": 130494
+},
+{
+"id": "guilt__ryukzak_s_vinoy",
+"tab": "guilt",
+"name": "Рюкзак с виной",
+"duration_ms": 496664
+},
+{
+"id": "guilt__skorb",
+"tab": "guilt",
+"name": "Скорбь",
+"duration_ms": 116122
+},
+{
+"id": "guilt__snyatie_obvineniy",
+"tab": "guilt",
+"name": "Снятие обвинений",
+"duration_ms": 138320
+},
+{
+"id": "introduction__adaptiruy",
+"tab": "introduction",
+"name": "Адаптируй",
+"duration_ms": 370836
+},
+{
+"id": "introduction__fiziologiya",
+"tab": "introduction",
+"name": "Физиология",
+"duration_ms": 255457
+},
+{
+"id": "introduction__kak_prozhivat",
+"tab": "introduction",
+"name": "Как проживать?",
+"duration_ms": 157527
+},
+{
+"id": "introduction__mylnyy_puzyr",
+"tab": "introduction",
+"name": "Мыльный пузырь",
+"duration_ms": 308791
+},
+{
+"id": "introduction__shevelimsya",
+"tab": "introduction",
+"name": "Шевелимся",
+"duration_ms": 138569
+},
+{
+"id": "introduction__snyatie_broni",
+"tab": "introduction",
+"name": "Снятие брони",
+"duration_ms": 158000
+},
+{
+"id": "introduction__universalnyy_art",
+"tab": "introduction",
+"name": "Универсальный Арт",
+"duration_ms": 376959
+},
+{
+"id": "introduction__vvedenie",
+"tab": "introduction",
+"name": "Введение",
+"duration_ms": 140752
+},
+{
+"id": "laziness__apatiya",
+"tab": "laziness",
+"name": "Апатия",
+"duration_ms": 149140
+},
+{
+"id": "laziness__pravo_na_pauzu",
+"tab": "laziness",
+"name": "Право на паузу",
+"duration_ms": 124280
+},
+{
+"id": "laziness__realistichnaya_nadezhda",
+"tab": "laziness",
+"name": "Реалистичная надежда",
+"duration_ms": 182388
+},
+{
+"id": "loneliness__horoshee_dlya_sebya",
+"tab": "loneliness",
+"name": "Хорошее для себя",
+"duration_ms": 115556
+},
+{
+"id": "loneliness__ne_sloman",
+"tab": "loneliness",
+"name": "Не сломан(а)",
+"duration_ms": 196800
+},
+{
+"id": "loneliness__odinochestvo",
+"tab": "loneliness",
+"name": "Одиночество",
+"duration_ms": 405238
+},
+{
+"id": "loneliness__pogovorim_po_dusham",
+"tab": "loneliness",
+"name": "Поговорим?",
+"duration_ms": 296962
+},
+{
+"id": "lostness__odin_moment",
+"tab": "lostness",
+"name": "Один момент",
+"duration_ms": 217200
+},
+{
+"id": "lostness__opora_v_nevesomosti",
+"tab": "lostness",
+"name": "Опора в невесомости",
+"duration_ms": 148085
+},
+{
+"id": "lostness__otkrytoe_prostranstvo",
+"tab": "lostness",
+"name": "Открытое пространство",
+"duration_ms": 159451
+},
+{
+"id": "lostness__pravo_na_bessilie",
+"tab": "lostness",
+"name": "Право на бессилие",
+"duration_ms": 243600
+},
+{
+"id": "lostness__sbros_kesha",
+"tab": "lostness",
+"name": "Сброс кэша",
+"duration_ms": 145400
+},
+{
+"id": "lostness__vozvrashchenie_kontakta",
+"tab": "lostness",
+"name": "Возвращение контакта",
+"duration_ms": 203560
+},
+{
+"id": "lostness__znakomoe_pravilnoe",
+"tab": "lostness",
+"name": "Знакомое — не значит правильное",
+"duration_ms": 144920
+},
+{
+"id": "meditation__meditaciya_dyhanie",
+"tab": "meditation",
+"name": "Дыхание",
+"duration_ms": 531640
+},
+{
+"id": "meditation__meditaciya_prinyatie_sebya",
+"tab": "meditation",
+"name": "Принятие себя",
+"duration_ms": 632727
+},
+{
+"id": "meditation__meditaciya_rasslablenie_zazhimov",
+"tab": "meditation",
+"name": "Расслабление зажимов",
+"duration_ms": 984217
+},
+{
+"id": "meditation__meditaciya_serdce",
+"tab": "meditation",
+"name": "Конгруэнтность сердца",
+"duration_ms": 654494
+},
+{
+"id": "panic__affekt_1",
+"tab": "panic",
+"name": "Аффект 1",
+"duration_ms": 109555
+},
+{
+"id": "panic__affekt_2",
+"tab": "panic",
+"name": "Аффект 2",
+"duration_ms": 179216
+},
+{
+"id": "panic__panika_1_schet",
+"tab": "panic",
+"name": "Паника 1",
+"duration_ms": 105541
+},
+{
+"id": "panic__panika_2",
+"tab": "panic",
+"name": "Паника 2",
+"duration_ms": 153745
+},
+{
+"id": "panic__regulyator_gromkosti",
+"tab": "panic",
+"name": "Регулятор громкости",
+"duration_ms": 211780
+},
+{
+"id": "program_depression__hard_days_plan",
+"tab": "program_depression",
+"name": "План на трудные дни",
+"duration_ms": 231440
+},
+{
+"id": "program_depression__movement",
+"tab": "program_depression",
+"name": "Небольшое движение",
+"duration_ms": 157120
+},
+{
+"id": "program_depression__one_problem",
+"tab": "program_depression",
+"name": "Одна проблема за раз",
+"duration_ms": 240440
+},
+{
+"id": "program_depression__small_step",
+"tab": "program_depression",
+"name": "Один маленький шаг",
+"duration_ms": 207600
+},
+{
+"id": "program_depression__supporter",
+"tab": "program_depression",
+"name": "Как поддержать и не выгореть",
+"duration_ms": 214880
+},
+{
+"id": "program_eating__s1",
+"tab": "program_eating",
+"name": "Что происходит перед перееданием",
+"duration_ms": 431360
+},
+{
+"id": "program_eating__s2",
+"tab": "program_eating",
+"name": "Выйти из цикла ограничений",
+"duration_ms": 407840
+},
+{
+"id": "program_eating__s3",
+"tab": "program_eating",
+"name": "Голод, эмоция или импульс",
+"duration_ms": 492920
+},
+{
+"id": "program_eating__s4",
+"tab": "program_eating",
+"name": "Пережить импульс",
+"duration_ms": 499840
+},
+{
+"id": "program_eating__s5",
+"tab": "program_eating",
+"name": "Справиться с эмоцией иначе",
+"duration_ms": 474320
+},
+{
+"id": "program_eating__s6",
+"tab": "program_eating",
+"name": "Это шаг заботы о себе",
+"duration_ms": 513760
+},
+{
+"id": "program_eating__s7",
+"tab": "program_eating",
+"name": "План на трудные ситуации",
+"duration_ms": 423320
+},
+{
+"id": "program_eating__s8",
+"tab": "program_eating",
+"name": "Устойчивое отношение к еде и себе",
+"duration_ms": 482960
+},
+{
+"id": "program_return__compassion",
+"tab": "program_return",
+"name": "Сострадательное «я»",
+"duration_ms": 522990
+},
+{
+"id": "program_return__control",
+"tab": "program_return",
+"name": "Отпустить контроль и вернуть границы",
+"duration_ms": 564393
+},
+{
+"id": "program_return__direct",
+"tab": "program_return",
+"name": "Сказать прямо",
+"duration_ms": 508404
+},
+{
+"id": "program_return__evening",
+"tab": "program_return",
+"name": "Трудный вечер",
+"duration_ms": 383464
+},
+{
+"id": "program_return__future",
+"tab": "program_return",
+"name": "Прощание с будущим",
+"duration_ms": 444506
+},
+{
+"id": "program_return__intimacy",
+"tab": "program_return",
+"name": "Новая близость",
+"duration_ms": 412295
+},
+{
+"id": "program_return__invested",
+"tab": "program_return",
+"name": "Наблюдатель и вложенное",
+"duration_ms": 738673
+},
+{
+"id": "program_return__jealousy",
+"tab": "program_return",
+"name": "Ревность и сравнение",
+"duration_ms": 405841
+},
+{
+"id": "program_return__life",
+"tab": "program_return",
+"name": "Моя жизнь больше этих отношений",
+"duration_ms": 539656
+},
+{
+"id": "program_return__loss",
+"tab": "program_return",
+"name": "Место для потери",
+"duration_ms": 511924
+},
+{
+"id": "program_return__meeting",
+"tab": "program_return",
+"name": "Когда видеться неизбежно",
+"duration_ms": 410297
+},
+{
+"id": "program_return__night",
+"tab": "program_return",
+"name": "Ночные мысли",
+"duration_ms": 689349
+},
+{
+"id": "program_return__slip",
+"tab": "program_return",
+"name": "После срыва",
+"duration_ms": 370629
+},
+{
+"id": "program_return__take_back",
+"tab": "program_return",
+"name": "Вернуть своё",
+"duration_ms": 659139
+},
+{
+"id": "program_return__thoughts",
+"tab": "program_return",
+"name": "Разорвать круг навязчивых мыслей",
+"duration_ms": 517698
+},
+{
+"id": "program_return__traits",
+"tab": "program_return",
+"name": "Принятие своих неудобных черт",
+"duration_ms": 519703
+},
+{
+"id": "program_return__urge",
+"tab": "program_return",
+"name": "Когда меня тянет к нему или к ней",
+"duration_ms": 437487
+},
+{
+"id": "program_return__wave",
+"tab": "program_return",
+"name": "Острая волна",
+"duration_ms": 268408
+},
+{
+"id": "program_return__wishes",
+"tab": "program_return",
+"name": "Мои желания",
+"duration_ms": 246464
+},
+{
+"id": "program_return__worth",
+"tab": "program_return",
+"name": "Вернуть себе собственную ценность",
+"duration_ms": 498188
+},
+{
+"id": "resentment__obida",
+"tab": "resentment",
+"name": "Обида",
+"duration_ms": 646869
+},
+{
+"id": "sorrow__obrechennost",
+"tab": "sorrow",
+"name": "Обреченность",
+"duration_ms": 420101
+},
+{
+"id": "sorrow__pechal",
+"tab": "sorrow",
+"name": "Печаль",
+"duration_ms": 69202
+},
+{
+"id": "sorrow__risuya_grust",
+"tab": "sorrow",
+"name": "Рисуя грусть",
+"duration_ms": 230175
+},
+{
+"id": "sorrow__ten_grusti",
+"tab": "sorrow",
+"name": "Тень грусти",
+"duration_ms": 348298
+},
+{
+"id": "sorrow__vremya_ne_sila_voli",
+"tab": "sorrow",
+"name": "Время, не сила воли",
+"duration_ms": 187200
+},
+{
+"id": "uncertainty__neuverennost",
+"tab": "uncertainty",
+"name": "Неуверенность",
+"duration_ms": 91317
+},
+{
+"id": "uncertainty__vosstanovlenie_kontura",
+"tab": "uncertainty",
+"name": "Восстановление контура",
+"duration_ms": 158200
+},
+{
+"id": "uncertainty__zavist_zadanie",
+"tab": "uncertainty",
+"name": "Зависть",
+"duration_ms": 131127
+},
+{
+"id": "wrath__ohlazhdenie_reaktora",
+"tab": "wrath",
+"name": "Охлаждение реактора",
+"duration_ms": 147760
+},
+{
+"id": "wrath__shtorm_gneva",
+"tab": "wrath",
+"name": "Шторм гнева",
+"duration_ms": 416585
+},
+{
+"id": "wrath__zlost",
+"tab": "wrath",
+"name": "Злость",
+"duration_ms": 70297
+},
+{
+"id": "wrath__zloy_lev",
+"tab": "wrath",
+"name": "Лев",
+"duration_ms": 149591
+}
+]
