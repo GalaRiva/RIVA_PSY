@@ -1,14 +1,14 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:flutter_sound/public/flutter_sound_recorder.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/models/body_parts_model.dart';
 import 'package:riva_psy/core/models/event_model.dart';
 import '../../main/path/what_body_parts_screen/k32_model.dart';
 import 'repository.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import '../../../core/services/voice_note_storage.dart';
 
@@ -289,12 +289,6 @@ class K54Controller extends GetxController {
   }
 
   final record = AudioRecorder();
-  void initRecorder() async {
-    await Permission.microphone.request();
-    await Permission.storage.request();
-    await Permission.manageExternalStorage.request();
-  }
-
   @override
   void dispose() async {
     // TODO: implement dispose
@@ -303,13 +297,28 @@ class K54Controller extends GetxController {
   }
 
   void _startRecording(BuildContext context) async {
+    // hasPermission() is also what asks for the microphone, the first time
+    // someone taps record.
+    var started = false;
     if (await record.hasPermission()) {
+      try {
       final rec = await VoiceNoteStorage.newRecording();
       await record.start(
         RecordConfig(encoder: AudioEncoder.aacLc, // by default
           bitRate: 128000, ),
         path: rec.fullPath,
       );
+        started = true;
+      } catch (_) {}
+    }
+    if (!started) {
+      currentState = ButtonState.BeforeRecording;
+      update();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('microphone_access_error'.tr())));
+      }
+      return;
     }
     _stopwatch.start();
     _timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) {

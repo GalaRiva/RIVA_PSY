@@ -3,15 +3,17 @@ import 'dart:io' show Platform;
 
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
+import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 
 import '../../main.dart';
 import '../models/tariff_model.dart';
 import '../user_data/user.dart';
+import 'apple_entitlement.dart';
 
 // Both purchase-outcome branches below used to only print() — a purchase
 // that arrives via the stream (as opposed to buy()'s own synchronous
@@ -25,16 +27,6 @@ void _showBillingSnackBar(String message) {
   final context = MyApp.navigatorKey.currentContext;
   if (context == null) return;
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
-}
-
-// FirebaseException.toString() appends '\n\n$stackTrace' whenever a stack
-// trace is attached (see firebase_core_platform_interface's own source) —
-// interpolating the caught error directly ('$e') was dumping that whole
-// trace into the user-facing SnackBar text along with the real message.
-// Pull just the clean "[code] message" part for anything that carries one.
-String _billingErrorText(Object e) {
-  if (e is FirebaseException) return '[${e.plugin}/${e.code}] ${e.message}';
-  return e.toString();
 }
 
 /// Error shown to the user as plain text (its toString is the message, so
@@ -59,6 +51,9 @@ bool _isExpiredTransactionError(Object e) {
 
 /// What happened to one transaction that StoreKit delivered.
 enum _PurchaseOutcome { applied, expired, failed }
+
+/// How a tap on a subscription button ended.
+enum PurchaseResult { active, cancelled, pending }
 
 /// App Store (StoreKit) purchase flow for the Orion subscription — the
 /// iOS-native replacement for the Stripe external-payment-link buttons
@@ -125,6 +120,35 @@ class AppleBillingService {
       _onPurchaseUpdate,
       onError: (error) => print('[BILLING-iOS] purchase stream error: $error'),
     );
+    // A person who subscribed without an account may register at any later
+    // time: then the purchase is also written to the account, so it opens on
+    // their other devices.
+    String? linkedUid;
+    FirebaseAuth.instance.authStateChanges().listen((user) async {
+      if (user == null) {
+        linkedUid = null;
+        return;
+      }
+      if (user.uid == linkedUid) return;
+      linkedUid = user.uid;
+      // The auth session appears before the sign-up flow has written the
+      // account record the server looks for. Sign-up screens opened from a
+      // purchase also call linkToAccount() themselves once they are done.
+      await Future.delayed(const Duration(seconds: 8));
+      await linkToAccount();
+    });
+  }
+
+  /// Copies the subscription this Apple ID owns to the signed-in account.
+  static Future<void> linkToAccount() async {
+    if (!Platform.isIOS || FirebaseAuth.instance.currentUser == null) return;
+    await AppleEntitlement.refresh();
+    if (!AppleEntitlement.isActive) return;
+    try {
+      await _iap.restorePurchases();
+    } catch (e) {
+      print('[BILLING-iOS] linking the purchase to the account failed: $e');
+    }
   }
 
   static void dispose() {
@@ -143,12 +167,26 @@ class AppleBillingService {
   /// Throws on failure (e.g. StoreKit unavailable) — callers show that as a
   /// message. A "nothing to restore" case is not an error: it simply
   /// results in no purchases arriving on the stream.
-  static Future<void> restorePurchases() async {
+  static Future<bool> restorePurchases() async {
     if (!Platform.isIOS) {
       throw Exception('Восстановление покупок доступно только на iOS.');
     }
-    _markUserAction();
+    startListening();
     await _iap.restorePurchases();
+    await AppleEntitlement.refresh();
+    if (AppleEntitlement.isActive) return true;
+    // Nothing on this device yet: ask the App Store to sync (it may ask for
+    // the Apple ID password), then look again. This is what Apple intends a
+    // Restore button to do.
+    try {
+      await AppStore().sync();
+      await _iap.restorePurchases();
+    } on PlatformException catch (e) {
+      // Closing the password prompt is not an error.
+      print('[BILLING-iOS] App Store sync not completed: ${e.code} ${e.message}');
+    }
+    await AppleEntitlement.refresh();
+    return AppleEntitlement.isActive;
   }
 
   /// Read-only price lookup for display — doesn't buy anything.
@@ -162,10 +200,13 @@ class AppleBillingService {
   /// Throws on any failure (StoreKit unavailable, product not found in App
   /// Store Connect, purchase sheet dismissed) — callers show that as a
   /// message, same as the existing Stripe buttons' launchUrl failures.
-  static Future<void> buy(String productId, {bool useWelcomeOffer = false}) async {
+  static Future<PurchaseResult> buy(String productId, {bool useWelcomeOffer = false}) async {
     if (!Platform.isIOS) {
       throw Exception('Покупки через App Store доступны только на iOS.');
     }
+    // The paywall after the first quiz can open before the main screen has
+    // started the listener, and an unheard purchase looked like a failure.
+    startListening();
     final available = await _iap.isAvailable();
     if (!available) {
       throw BillingException('purchase_store_unavailable'.tr());
@@ -218,9 +259,11 @@ class AppleBillingService {
         // never reach the user as text. Cancel and pending are not failures.
         print('[BILLING-iOS] buyNonConsumable failed: ${e.code} ${e.message} ${e.details}');
         _awaitedOutcome = null;
-        if (e.code == 'storekit2_purchase_cancelled' ||
-            e.code == 'storekit2_purchase_pending') {
-          return;
+        if (e.code == 'storekit2_purchase_cancelled') {
+          return PurchaseResult.cancelled;
+        }
+        if (e.code == 'storekit2_purchase_pending') {
+          return PurchaseResult.pending;
         }
         throw BillingException('purchase_failed_try_again'.tr());
       }
@@ -235,7 +278,7 @@ class AppleBillingService {
       }
       break;
     }
-    if (outcome == _PurchaseOutcome.applied) return;
+    if (outcome == _PurchaseOutcome.applied) return PurchaseResult.active;
     // Expired twice, or no result at all: tell the user instead of staying silent.
     throw BillingException('purchase_failed_try_again'.tr());
   }
@@ -250,12 +293,29 @@ class AppleBillingService {
           _reportOutcome(purchase.productID, _PurchaseOutcome.failed);
           if (_userInitiated) {
             _showBillingSnackBar(
-                'purchase_verification_failed'.tr(namedArgs: {'error': '${purchase.error}'}));
+                'purchase_confirm_failed_generic'.tr());
           }
           break;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
-          final outcome = await _verifyOnServer(purchase);
+          // What StoreKit itself signed decides access on this device. The
+          // server is only needed to copy it to an account, if there is one.
+          final payload = purchase.verificationData.localVerificationData;
+          await AppleEntitlement.refresh(extra: [payload]);
+          final paidHere = AppleEntitlement.activeUntilFrom(
+                  [payload], DateTime.now()) !=
+              null;
+          if (paidHere) {
+            _reportOutcome(purchase.productID, _PurchaseOutcome.applied);
+          }
+          if (FirebaseAuth.instance.currentUser == null) {
+            // Nothing to send anywhere without an account.
+            await _finish(purchase);
+            _reportOutcome(purchase.productID,
+                paidHere ? _PurchaseOutcome.applied : _PurchaseOutcome.expired);
+            break;
+          }
+          final outcome = await _verifyOnServer(purchase, silent: paidHere);
           // With StoreKit 2 every transaction handed over by purchase() or a
           // restore arrives as `restored`, and the plugin only flags
           // `purchased` ones as pendingCompletePurchase — so these were never
@@ -302,7 +362,8 @@ class AppleBillingService {
   /// never trusts its own read of the purchase as proof of entitlement —
   /// only Apple's own App Store Server API (queried server-side in
   /// verifyApplePurchase) is authoritative.
-  static Future<_PurchaseOutcome> _verifyOnServer(PurchaseDetails purchase) async {
+  static Future<_PurchaseOutcome> _verifyOnServer(PurchaseDetails purchase,
+      {bool silent = false}) async {
     try {
       final callable = FirebaseFunctions.instance.httpsCallable('verifyApplePurchase');
       final result = await callable.call<Map<String, dynamic>>({
@@ -344,8 +405,10 @@ class AppleBillingService {
       // An old, already expired transaction is not a failure of the purchase
       // the user just made; buy() decides what to tell them.
       if (_isExpiredTransactionError(e)) return _PurchaseOutcome.expired;
-      if (_userInitiated) {
-        _showBillingSnackBar('purchase_verification_failed'.tr(namedArgs: {'error': _billingErrorText(e)}));
+      // [silent]: the content is already open on this device, so a failed
+      // copy to the account is retried later without alarming the person.
+      if (_userInitiated && !silent) {
+        _showBillingSnackBar('purchase_confirm_failed_generic'.tr());
       }
       return _PurchaseOutcome.failed;
     }

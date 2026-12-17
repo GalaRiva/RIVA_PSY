@@ -4,35 +4,43 @@
  "glass_dark": true,
  "languages": [
   "ru",
+  "en",
   "es"
  ],
  "cover": "assets/images/courses/melancholia.jpg",
  "title": {
   "ru": "Меланхолия",
+  "en": "Melancholia",
   "es": "Melancolía"
  },
  "card_title": {
   "ru": "Меланхолия",
+  "en": "Melancholia",
   "es": "Melancolía"
  },
  "subtitle": {
   "ru": "Двенадцать недель навыков из когнитивно-поведенческой терапии и поведенческой активации: мысли, активность, люди. Дополнение к помощи специалиста, не лечение.",
+  "en": "Twelve weeks of skills from cognitive behavioral therapy and behavioral activation: thoughts, activity, people. Support alongside professional care, not a treatment.",
   "es": "Doce semanas de habilidades de la terapia cognitivo-conductual y la activación conductual: pensamientos, actividad, personas. Complemento de la ayuda profesional, no un tratamiento."
  },
  "intro": {
   "ru": "Курс опирается на принципы когнитивно-поведенческой терапии и поведенческой активации, которые описаны в клинических руководствах. Три модуля по четыре недели. «Мысли»: замечать вредные мысли и отвечать им. «Активность»: планировать приятные дела, замечать желания и ставить небольшие цели. «Люди»: отношения и общение. Тексты и упражнения написаны заново и рассчитаны на самостоятельную работу. Курс помогает закрепить то, что вы осваиваете вне приложения, у врача или психолога. Он не лечит, не ставит диагноз и не заменяет специалиста, и лучше проходить его параллельно с помощью. Если вы принимаете лекарства, решения о них принимает только врач.",
+  "en": "The course draws on cognitive behavioral therapy and behavioral activation, as described in clinical guidelines. It has three modules of four weeks each. “Thoughts”: notice unhelpful thoughts and answer them. “Activity”: plan pleasant activities, notice what you want, and set small goals. “People”: relationships and communication. The texts and exercises were written from scratch for self-guided use. The course helps you practice what you are learning elsewhere, with a doctor or psychologist. It does not treat, diagnose or replace a professional, and it works best alongside professional support. If you take medication, only your doctor should make decisions about it.",
   "es": "El curso se apoya en los principios de la terapia cognitivo-conductual y la activación conductual descritos en las guías clínicas. Tres módulos de cuatro semanas. «Pensamientos»: notar los pensamientos dañinos y responderles. «Actividad»: planificar actividades agradables, notar los deseos y ponerte pequeñas metas. «Personas»: las relaciones y la comunicación. Los textos y los ejercicios están escritos desde cero y pensados para el trabajo por tu cuenta. El curso ayuda a afianzar lo que aprendes fuera de la aplicación, con tu médico o psicólogo. No trata, no diagnostica y no sustituye a un profesional, y es mejor hacerlo junto con su ayuda. Si tomas medicación, las decisiones sobre ella las toma solo el médico."
  },
  "pace_note": {
   "ru": "Каждому шагу рекомендуем посвятить около недели. Не спешите и не давите на себя: когда торопишься, может стать хуже. На этой неделе выберите главный инструмент: проработку иррациональных мыслей, «Желания» или работу со своими эмоциями. Шаг полезно повторить или пройти ещё несколько раз. Следующий шаг открывается на следующий день после завершения предыдущего, но это не повод спешить. Здесь нет серий, подсчёта дней и «провалов»: пропуск это просто пауза. Блоки «Опора на трудные дни» и «Для близких» открыты в любой момент.",
+  "en": "We suggest spending about a week on each step. Don’t rush or push yourself: hurrying can make things worse. This week, pick one main tool: working through irrational thoughts, “Desires”, or working with your emotions. It helps to repeat a step or go through it several times. The next step opens the day after you finish the previous one, but that is no reason to hurry. There are no streaks, day counts or “failures” here: a missed day is just a pause. “Support for difficult days” and “For loved ones” are open at any time.",
   "es": "Te recomendamos dedicar a cada paso alrededor de una semana. No tengas prisa ni te presiones: cuando se va deprisa, puede empeorar. Esta semana elige una herramienta principal: trabajar los pensamientos irracionales, los «Deseos» o el trabajo con tus emociones. Conviene repetir el paso o hacerlo varias veces más. El siguiente paso se abre al día siguiente de completar el anterior, pero eso no es motivo para correr. Aquí no hay rachas, ni cuentas de días, ni «fracasos»: saltarse un día es solo una pausa. Los bloques «Apoyo para los días difíciles» y «Para los cercanos» están abiertos en cualquier momento."
  },
  "free_note": {
   "ru": "Бесплатно: блок «Опора на трудные дни», блок «Для близких», первая и вторая недели. Остальное открывается с подпиской Orion. Инструмент, опрос безопасности и страница помощи всегда бесплатны.",
+  "en": "Free: “Support for difficult days”, “For loved ones”, and weeks one and two. The rest opens with an Orion subscription. The tool, the safety questions and the help page are always free.",
   "es": "Gratis: el bloque «Apoyo para los días difíciles», el bloque «Para los cercanos», la primera y la segunda semana. El resto se abre con la suscripción Orion. La herramienta, el cuestionario de seguridad y la página de ayuda son siempre gratuitos."
  },
  "science_note": {
   "ru": "Курс опирается на методы, которые рекомендуют клинические руководства при депрессивных состояниях: когнитивно-поведенческую терапию и поведенческую активацию (NICE, APA и другие, см. источники). Запись «ситуация, мысль, эмоция, реакция» (СМЭР) и работа с вредными мыслями берутся из когнитивной терапии А. Бека. Порядок модулей «мысли, активность, люди» соответствует опубликованным руководствам, в том числе руководству по групповой когнитивно-поведенческой терапии Muñoz и соавторов (2000), оно указано среди источников. Эти методы изучали при работе со специалистом или обученными консультантами. Курс адаптирован для самостоятельной работы и сам как приложение в исследованиях не проверялся. Он не заменяет лечение. Навыки ДБТ в блоке «Опора на трудные дни» опираются на меньшую доказательную базу.",
+  "en": "The course is based on methods that clinical guidelines recommend for depression: cognitive behavioral therapy and behavioral activation (NICE, APA and others, see the sources). The “situation, thought, emotion, reaction” record and the work with unhelpful thoughts come from A. Beck’s cognitive therapy. The order of the modules (thoughts, activity, people) follows published guidelines, including the group cognitive behavioral therapy manual by Muñoz and colleagues (2000), which is listed among the sources. These methods were studied with a professional or with trained counselors. The course is adapted for self-guided use, and the app itself has not been tested in research. It does not replace treatment. The DBT skills in “Support for difficult days” rest on a smaller body of evidence.",
   "es": "El curso se apoya en métodos que recomiendan las guías clínicas ante estados depresivos: la terapia cognitivo-conductual y la activación conductual (NICE, APA y otras, ver fuentes). El registro «situación, pensamiento, emoción, reacción» y el trabajo con los pensamientos dañinos proceden de la terapia cognitiva de A. Beck. El orden de los módulos «pensamientos, actividad, personas» corresponde a manuales publicados, entre ellos el manual de terapia cognitivo-conductual de grupo de Muñoz y colaboradores (2000), que figura entre las fuentes. Estos métodos se estudiaron con la guía de un profesional o de consejeros formados. El curso está adaptado para el trabajo autónomo y, como aplicación, no se ha evaluado en investigaciones. No sustituye al tratamiento. Las habilidades de TDC del bloque «Apoyo para los días difíciles» se apoyan en una base de evidencia menor."
  },
  "source_ids": [
@@ -68,10 +76,12 @@
  "calm_step_id": "now",
  "specialist_title": {
   "ru": "Сначала лучше обратиться за поддержкой",
+  "en": "Please reach out for support first",
   "es": "Primero es mejor buscar apoyo"
  },
  "specialist_body": {
   "ru": "Из ваших ответов видно, что сейчас важна помощь врача или службы поддержки. Этот курс не заменяет помощь. Вы можете проходить его как дополнение, но, пожалуйста, обратитесь к врачу или психологу, а если появились мысли причинить себе вред, позвоните в экстренную службу или на линию поддержки.",
+  "en": "Your answers suggest that help from a doctor or a support service matters right now. This course does not replace that help. You can use it alongside, but please contact a doctor or psychologist. If you have thoughts of harming yourself, call emergency services or a crisis line.",
   "es": "Por tus respuestas, ahora es importante la ayuda de un médico o de un servicio de apoyo. Este curso no sustituye esa ayuda. Puedes hacerlo como complemento, pero por favor acude a un médico o psicólogo y, si han aparecido pensamientos de hacerte daño, llama al servicio de emergencias o a una línea de ayuda."
  },
  "groups": [
@@ -79,10 +89,12 @@
    "id": "support",
    "title": {
     "ru": "Опора на трудные дни",
+    "en": "Support for difficult days",
     "es": "Apoyo para los días difíciles"
    },
    "subtitle": {
     "ru": "Открыты в любой момент: когда накрывает, трудно спать или нужен план.",
+    "en": "Always open: for when it all feels like too much, when sleep is hard, or when you need a plan.",
     "es": "Abiertos en cualquier momento: cuando te desborda, cuesta dormir o necesitas un plan."
    },
    "numbered": false,
@@ -92,10 +104,12 @@
    "id": "main",
    "title": {
     "ru": "12 недель",
+    "en": "12 weeks",
     "es": "12 semanas"
    },
    "subtitle": {
     "ru": "Три модуля по четыре недели: «Мысли», «Активность», «Люди». Каждая неделя опирается на предыдущую, но к любой можно вернуться.",
+    "en": "Three modules of four weeks each: “Thoughts”, “Activity”, “People”. Each week builds on the one before, but you can return to any of them.",
     "es": "Tres módulos de cuatro semanas: «Pensamientos», «Actividad», «Personas». Cada semana se apoya en la anterior, pero puedes volver a cualquiera."
    },
    "numbered": true,
@@ -105,10 +119,12 @@
    "id": "family",
    "title": {
     "ru": "Для близких",
+    "en": "For loved ones",
     "es": "Para los cercanos"
    },
    "subtitle": {
     "ru": "Для тех, кто рядом с человеком, которому тяжело.",
+    "en": "For people close to someone who is struggling.",
     "es": "Para quienes están cerca de una persona que lo está pasando mal."
    },
    "numbered": false,
@@ -118,10 +134,12 @@
    "id": "extra",
    "title": {
     "ru": "Аудио на выбор",
+    "en": "Audio of your choice",
     "es": "Audios a elegir"
    },
    "subtitle": {
     "ru": "Дополнительные записи из раздела «Депрессия». Слушайте в любом порядке.",
+    "en": "More recordings from the “Depression” section. Listen in any order.",
     "es": "Grabaciones adicionales de la sección «Depresión». Escúchalas en el orden que quieras."
    },
    "numbered": false,
@@ -131,14 +149,20 @@
  "weekly": [
   {
    "id": "mood",
-   "short": {"ru": "Настроение", "es": "Estado de ánimo"},
+   "short": {
+    "ru": "Настроение",
+    "en": "Mood",
+    "es": "Estado de ánimo"
+   },
    "label": {
     "ru": "Настроение на этой неделе, 0-10",
+    "en": "Mood this week, 0-10",
     "es": "Estado de ánimo esta semana, 0-10"
    },
    "record": {
     "name": {
-     "ru": "Настроение (курс «Опора»)",
+     "ru": "Настроение (курс «Меланхолия»)",
+     "en": "Mood (“Melancholia” course)",
      "es": "Estado de ánimo (curso «Melancolía»)"
     },
     "kind": "positive"
@@ -146,14 +170,20 @@
   },
   {
    "id": "interest",
-   "short": {"ru": "Интерес и удовольствие", "es": "Interés y disfrute"},
+   "short": {
+    "ru": "Интерес и удовольствие",
+    "en": "Interest and enjoyment",
+    "es": "Interés y disfrute"
+   },
    "label": {
     "ru": "Интерес и удовольствие от дел на этой неделе, 0-10",
+    "en": "Interest and enjoyment in things this week, 0-10",
     "es": "Interés y disfrute de las cosas esta semana, 0-10"
    },
    "record": {
     "name": {
-     "ru": "Интерес и удовольствие (курс «Опора»)",
+     "ru": "Интерес и удовольствие (курс «Меланхолия»)",
+     "en": "Interest and enjoyment (“Melancholia” course)",
      "es": "Interés y disfrute (curso «Melancolía»)"
     },
     "kind": "positive"
@@ -161,14 +191,20 @@
   },
   {
    "id": "energy",
-   "short": {"ru": "Энергия", "es": "Energía"},
+   "short": {
+    "ru": "Энергия",
+    "en": "Energy",
+    "es": "Energía"
+   },
    "label": {
     "ru": "Энергия на этой неделе, 0-10",
+    "en": "Energy this week, 0-10",
     "es": "Energía esta semana, 0-10"
    },
    "record": {
     "name": {
-     "ru": "Энергия (курс «Опора»)",
+     "ru": "Энергия (курс «Меланхолия»)",
+     "en": "Energy (“Melancholia” course)",
      "es": "Energía (curso «Melancolía»)"
     },
     "kind": "positive"
@@ -176,14 +212,20 @@
   },
   {
    "id": "sleep",
-   "short": {"ru": "Удавалось выспаться", "es": "He logrado dormir"},
+   "short": {
+    "ru": "Удавалось выспаться",
+    "en": "Getting enough sleep",
+    "es": "He logrado dormir"
+   },
    "label": {
     "ru": "Насколько удавалось выспаться, 0-10",
+    "en": "How well you managed to get enough sleep, 0-10",
     "es": "Cuánto has logrado dormir, 0-10"
    },
    "record": {
     "name": {
-     "ru": "Сон (курс «Опора»)",
+     "ru": "Сон (курс «Меланхолия»)",
+     "en": "Sleep (“Melancholia” course)",
      "es": "Sueño (curso «Melancolía»)"
     },
     "kind": "positive"
@@ -204,6 +246,7 @@
    "level": "stop",
    "q": {
     "ru": "Бывают ли у вас мысли о том, чтобы причинить себе вред или что не хочется жить?",
+    "en": "Do you ever have thoughts of harming yourself or of not wanting to live?",
     "es": "¿Tienes a veces pensamientos de hacerte daño o de que no quieres vivir?"
    }
   },
@@ -212,6 +255,7 @@
    "level": "specialist",
    "q": {
     "ru": "Вам трудно справляться с повседневными делами (работа или учёба, еда, сон, уход за собой) уже больше двух недель?",
+    "en": "Have you had trouble coping with everyday things (work or study, eating, sleep, self-care) for more than two weeks?",
     "es": "¿Te cuesta hacer frente a las tareas cotidianas (trabajo o estudios, comida, sueño, cuidado personal) desde hace más de dos semanas?"
    }
   },
@@ -220,6 +264,7 @@
    "level": "specialist",
    "q": {
     "ru": "Бывали ли у вас периоды, когда несколько дней почти не хотелось спать, но было много сил, а окружающие замечали необычное поведение?",
+    "en": "Have you had periods when you hardly needed to sleep for several days but still had lots of energy, and people around you noticed unusual behavior?",
     "es": "¿Has tenido períodos en los que durante varios días casi no tenías ganas de dormir pero te sobraba energía y los demás notaban un comportamiento inusual?"
    }
   },
@@ -228,6 +273,7 @@
    "level": "specialist",
    "q": {
     "ru": "Бывает ли, что вы слышите или видите то, чего другие не замечают, или чувствуете сильную подозрительность?",
+    "en": "Do you ever hear or see things that others don’t, or feel intensely suspicious?",
     "es": "¿A veces oyes o ves cosas que los demás no notan, o sientes una desconfianza muy fuerte?"
    }
   }
@@ -238,10 +284,12 @@
    "group": "support",
    "title": {
     "ru": "План на трудные дни",
+    "en": "A plan for difficult days",
     "es": "Plan para los días difíciles"
    },
    "card": {
     "ru": "Бывают дни, когда становится тяжелее. Пока вам не так тяжело, мы подготовим небольшой план: что вы замечаете, что помогает, кому сказать и что сказать врачу. Лучше сделать его в самом начале.",
+    "en": "Some days get harder. While things aren’t so hard yet, let’s prepare a small plan: what you notice, what helps, who to tell, and what to say to a doctor. It’s best to make it right at the start.",
     "es": "Hay días en que todo se vuelve más duro. Mientras no estés tan mal, prepararemos un plan sencillo: qué notas, qué te ayuda, a quién se lo cuentas y qué le dirás al médico. Es mejor hacerlo al principio."
    },
    "minutes": 4,
@@ -249,11 +297,13 @@
    "task": {
     "title": {
      "ru": "Мой план",
+     "en": "My plan",
      "es": "Mi plan"
     },
     "card_type": "hard_days_plan",
     "intro": {
      "ru": "Заполните, пока есть силы. Сюда можно вернуться и дополнить. План хранится только на вашем устройстве. Покажите его врачу или психологу, если захотите.",
+     "en": "Fill it in while you have the energy. You can come back to add to it. The plan is stored only on your device. Show it to a doctor or psychologist if you want to.",
      "es": "Rellénalo mientras tengas fuerzas. Puedes volver y completarlo. El plan se guarda solo en tu dispositivo. Enséñaselo a tu médico o psicólogo si quieres."
     },
     "fields": [
@@ -261,32 +311,39 @@
       "id": "signs",
       "label": {
        "ru": "Что я замечаю, когда становится тяжелее",
+       "en": "What I notice when things get harder",
        "es": "Qué noto cuando todo se vuelve más duro"
       },
       "type": "text",
       "hint": {
        "ru": "Сон, аппетит, раздражение, нежелание выходить, мысли",
+       "en": "Sleep, appetite, irritability, not wanting to go out, thoughts",
        "es": "Sueño, apetito, irritabilidad, ganas de no salir, pensamientos"
       },
       "chips": [
        {
         "ru": "Плохо сплю",
+        "en": "I’m sleeping badly",
         "es": "Duermo mal"
        },
        {
         "ru": "Пропадает аппетит",
+        "en": "I lose my appetite",
         "es": "Se me quita el apetito"
        },
        {
         "ru": "Раздражаюсь",
+        "en": "I get irritable",
         "es": "Me irrito"
        },
        {
         "ru": "Не хочу выходить из дома",
+        "en": "I don’t want to leave the house",
         "es": "No quiero salir de casa"
        },
        {
         "ru": "Больше самокритики",
+        "en": "I’m more self-critical",
         "es": "Más autocrítica"
        }
       ]
@@ -295,28 +352,34 @@
       "id": "helped",
       "label": {
        "ru": "Что мне помогало в эти недели",
+       "en": "What has helped me during hard weeks",
        "es": "Qué me ayudó en estas semanas"
       },
       "type": "text",
       "hint": {
        "ru": "Маленький шаг, прогулка, разговор, режим сна",
+       "en": "A small step, a walk, a conversation, a sleep routine",
        "es": "Un pequeño paso, un paseo, una conversación, el horario de sueño"
       },
       "chips": [
        {
         "ru": "Маленький шаг",
+        "en": "A small step",
         "es": "Un pequeño paso"
        },
        {
         "ru": "Прогулка",
+        "en": "A walk",
         "es": "Un paseo"
        },
        {
         "ru": "Разговор с близким",
+        "en": "Talking to someone close to me",
         "es": "Hablar con alguien cercano"
        },
        {
         "ru": "Режим сна",
+        "en": "A sleep routine",
         "es": "Horario de sueño"
        }
       ]
@@ -325,11 +388,13 @@
       "id": "people",
       "label": {
        "ru": "Кому я могу сказать, что мне тяжело",
+       "en": "Who I can tell that I’m struggling",
        "es": "A quién puedo decirle que lo estoy pasando mal"
       },
       "type": "text",
       "hint": {
        "ru": "Один или два человека",
+       "en": "One or two people",
        "es": "Una o dos personas"
       }
      },
@@ -337,11 +402,13 @@
       "id": "doctor",
       "label": {
        "ru": "Что я скажу врачу или психологу, если станет тяжелее",
+       "en": "What I’ll tell a doctor or psychologist if things get harder",
        "es": "Qué le diré al médico o al psicólogo si empeoro"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Последние две недели мне стало тяжелее. Вот что я замечаю»",
+       "en": "For example: “The last two weeks have been harder. Here is what I’m noticing”",
        "es": "Por ejemplo: «Las últimas dos semanas me siento peor. Esto es lo que noto»"
       }
      },
@@ -349,6 +416,7 @@
       "id": "urgent",
       "label": {
        "ru": "Я знаю, где кнопка «Срочная помощь», и помню: при мыслях причинить себе вред нужно звонить в экстренную службу или на линию поддержки",
+       "en": "I know where the “Urgent help” button is, and I remember: if I have thoughts of harming myself, I call emergency services or a crisis line",
        "es": "Sé dónde está el botón «Ayuda urgente» y recuerdo: ante pensamientos de hacerme daño debo llamar al servicio de emergencias o a una línea de ayuda"
       },
       "type": "check"
@@ -360,10 +428,12 @@
      "id": "m1",
      "title": {
       "ru": "Зачем нужен план",
+      "en": "Why a plan helps",
       "es": "Para qué sirve el plan"
      },
      "body": {
       "ru": "Когда становится тяжело, думать и выбирать труднее. Поэтому лучше заранее записать, что вы замечаете, что помогает и к кому обратиться. Тогда в трудный день не нужно придумывать это заново.",
+      "en": "When things are hard, thinking and choosing get harder too. So it helps to write down in advance what you notice, what helps and who to turn to. Then on a hard day you don’t have to work it out from scratch.",
       "es": "Cuando todo se pone difícil, pensar y elegir cuesta más. Por eso es mejor anotar de antemano qué notas, qué te ayuda y a quién acudir. Así, en un día difícil no tendrás que inventarlo de nuevo."
      }
     },
@@ -371,10 +441,12 @@
      "id": "m2",
      "title": {
       "ru": "Он не заменяет помощь",
+      "en": "It doesn’t replace help",
       "es": "No sustituye a la ayuda"
      },
      "body": {
       "ru": "План помогает заметить ухудшение и быстрее обратиться за помощью. Это не лечение. Если плохое состояние держится больше двух недель, расскажите об этом врачу или психологу. Решения о лекарствах принимает только врач.",
+      "en": "A plan helps you notice when things are getting worse and reach out sooner. It is not treatment. If you have felt bad for more than two weeks, tell a doctor or psychologist. Only a doctor makes decisions about medication.",
       "es": "El plan ayuda a notar un empeoramiento y a pedir ayuda antes. No es un tratamiento. Si el malestar dura más de dos semanas, cuéntaselo a tu médico o psicólogo. Las decisiones sobre la medicación las toma solo el médico."
      }
     },
@@ -382,10 +454,12 @@
      "id": "m3",
      "title": {
       "ru": "Если мысли о причинении себе вреда",
+      "en": "If you have thoughts of harming yourself",
       "es": "Si tienes pensamientos de hacerte daño"
      },
      "body": {
       "ru": "Не оставайтесь с ними одни. Позвоните в экстренную службу или на линию поддержки, или скажите близкому человеку. Кнопка «Срочная помощь» есть на каждом экране.",
+      "en": "Don’t stay alone with them. Call emergency services or a crisis line, or tell someone close to you. The “Urgent help” button is on every screen.",
       "es": "No te quedes a solas con ellos. Llama al servicio de emergencias o a una línea de ayuda, o díselo a una persona cercana. El botón «Ayuda urgente» está en cada pantalla."
      }
     }
@@ -394,6 +468,7 @@
    "always_available": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Структурированный личный план из предупреждающих признаков, способов справляться и людей, к которым можно обратиться, описан как «Safety Planning Intervention». Он создан для работы со специалистом. Здесь используется упрощённая, не клиническая версия, и она не заменяет оценку риска специалистом.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. A structured personal plan made up of warning signs, coping strategies and people to turn to is known as the Safety Planning Intervention. It was designed for use with a professional. Here we use a simplified, non-clinical version, which does not replace a professional risk assessment.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. Un plan personal estructurado con señales de alarma, formas de afrontar y personas a las que acudir se describe como «Safety Planning Intervention». Está pensado para trabajarlo con un profesional. Aquí se usa una versión simplificada, no clínica, que no sustituye la valoración del riesgo por un profesional."
    },
    "basis_refs": [
@@ -407,10 +482,12 @@
    "group": "support",
    "title": {
     "ru": "Возврат в сейчас",
+    "en": "Return to the present",
     "es": "Volver al presente"
    },
    "card": {
     "ru": "Когда накрывает и трудно сделать что-то ещё. Короткая практика, которая возвращает внимание к телу и к тому, что вокруг.",
+    "en": "For when it all feels like too much and it is hard to do anything else. A short practice that brings your attention back to your body and to what is around you.",
     "es": "Para cuando te desborda y cuesta hacer otra cosa. Una práctica breve que lleva la atención al cuerpo y a lo que te rodea."
    },
    "minutes": 3,
@@ -418,11 +495,13 @@
    "task": {
     "title": {
      "ru": "Одно простое действие",
+     "en": "One simple action",
      "es": "Una acción sencilla"
     },
     "card_type": "grounding",
     "intro": {
      "ru": "Выберите одно простое действие из тех, что названы в записи, и сделайте его. Отметьте, как вы себя чувствуете до и после.",
+     "en": "Choose one simple action from those named in the recording and do it. Note how you feel before and after.",
      "es": "Elige una acción sencilla de las que se nombran en la grabación y hazla. Anota cómo te sientes antes y después."
     },
     "fields": [
@@ -430,12 +509,14 @@
       "id": "before",
       "label": {
        "ru": "Насколько тяжело сейчас, 0-10",
+       "en": "How hard it is right now, 0-10",
        "es": "Qué difícil es ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Тяжесть состояния (курс «Опора»)",
+        "ru": "Тяжесть состояния (курс «Меланхолия»)",
+        "en": "How hard it feels (“Melancholia” course)",
         "es": "Dificultad del estado (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -445,28 +526,34 @@
       "id": "action",
       "label": {
        "ru": "Что я сделаю",
+       "en": "What I’ll do",
        "es": "Qué voy a hacer"
       },
       "type": "text",
       "hint": {
        "ru": "Назвать пять предметов вокруг, выпить воды, выйти на воздух",
+       "en": "Name five things around me, drink some water, step outside",
        "es": "Nombrar cinco objetos a mi alrededor, beber agua, salir a tomar el aire"
       },
       "chips": [
        {
         "ru": "Назвать пять предметов вокруг",
+        "en": "Name five things around me",
         "es": "Nombrar cinco objetos a mi alrededor"
        },
        {
         "ru": "Поставить ступни на пол",
+        "en": "Put my feet flat on the floor",
         "es": "Apoyar los pies en el suelo"
        },
        {
         "ru": "Выпить воды",
+        "en": "Drink some water",
         "es": "Beber agua"
        },
        {
         "ru": "Выйти на воздух",
+        "en": "Step outside for some fresh air",
         "es": "Salir a tomar el aire"
        }
       ]
@@ -475,12 +562,14 @@
       "id": "after",
       "label": {
        "ru": "Насколько тяжело теперь, 0-10",
+       "en": "How hard it is now, 0-10",
        "es": "Qué difícil es ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Тяжесть состояния (курс «Опора»)",
+        "ru": "Тяжесть состояния (курс «Меланхолия»)",
+        "en": "How hard it feels (“Melancholia” course)",
         "es": "Dificultad del estado (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -493,10 +582,12 @@
      "id": "m1",
      "title": {
       "ru": "Что это за практика",
+      "en": "What this practice is",
       "es": "Qué es esta práctica"
      },
      "body": {
       "ru": "Это короткое упражнение на внимание в настоящем моменте. Оно ничего не решает, но помогает пережить самый сильный момент и вернуться к делам.",
+      "en": "This is a short exercise in paying attention to the present moment. It won’t solve anything, but it can help you get through the most intense moment and get back to what you were doing.",
       "es": "Es un ejercicio breve de atención al momento presente. No resuelve nada, pero ayuda a pasar el momento más intenso y a volver a tus cosas."
      }
     },
@@ -504,10 +595,12 @@
      "id": "m2",
      "title": {
       "ru": "Если не стало легче",
+      "en": "If it didn’t get easier",
       "es": "Si no has mejorado"
      },
      "body": {
       "ru": "Это нормально, состояние может меняться не сразу. Попробуйте ещё раз позже, позвоните близкому человеку или откройте инструмент «Сейчас очень тяжело». Если появились мысли причинить себе вред, звоните в экстренную службу.",
+      "en": "That’s normal; a state doesn’t always shift right away. Try again later, call someone close, or open the “It is very hard right now” tool. If you have thoughts of harming yourself, call emergency services.",
       "es": "Es normal, el estado puede no cambiar enseguida. Inténtalo otra vez más tarde, llama a una persona cercana o abre la herramienta «Ahora es muy difícil». Si han aparecido pensamientos de hacerte daño, llama al servicio de emergencias."
      }
     }
@@ -516,6 +609,7 @@
    "always_available": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Навыки осознанности и переживания острого стресса входят в программы диалектической поведенческой терапии (ДБТ). Данные о ДБТ-навыках при депрессивных состояниях получены в небольших исследованиях, часть из них пилотные.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. Mindfulness and distress tolerance skills are part of dialectical behavior therapy (DBT) programs. Evidence for DBT skills in low mood comes from small studies, some of them pilots.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. Las habilidades de atención plena y de tolerancia al malestar forman parte de los programas de terapia dialéctico-conductual (TDC). Los datos sobre las habilidades de TDC en estados depresivos proceden de estudios pequeños, algunos piloto."
    },
    "basis_refs": [
@@ -530,10 +624,12 @@
    "group": "support",
    "title": {
     "ru": "Бессонница",
+    "en": "Insomnia",
     "es": "Insomnio"
    },
    "card": {
     "ru": "Когда сон нарушен, всё остальное даётся труднее. Несколько понятных опор для вечера и утра. Ниже ещё две записи, чтобы расслабиться перед сном: «Мыльный пузырь» и «Расслабление зажимов».",
+    "en": "When sleep is disrupted, everything else gets harder. Here are a few simple supports for the evening and the morning. Below are two more recordings for relaxing before sleep: “Soap Bubble Breath” and “Relaxing the Clamps”.",
     "es": "Cuando el sueño se altera, todo lo demás cuesta más. Algunos apoyos sencillos para la tarde y la mañana. Debajo hay dos grabaciones más para relajarte antes de dormir: «Burbuja de jabón» y «El hilo de la respiración»."
    },
    "minutes": 4,
@@ -541,11 +637,13 @@
    "task": {
     "title": {
      "ru": "Мой вечер",
+     "en": "My evening",
      "es": "Mi tarde-noche"
     },
     "card_type": "sleep_plan",
     "intro": {
      "ru": "Выберите один-два маленьких изменения на эту неделю. Это наблюдение, а не экзамен.",
+     "en": "Choose one or two small changes for this week. This is an observation, not an exam.",
      "es": "Elige uno o dos cambios pequeños para esta semana. Es observación, no un examen."
     },
     "fields": [
@@ -553,6 +651,7 @@
       "id": "wake",
       "label": {
        "ru": "Во сколько я буду вставать",
+       "en": "What time I’ll get up",
        "es": "A qué hora me levantaré"
       },
       "type": "time"
@@ -561,28 +660,34 @@
       "id": "wind",
       "label": {
        "ru": "Что помогает мне готовиться ко сну",
+       "en": "What helps me wind down for sleep",
        "es": "Qué me ayuda a prepararme para dormir"
       },
       "type": "text",
       "hint": {
        "ru": "Приглушить свет, убрать телефон, тёплый душ",
+       "en": "Dim the lights, put my phone away, take a warm shower",
        "es": "Bajar la luz, apartar el móvil, una ducha caliente"
       },
       "chips": [
        {
         "ru": "Приглушить свет",
+        "en": "Dim the lights",
         "es": "Bajar la luz"
        },
        {
         "ru": "Убрать телефон",
+        "en": "Put my phone away",
         "es": "Apartar el móvil"
        },
        {
         "ru": "Тёплый душ",
+        "en": "Take a warm shower",
         "es": "Una ducha caliente"
        },
        {
         "ru": "Спокойная музыка",
+        "en": "Calm music",
         "es": "Música tranquila"
        }
       ]
@@ -591,11 +696,13 @@
       "id": "blocks",
       "label": {
        "ru": "Что мешает",
+       "en": "What gets in the way",
        "es": "Qué lo dificulta"
       },
       "type": "text",
       "hint": {
        "ru": "Кофе вечером, мысли, шум",
+       "en": "Coffee in the evening, thoughts, noise",
        "es": "Café por la tarde, pensamientos, ruido"
       }
      },
@@ -603,6 +710,7 @@
       "id": "doctor",
       "label": {
        "ru": "Если плохой сон держится больше двух недель, я расскажу об этом врачу",
+       "en": "If poor sleep lasts more than two weeks, I’ll tell a doctor",
        "es": "Si el mal sueño dura más de dos semanas, se lo contaré al médico"
       },
       "type": "check"
@@ -614,10 +722,12 @@
      "id": "m1",
      "title": {
       "ru": "Опоры, а не правила",
+      "en": "Supports, not rules",
       "es": "Apoyos, no reglas"
      },
      "body": {
       "ru": "Регулярное время подъёма, свет утром и спокойный вечер обычно помогают больше, чем попытки заснуть любой ценой.",
+      "en": "A regular wake-up time, morning light and a calm evening usually help more than trying to force yourself to fall asleep.",
       "es": "Levantarte a una hora regular, la luz por la mañana y una tarde tranquila suelen ayudar más que intentar dormirse a toda costa."
      }
     },
@@ -625,10 +735,12 @@
      "id": "m2",
      "title": {
       "ru": "Когда к врачу",
+      "en": "When to see a doctor",
       "es": "Cuándo ir al médico"
      },
      "body": {
       "ru": "Если проблемы со сном держатся больше двух недель или заметно мешают днём, расскажите об этом врачу. Снотворные и добавки подбирает только врач.",
+      "en": "If sleep problems last more than two weeks or clearly get in the way during the day, tell a doctor. Sleeping pills and supplements should be chosen only by a doctor.",
       "es": "Si los problemas de sueño duran más de dos semanas o molestan claramente durante el día, cuéntaselo al médico. Los somníferos y los suplementos los pauta solo el médico."
      }
     }
@@ -646,10 +758,12 @@
    "group": "support",
    "title": {
     "ru": "Когда эмоции захлёстывают",
+    "en": "When emotions overwhelm you",
     "es": "Cuando las emociones te desbordan"
    },
    "card": {
     "ru": "Приёмы из диалектической поведенческой терапии: назвать чувство, дать волне пройти, проверить факты, сделать маленький шаг в сторону от избегания. Дополнение к основному пути.",
+    "en": "Techniques from dialectical behavior therapy: name the feeling, let the wave pass, check the facts, take a small step away from avoidance. A complement to the main path.",
     "es": "Recursos de la terapia dialéctico-conductual: nombrar el sentimiento, dejar pasar la ola, comprobar los hechos, dar un pequeño paso para salir de la evitación. Complemento del camino principal."
    },
    "minutes": 4,
@@ -657,11 +771,13 @@
    "task": {
     "title": {
      "ru": "Мой навык",
+     "en": "My skill",
      "es": "Mi habilidad"
     },
     "card_type": "dbt_skills",
     "intro": {
      "ru": "В следующий раз, когда чувство будет сильным, выберите один навык и отметьте, что изменилось.",
+     "en": "Next time a feeling is strong, choose one skill and note what changed.",
      "es": "La próxima vez que el sentimiento sea fuerte, elige una habilidad y anota qué cambió."
     },
     "fields": [
@@ -669,32 +785,39 @@
       "id": "emotion",
       "label": {
        "ru": "Что я чувствовал(а)",
+       "en": "What I felt",
        "es": "Lo que sentí"
       },
       "type": "text",
       "hint": {
        "ru": "Одним словом",
+       "en": "In one word",
        "es": "En una palabra"
       },
       "chips": [
        {
         "ru": "Тревога",
+        "en": "Anxiety",
         "es": "Ansiedad"
        },
        {
         "ru": "Грусть",
+        "en": "Sadness",
         "es": "Tristeza"
        },
        {
         "ru": "Злость",
+        "en": "Anger",
         "es": "Rabia"
        },
        {
         "ru": "Стыд",
+        "en": "Shame",
         "es": "Vergüenza"
        },
        {
         "ru": "Пустота",
+        "en": "Emptiness",
         "es": "Vacío"
        }
       ]
@@ -703,12 +826,14 @@
       "id": "before",
       "label": {
        "ru": "Сила чувства до, 0-10",
+       "en": "Intensity of the feeling before, 0-10",
        "es": "Intensidad del sentimiento antes, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Сила чувства (курс «Опора»)",
+        "ru": "Сила чувства (курс «Меланхолия»)",
+        "en": "Intensity of the feeling (“Melancholia” course)",
         "es": "Intensidad del sentimiento (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -718,32 +843,39 @@
       "id": "skill",
       "label": {
        "ru": "Какой навык попробовал(а)",
+       "en": "Which skill I tried",
        "es": "Qué habilidad probé"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Назвать чувство",
+        "en": "Name the feeling",
         "es": "Nombrar el sentimiento"
        },
        {
         "ru": "Дыхание с длинным выдохом",
+        "en": "Breathing with a long exhale",
         "es": "Respiración con exhalación larga"
        },
        {
         "ru": "Проверить факты",
+        "en": "Check the facts",
         "es": "Comprobar los hechos"
        },
        {
         "ru": "Действие наоборот",
+        "en": "Opposite action",
         "es": "Acción opuesta"
        },
        {
         "ru": "Занять руки и внимание",
+        "en": "Keep my hands and mind busy",
         "es": "Ocupar las manos y la atención"
        },
        {
         "ru": "Выйти на воздух",
+        "en": "Step outside for some fresh air",
         "es": "Salir a tomar el aire"
        }
       ]
@@ -752,12 +884,14 @@
       "id": "after",
       "label": {
        "ru": "Сила чувства после, 0-10",
+       "en": "Intensity of the feeling after, 0-10",
        "es": "Intensidad del sentimiento después, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Сила чувства (курс «Опора»)",
+        "ru": "Сила чувства (курс «Меланхолия»)",
+        "en": "Intensity of the feeling (“Melancholia” course)",
         "es": "Intensidad del sentimiento (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -767,6 +901,7 @@
       "id": "helped",
       "label": {
        "ru": "Что помогло",
+       "en": "What helped",
        "es": "Qué ayudó"
       },
       "type": "text"
@@ -778,10 +913,12 @@
      "id": "m1",
      "title": {
       "ru": "Волна",
+      "en": "The wave",
       "es": "La ola"
      },
      "body": {
       "ru": "Сильные чувства приходят волной: нарастают, достигают пика и спадают. Иногда достаточно пережить пик, ничего не решая.",
+      "en": "Strong feelings come in waves: they build, peak and fade. Sometimes it’s enough to ride out the peak without trying to solve anything.",
       "es": "Los sentimientos fuertes llegan como una ola: crecen, alcanzan un pico y bajan. A veces basta con atravesar el pico sin resolver nada."
      }
     },
@@ -789,10 +926,12 @@
      "id": "m2",
      "title": {
       "ru": "Назвать, проверить, сделать шаг",
+      "en": "Name it, check it, take a step",
       "es": "Nombrar, comprobar, dar un paso"
      },
      "body": {
       "ru": "Название чувства одним словом, проверка фактов (что я знаю точно, а что додумал) и действие наоборот (когда чувство подталкивает спрятаться, сделать небольшой шаг навстречу) помогают не застревать.",
+      "en": "Naming the feeling in a word, checking the facts (what I know for sure and what I’m assuming) and opposite action (when a feeling pushes you to hide, take a small step toward what you’re avoiding) help you avoid getting stuck.",
       "es": "Poner nombre al sentimiento en una palabra, comprobar los hechos (qué sé con certeza y qué he supuesto) y la acción opuesta (cuando el sentimiento empuja a esconderse, dar un pequeño paso hacia fuera) ayudan a no quedarse atascado."
      }
     },
@@ -800,10 +939,12 @@
      "id": "m3",
      "title": {
       "ru": "Если не получилось",
+      "en": "If it didn’t work",
       "es": "Si no te ha salido"
      },
      "body": {
       "ru": "Навыки осваиваются неделями. Можно вернуться к «Возврату в сейчас» и «Сейчас очень тяжело». Если чувства часто выходят из-под контроля, обсудите это со специалистом.",
+      "en": "Skills take weeks to learn. You can go back to “Return to the present” and “It is very hard right now”. If your feelings often feel out of control, talk to a professional about it.",
       "es": "Las habilidades se aprenden durante semanas. Puedes volver a «Volver al presente» y a «Ahora es muy difícil». Si los sentimientos se descontrolan con frecuencia, coméntalo con un profesional."
      }
     }
@@ -812,6 +953,7 @@
    "always_available": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Навыки осознанности, переносимости стресса и регуляции эмоций описаны в руководстве по ДБТ. Данные о ДБТ-навыках при депрессивных состояниях получены в небольших исследованиях, в том числе пилотных (дополнение к антидепрессантам у пожилых людей; групповая программа при депрессии, устойчивой к лечению), поэтому доказательная база меньше, чем у когнитивно-поведенческой терапии и поведенческой активации.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. Mindfulness, distress tolerance and emotion regulation skills are described in the DBT manual. Evidence for DBT skills in low mood comes from small studies, including pilots (as an add-on to antidepressants in older adults; a group program for treatment-resistant depression), so the evidence base is smaller than for cognitive behavioral therapy and behavioral activation.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. Las habilidades de atención plena, tolerancia al malestar y regulación emocional se describen en el manual de TDC. Los datos sobre las habilidades de TDC en estados depresivos proceden de estudios pequeños, algunos piloto (como complemento de los antidepresivos en personas mayores; un programa grupal en depresión resistente al tratamiento), por lo que la base de evidencia es menor que la de la terapia cognitivo-conductual y la activación conductual."
    },
    "basis_refs": [
@@ -826,10 +968,12 @@
    "group": "main",
    "title": {
     "ru": "Мысли и настроение",
+    "en": "Thoughts and mood",
     "es": "Pensamientos y estado de ánimo"
    },
    "card": {
     "ru": "Модуль «Мысли», неделя 1. Знакомимся с тем, как устроен курс: настроение связано с тем, что вы думаете, что делаете и с кем проводите время. Начинаем с мыслей и с ежедневной отметки настроения.",
+    "en": "Module “Thoughts”, week 1. We get to know how the course works: your mood is linked to what you think, what you do and who you spend time with. We start with thoughts and a daily mood rating.",
     "es": "Módulo «Pensamientos», semana 1. Conocemos cómo funciona el curso: el estado de ánimo está relacionado con lo que piensas, con lo que haces y con quién pasas el tiempo. Empezamos por los pensamientos y por anotar cada día el estado de ánimo."
    },
    "minutes": 5,
@@ -837,11 +981,13 @@
    "task": {
     "title": {
      "ru": "Личный проект: настроение и мысли",
+     "en": "Personal project: mood and thoughts",
      "es": "Proyecto personal: estado de ánimo y pensamientos"
     },
     "card_type": "thoughts_week1",
     "intro": {
      "ru": "Каждый день отмечайте настроение по шкале от 0 до 10. Мысли записывайте и прорабатывайте каждый день в «Пути» (карточка ниже, на этой странице). Здесь раз в неделю достаточно выписать две мысли: одну вредную и одну полезную.",
+     "en": "Rate your mood from 0 to 10 every day. Write down your thoughts and work through them daily in the Path (the card below, on this page). Here, once a week, it’s enough to write out two thoughts: one unhelpful and one helpful.",
      "es": "Cada día anota tu estado de ánimo en una escala de 0 a 10. Escribe y trabaja tus pensamientos cada día en el «Camino» (la tarjeta de abajo, en esta misma página). Aquí basta una vez a la semana con apuntar dos pensamientos: uno dañino y uno útil."
     },
     "fields": [
@@ -849,12 +995,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сегодня, 0-10",
+       "en": "Mood today, 0-10",
        "es": "Estado de ánimo hoy, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -864,11 +1012,13 @@
       "id": "harmful",
       "label": {
        "ru": "Мысль за эту неделю, после которой стало хуже",
+       "en": "A thought from this week that made you feel worse",
        "es": "Un pensamiento de esta semana después del cual te sentiste peor"
       },
       "type": "text",
       "hint": {
        "ru": "Как она прозвучала в голове",
+       "en": "How it sounded in my head",
        "es": "Cómo sonó en tu cabeza"
       }
      },
@@ -876,11 +1026,13 @@
       "id": "helpful",
       "label": {
        "ru": "Мысль, после которой стало лучше или спокойнее",
+       "en": "A thought that made you feel better or calmer",
        "es": "Un pensamiento después del cual te sentiste mejor o más tranquilo"
       },
       "type": "text",
       "hint": {
        "ru": "Даже небольшая",
+       "en": "Even a small one",
        "es": "Aunque sea pequeño"
       }
      }
@@ -891,10 +1043,12 @@
      "id": "m1",
      "title": {
       "ru": "Как устроен курс",
+      "en": "How the course works",
       "es": "Cómo funciona el curso"
      },
      "body": {
       "ru": "Двенадцать недель, три модуля по четыре недели: «Мысли», «Активность», «Люди». В каждом модуле вы по-новому смотрите на одну из трёх областей, которые влияют на настроение. Каждую неделю есть короткая запись, пояснения и личный проект. Это небольшое дело для себя в течение недели, не домашнее задание.",
+      "en": "Twelve weeks, three modules of four weeks each: “Thoughts”, “Activity”, “People”. Each module looks at one of three areas that affect mood in a new way. Every week has a short recording, explanations and a personal project: a small thing you do for yourself during the week, not homework.",
       "es": "Doce semanas, tres módulos de cuatro semanas: «Pensamientos», «Actividad», «Personas». En cada módulo miras de una manera nueva una de las tres áreas que influyen en el estado de ánimo. Cada semana hay una grabación corta, explicaciones y un proyecto personal. Es una pequeña tarea para ti durante la semana, no un deber escolar."
      }
     },
@@ -902,10 +1056,12 @@
      "id": "m2",
      "title": {
       "ru": "Что такое депрессивное состояние, простыми словами",
+      "en": "What low mood is, in plain words",
       "es": "Qué es un estado depresivo, en palabras sencillas"
      },
      "body": {
       "ru": "Депрессивное состояние: это не слабость и не лень. Снижается настроение или пропадает интерес, меняются сон, энергия, внимание и отношение к себе. Причин обычно несколько сразу: особенности организма, обстоятельства жизни, пережитое, стресс, привычные мысли и поведение.",
+      "en": "Low mood is not weakness or laziness. Mood drops or interest fades, and sleep, energy, attention and the way you see yourself change. There are usually several causes at once: how your body works, life circumstances, past experiences, stress, and habitual thoughts and behavior.",
       "es": "Un estado depresivo no es debilidad ni pereza. Baja el ánimo o desaparece el interés, cambian el sueño, la energía, la atención y la forma de verte a ti mismo. Las causas suelen ser varias a la vez: características del organismo, circunstancias de la vida, lo vivido, el estrés, los pensamientos y hábitos de conducta."
      }
     },
@@ -913,10 +1069,12 @@
      "id": "m3",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Некоторые мысли ухудшают настроение, а некоторые улучшают. Если замечать, какие именно, ими можно пользоваться. Наши мысли это наша внутренняя реальность, и за её состоянием можно следить, как за чистотой в доме.",
+      "en": "Some thoughts make your mood worse and some make it better. If you notice which ones, you can work with them. Our thoughts are our inner reality, and you can look after it the way you keep a home tidy.",
       "es": "Algunos pensamientos empeoran el ánimo y otros lo mejoran. Si notas cuáles son, puedes aprovecharlos. Nuestros pensamientos son nuestra realidad interior, y se puede vigilar su estado como se cuida la limpieza de una casa."
      },
      "required": true
@@ -925,10 +1083,12 @@
      "id": "m5",
      "title": {
       "ru": "Мысль на каждый день",
+      "en": "A thought a day",
       "es": "Un pensamiento cada día"
      },
      "body": {
       "ru": "Главный навык курса тренируется каждый день. Один раз в день запишите в «Путь» вредную мысль: что произошло, о чём вы подумали, что почувствовали и что сделали (в когнитивной терапии, начиная с работ А. Бека, такую запись ведут по схеме «ситуация, мысль, эмоция, реакция», по-русски СМЭР). Затем проработайте её в разделе «Проработать иррациональное»: найдите ловушку мышления и подберите мысль, которая точнее и полезнее. Достаточно одной мысли в день. Так навык закрепляется, а не остаётся знанием.",
+      "en": "The main skill in this course is practiced every day. Once a day, write one unhelpful thought in the Path: what happened, what you thought, what you felt and what you did (in cognitive therapy, following A. Beck’s work, this kind of record follows the pattern “situation, thought, emotion, reaction”). Then work through it in the “Work through the irrational” section: find the thinking trap and choose a thought that is more accurate and more useful. One thought a day is enough. That’s how the skill sticks instead of staying as knowledge.",
       "es": "La habilidad principal del curso se entrena cada día. Una vez al día anota en el «Camino» un pensamiento dañino: qué pasó, qué pensaste, qué sentiste y qué hiciste (en la terapia cognitiva, desde los trabajos de A. Beck, este registro sigue el esquema «situación, pensamiento, emoción, reacción»). Después trabájalo en la sección «Trabajar lo irracional»: encuentra la trampa de pensamiento y elige un pensamiento más exacto y útil. Basta con un pensamiento al día. Así la habilidad se afianza en lugar de quedarse en conocimiento."
      }
     },
@@ -936,10 +1096,12 @@
      "id": "m4",
      "title": {
       "ru": "Чем курс не является",
+      "en": "What the course is not",
       "es": "Lo que el curso no es"
      },
      "body": {
       "ru": "Он не лечит, не ставит диагноз и не заменяет врача или психолога. Лучше проходить его параллельно с помощью специалиста и показывать записи врачу. Если вы принимаете лекарства, решения о них принимает только врач. Если сниженное настроение или потеря интереса держатся больше двух недель, обратитесь к врачу.",
+      "en": "It does not treat, diagnose or replace a doctor or psychologist. It works best alongside professional help, and it’s a good idea to show your notes to a doctor. If you take medication, only your doctor makes decisions about it. If low mood or loss of interest lasts more than two weeks, see a doctor.",
       "es": "No trata, no diagnostica y no sustituye al médico ni al psicólogo. Es mejor hacerlo junto con la ayuda de un profesional y enseñarle los registros al médico. Si tomas medicación, las decisiones sobre ella las toma solo el médico. Si el ánimo bajo o la pérdida de interés duran más de dos semanas, acude al médico."
      },
      "required": true
@@ -948,6 +1110,7 @@
    "free": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Связь настроения и мыслей и отметка настроения по шкале входят в основу когнитивной терапии депрессивных состояний.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. The link between mood and thoughts, and rating mood on a scale, are part of the foundation of cognitive therapy for depression.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. La relación entre el estado de ánimo y los pensamientos y el registro del ánimo en una escala forman parte de la base de la terapia cognitiva de los estados depresivos."
    },
    "basis_refs": [
@@ -965,10 +1128,12 @@
    "group": "main",
    "title": {
     "ru": "Вредные и полезные мысли: замечать",
+    "en": "Unhelpful and helpful thoughts: noticing",
     "es": "Pensamientos dañinos y útiles: notarlos"
    },
    "card": {
     "ru": "Модуль «Мысли», неделя 2. Учимся замечать мысли, которые тянут настроение вниз, и мысли, которые поднимают его. Помогает простое упражнение: одна ситуация и лестница мыслей вниз и вверх.",
+    "en": "Module “Thoughts”, week 2. We learn to notice thoughts that pull your mood down and thoughts that lift it. A simple exercise helps: one situation and a ladder of thoughts going down and up.",
     "es": "Módulo «Pensamientos», semana 2. Aprendemos a notar los pensamientos que arrastran el ánimo hacia abajo y los que lo levantan. Ayuda un ejercicio sencillo: una situación y la escalera de pensamientos hacia abajo y hacia arriba."
    },
    "minutes": 7,
@@ -976,11 +1141,13 @@
    "task": {
     "title": {
      "ru": "Лестница мыслей",
+     "en": "The ladder of thoughts",
      "es": "La escalera de pensamientos"
     },
     "card_type": "thought_ladder",
     "intro": {
      "ru": "Возьмите один небольшой жизненный факт, например: «Мне поставили диагноз» или «Мне не позвонили». Подумайте, какие мысли о нём тянут настроение вниз шаг за шагом, а какие поднимают.",
+     "en": "Take one small fact from life, for example: “I got a diagnosis” or “They didn’t call me”. Think about which thoughts about it pull your mood down step by step, and which lift it.",
      "es": "Toma un pequeño hecho de la vida, por ejemplo: «Me han dado un diagnóstico» o «No me han llamado». Piensa qué pensamientos sobre él arrastran el ánimo hacia abajo paso a paso y cuáles lo levantan."
     },
     "fields": [
@@ -988,11 +1155,13 @@
       "id": "fact",
       "label": {
        "ru": "Ситуация, только факт",
+       "en": "The situation, just the fact",
        "es": "La situación, solo el hecho"
       },
       "type": "text",
       "hint": {
        "ru": "Что произошло, без оценок",
+       "en": "What happened, without judgment",
        "es": "Qué ocurrió, sin valoraciones"
       }
      },
@@ -1000,11 +1169,13 @@
       "id": "down",
       "label": {
        "ru": "Мысли, которые тянут вниз, от лёгких к тяжёлым",
+       "en": "Thoughts that pull me down, from mild to heavy",
        "es": "Pensamientos que arrastran hacia abajo, de leves a duros"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Это плохо», потом «Почему именно я»",
+       "en": "For example: “This is bad”, then “Why me?”",
        "es": "Por ejemplo: «Esto es malo», luego «¿Por qué yo?»"
       }
      },
@@ -1012,11 +1183,13 @@
       "id": "up",
       "label": {
        "ru": "Мысли, которые поднимают, от лёгких к сильным",
+       "en": "Thoughts that lift me up, from mild to strong",
        "es": "Pensamientos que levantan, de leves a fuertes"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Я пока не знаю», потом «Я могу о себе позаботиться»",
+       "en": "For example: “I don’t know yet”, then “I can take care of myself”",
        "es": "Por ejemplo: «Todavía no lo sé», luego «Puedo cuidarme»"
       }
      },
@@ -1024,12 +1197,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сейчас, 0-10",
+       "en": "Mood right now, 0-10",
        "es": "Estado de ánimo ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1042,10 +1217,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Настроение зависит не только от событий, но и от того, что мы о них думаем. На прошлой неделе вы начали следить за настроением и мыслями.",
+      "en": "Mood depends not only on events but also on what we think about them. Last week you started tracking your mood and thoughts.",
       "es": "El estado de ánimo depende no solo de los acontecimientos, sino de lo que pensamos sobre ellos. La semana pasada empezaste a observar tu estado de ánimo y tus pensamientos."
      }
     },
@@ -1053,10 +1230,12 @@
      "id": "m2",
      "title": {
       "ru": "Привычные ловушки мышления",
+      "en": "Common thinking traps",
       "es": "Trampas de pensamiento habituales"
      },
      "body": {
       "ru": "Вредные мысли часто следуют одним и тем же узорам. «Всё или ничего»: если не идеально, то плохо. «Катастрофа»: самое худшее обязательно случится. «Чтение мыслей»: я знаю, что они обо мне думают. «Обесценивание хорошего»: это не считается. «Я должен»: жёсткие правила к себе. «Ярлык»: «я неудачник». Названия условные, они нужны, чтобы мысль стало проще заметить.",
+      "en": "Unhelpful thoughts often follow the same patterns. “All-or-nothing thinking”: if it’s not perfect, it’s bad. “Catastrophizing”: the worst will surely happen. “Mind reading”: I know what they think of me. “Discounting the positive”: that doesn’t count. “Should statements”: rigid rules for yourself. “Labeling”: “I’m a loser”. The names are just labels, there to make a thought easier to spot.",
       "es": "Los pensamientos dañinos suelen seguir los mismos patrones. «Todo o nada»: si no es perfecto, es malo. «Catástrofe»: lo peor sucederá seguro. «Leer la mente»: sé lo que piensan de mí. «Quitar valor a lo bueno»: eso no cuenta. «Debería»: reglas rígidas hacia uno mismo. «Etiqueta»: «soy un fracaso». Los nombres son convencionales; sirven para que sea más fácil notar el pensamiento."
      }
     },
@@ -1064,10 +1243,12 @@
      "id": "m3",
      "title": {
       "ru": "Наблюдать мысли",
+      "en": "Watching your thoughts",
       "es": "Observar los pensamientos"
      },
      "body": {
       "ru": "Попробуйте несколько минут просто наблюдать за мыслями, как за облаками: появилась, прошла. Не нужно с ними спорить или их прогонять.",
+      "en": "For a few minutes, try simply watching your thoughts like clouds: one appears, one passes. You don’t need to argue with them or push them away.",
       "es": "Prueba durante unos minutos a observar los pensamientos como nubes: aparece, pasa. No hace falta discutir con ellos ni espantarlos."
      }
     },
@@ -1075,10 +1256,12 @@
      "id": "m4",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Мои мысли могут помогать и могут вредить. Я могу научиться думать так, чтобы настроение улучшалось.",
+      "en": "My thoughts can help and they can hurt. I can learn to think in ways that lift my mood.",
       "es": "Mis pensamientos pueden ayudarme y pueden hacerme daño. Puedo aprender a pensar de modo que mi ánimo mejore."
      }
     }
@@ -1086,6 +1269,7 @@
    "free": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Распознавание привычных искажений мышления и работа с цепочкой «ситуация, мысль, настроение» относятся к когнитивной терапии. Метаанализы показывают пользу когнитивно-поведенческой терапии при депрессивных состояниях, хотя авторы отмечают, что в исследованиях низкого качества эффекты могут быть завышены.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Recognizing common thinking distortions and working with the chain “situation, thought, mood” belong to cognitive therapy. Meta-analyses show that cognitive behavioral therapy helps with depression, although the authors note that effects may be overestimated in lower-quality studies.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Reconocer las distorsiones habituales del pensamiento y trabajar la cadena «situación, pensamiento, ánimo» pertenece a la terapia cognitiva. Los metaanálisis muestran el beneficio de la terapia cognitivo-conductual en los estados depresivos, aunque sus autores señalan que en los estudios de baja calidad los efectos pueden estar sobrestimados."
    },
    "basis_refs": [
@@ -1103,10 +1287,12 @@
    "group": "main",
    "title": {
     "ru": "Отвечать на вредные мысли",
+    "en": "Answering unhelpful thoughts",
     "es": "Responder a los pensamientos dañinos"
    },
    "card": {
     "ru": "Модуль «Мысли», неделя 3. Вредную мысль можно не принимать на веру: проверить, ответить ей и, если нужно, отложить. Это не споры с собой, а спокойный разговор.",
+    "en": "Module “Thoughts”, week 3. You don’t have to take an unhelpful thought on faith: you can check it, answer it and, if needed, set it aside. This isn’t arguing with yourself, it’s a calm conversation.",
     "es": "Módulo «Pensamientos», semana 3. No hace falta creerse un pensamiento dañino: se puede comprobar, responderle y, si hace falta, aplazarlo. No es discutir contigo mismo, sino una conversación tranquila."
    },
    "minutes": 5,
@@ -1114,11 +1300,13 @@
    "task": {
     "title": {
      "ru": "Мой ответ мысли",
+     "en": "My answer to a thought",
      "es": "Mi respuesta al pensamiento"
     },
     "card_type": "thought_reply",
     "intro": {
      "ru": "Выберите одну вредную мысль недели и ответьте ей одним из способов.",
+     "en": "Choose one unhelpful thought from the week and answer it in one of these ways.",
      "es": "Elige un pensamiento dañino de la semana y respóndele de una de estas maneras."
     },
     "fields": [
@@ -1126,6 +1314,7 @@
       "id": "thought",
       "label": {
        "ru": "Мысль",
+       "en": "The thought",
        "es": "Pensamiento"
       },
       "type": "text"
@@ -1134,24 +1323,29 @@
       "id": "method",
       "label": {
        "ru": "Каким способом отвечаю",
+       "en": "How I answer it",
        "es": "De qué manera respondo"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Проверить факты",
+        "en": "Check the facts",
         "es": "Comprobar los hechos"
        },
        {
         "ru": "Сказать так, как сказал(а) бы другу",
+        "en": "Say it the way I’d say it to a friend",
         "es": "Decírmelo como se lo diría a un amigo"
        },
        {
         "ru": "Отложить на «час для мыслей»",
+        "en": "Save it for “thinking time”",
         "es": "Aplazarlo a una «hora de los pensamientos»"
        },
        {
         "ru": "Переключиться на конкретное дело",
+        "en": "Switch to a concrete task",
         "es": "Pasar a una tarea concreta"
        }
       ]
@@ -1160,11 +1354,13 @@
       "id": "reply",
       "label": {
        "ru": "Мой ответ",
+       "en": "My answer",
        "es": "Mi respuesta"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Сейчас не получилось, но раньше получалось иначе»",
+       "en": "For example: “It didn’t work this time, but at other times it went differently”",
        "es": "Por ejemplo: «Ahora no me ha salido, pero antes me salía de otra manera»"
       }
      },
@@ -1172,12 +1368,14 @@
       "id": "before",
       "label": {
        "ru": "Сила чувства до, 0-10",
+       "en": "Intensity of the feeling before, 0-10",
        "es": "Intensidad del sentimiento antes, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Сила чувства при мысли (курс «Опора»)",
+        "ru": "Сила чувства при мысли (курс «Меланхолия»)",
+        "en": "Intensity of the feeling with this thought (“Melancholia” course)",
         "es": "Intensidad del sentimiento con el pensamiento (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -1187,12 +1385,14 @@
       "id": "after",
       "label": {
        "ru": "Сила чувства после, 0-10",
+       "en": "Intensity of the feeling after, 0-10",
        "es": "Intensidad del sentimiento después, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Сила чувства при мысли (курс «Опора»)",
+        "ru": "Сила чувства при мысли (курс «Меланхолия»)",
+        "en": "Intensity of the feeling with this thought (“Melancholia” course)",
         "es": "Intensidad del sentimiento con el pensamiento (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -1205,10 +1405,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "На прошлой неделе вы заметили, как мысли тянут настроение вниз и поднимают его, и увидели привычные ловушки мышления.",
+      "en": "Last week you noticed how thoughts pull your mood down and lift it, and you got to know the common thinking traps.",
       "es": "La semana pasada notaste cómo los pensamientos arrastran el ánimo hacia abajo y lo levantan, y viste las trampas de pensamiento habituales."
      }
     },
@@ -1216,10 +1418,12 @@
      "id": "m2",
      "title": {
       "ru": "Четыре способа ответить",
+      "en": "Four ways to answer",
       "es": "Cuatro maneras de responder"
      },
      "body": {
       "ru": "Проверить факты: что говорит за мысль, что против. Сказать так, как сказали бы близкому человеку с такой же мыслью. Отложить: записать мысль и отвести ей время в определённый час, а не весь день. Переключиться на конкретное дело, если мысли ходят по кругу.",
+      "en": "Check the facts: what supports the thought and what goes against it. Say it the way you’d say it to a loved one who had the same thought. Postpone it: write the thought down and give it a set time at a certain hour instead of all day. Switch to a concrete task if your thoughts go in circles.",
       "es": "Comprobar los hechos: qué está a favor del pensamiento y qué en contra. Decírtelo como se lo dirías a una persona cercana con el mismo pensamiento. Aplazar: anotar el pensamiento y darle un tiempo a una hora determinada, no todo el día. Pasar a una tarea concreta si los pensamientos dan vueltas en círculo."
      }
     },
@@ -1227,10 +1431,12 @@
      "id": "m3",
      "title": {
       "ru": "Когда мысли идут по кругу",
+      "en": "When thoughts go in circles",
       "es": "Cuando los pensamientos dan vueltas en círculo"
      },
      "body": {
       "ru": "Если вы часами прокручиваете одно и то же, не пытайтесь выиграть спор. Долгое прокручивание обычно усиливает подавленность. Лучше переключитесь на небольшое действие или дыхательную паузу.",
+      "en": "If you replay the same thing for hours, don’t try to win the argument. Replaying it for a long time usually deepens low mood. It’s better to switch to a small action or a breathing pause.",
       "es": "Si llevas horas dando vueltas a lo mismo, no intentes ganar la discusión. Rumiar durante mucho tiempo suele aumentar el abatimiento. Mejor pasa a una pequeña acción o a una pausa de respiración."
      }
     },
@@ -1238,10 +1444,12 @@
      "id": "m4",
      "title": {
       "ru": "Если мысли о причинении себе вреда",
+      "en": "If you have thoughts of harming yourself",
       "es": "Si tienes pensamientos de hacerte daño"
      },
      "body": {
       "ru": "Не разбирайте их в одиночку. Позвоните в экстренную службу или на линию поддержки или скажите близкому человеку. Кнопка «Срочная помощь» есть на каждом экране.",
+      "en": "Don’t work through them alone. Call emergency services or a crisis line, or tell someone close to you. The “Urgent help” button is on every screen.",
       "es": "No los analices a solas. Llama al servicio de emergencias o a una línea de ayuda, o díselo a una persona cercana. El botón «Ayuda urgente» está en cada pantalla."
      }
     },
@@ -1249,16 +1457,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Я могу научиться уменьшать вредные мысли и отвечать им, и от этого настроение улучшается.",
+      "en": "I can learn to reduce unhelpful thoughts and answer them, and my mood improves because of it.",
       "es": "Puedo aprender a reducir los pensamientos dañinos y a responderles, y con ello mejora mi ánimo."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Проверка мыслей и поиск более взвешенных ответов лежат в основе когнитивной терапии депрессивных состояний. Прокручивание одних и тех же мыслей (руминация) в исследованиях связано с углублением депрессивного состояния, поэтому курс предлагает переключение на конкретное действие.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Checking thoughts and looking for more balanced answers is at the core of cognitive therapy for depression. Replaying the same thoughts (rumination) is linked in research to deepening low mood, which is why the course suggests switching to a concrete action.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Comprobar los pensamientos y buscar respuestas más equilibradas está en la base de la terapia cognitiva de los estados depresivos. Rumiar los mismos pensamientos se ha relacionado en los estudios con un agravamiento del estado depresivo, por eso el curso propone pasar a una acción concreta."
    },
    "basis_refs": [
@@ -1277,10 +1488,12 @@
    "group": "main",
    "title": {
     "ru": "Больше полезных мыслей",
+    "en": "More helpful thoughts",
     "es": "Más pensamientos útiles"
    },
    "card": {
     "ru": "Модуль «Мысли», неделя 4. Не только уменьшаем вредные мысли, но и намеренно прибавляем полезные. И смотрим вперёд: какой жизни вы хотите.",
+    "en": "Module “Thoughts”, week 4. We don’t only reduce unhelpful thoughts, we deliberately add helpful ones. And we look ahead: what kind of life do you want?",
     "es": "Módulo «Pensamientos», semana 4. No solo reducimos los pensamientos dañinos, sino que sumamos a propósito los útiles. Y miramos adelante: qué vida quieres."
    },
    "minutes": 6,
@@ -1288,11 +1501,13 @@
    "task": {
     "title": {
      "ru": "Мои полезные мысли",
+     "en": "My helpful thoughts",
      "es": "Mis pensamientos útiles"
     },
     "card_type": "helpful_thoughts",
     "intro": {
      "ru": "Составьте короткий список и читайте его, когда настроение падает.",
+     "en": "Make a short list and read it when your mood drops.",
      "es": "Haz una lista corta y léela cuando el ánimo decaiga."
     },
     "fields": [
@@ -1300,11 +1515,13 @@
       "id": "helpful",
       "label": {
        "ru": "Три полезные мысли, которые мне подходят",
+       "en": "Three helpful thoughts that fit me",
        "es": "Tres pensamientos útiles que me sirven"
       },
       "type": "text",
       "hint": {
        "ru": "Правдивые и мягкие. Например: «Я справлялся(лась) и раньше»",
+       "en": "Truthful and kind. For example: “I’ve coped before”",
        "es": "Verdaderos y amables. Por ejemplo: «Ya he podido con esto antes»"
       }
      },
@@ -1312,11 +1529,13 @@
       "id": "done",
       "label": {
        "ru": "Три вещи, которые мне удались за последние недели",
+       "en": "Three things I managed in recent weeks",
        "es": "Tres cosas que me han salido bien en las últimas semanas"
       },
       "type": "text",
       "hint": {
        "ru": "Даже небольшие",
+       "en": "Even small ones",
        "es": "Aunque sean pequeñas"
       }
      },
@@ -1324,6 +1543,7 @@
       "id": "future",
       "label": {
        "ru": "Одно, что я хочу изменить в жизни в ближайшие месяцы",
+       "en": "One thing I want to change in my life in the coming months",
        "es": "Una cosa que quiero cambiar en mi vida en los próximos meses"
       },
       "type": "text"
@@ -1332,12 +1552,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сейчас, 0-10",
+       "en": "Mood right now, 0-10",
        "es": "Estado de ánimo ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1350,10 +1572,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы научились замечать вредные мысли и отвечать им. Сегодня добавляем вторую половину: увеличивать полезные.",
+      "en": "You’ve learned to notice unhelpful thoughts and answer them. Today we add the other half: growing the helpful ones.",
       "es": "Ya has aprendido a notar los pensamientos dañinos y a responderles. Hoy añadimos la segunda mitad: aumentar los útiles."
      }
     },
@@ -1361,10 +1585,12 @@
      "id": "m2",
      "title": {
       "ru": "Полезные мысли",
+      "en": "Helpful thoughts",
       "es": "Pensamientos útiles"
      },
      "body": {
       "ru": "Это не «позитивное мышление» и не самообман. Это правдивые мысли, которые поддерживают: о том, что вам удаётся, что вы можете сделать, что у вас было хорошего. Их можно записать на карточку или в телефон и перечитывать.",
+      "en": "This isn’t “positive thinking” or self-deception. These are truthful thoughts that support you: about what you’re managing, what you can do, what has gone well. You can write them on a card or in your phone and reread them.",
       "es": "No es «pensamiento positivo» ni autoengaño. Son pensamientos verdaderos que te sostienen: sobre lo que te sale bien, lo que puedes hacer, lo bueno que has tenido. Puedes escribirlos en una tarjeta o en el móvil y releerlos."
      }
     },
@@ -1372,10 +1598,12 @@
      "id": "m3",
      "title": {
       "ru": "Мысли и будущее",
+      "en": "Thoughts and the future",
       "es": "Pensamientos y futuro"
      },
      "body": {
       "ru": "Мысли влияют на то, что вы выбираете делать. Если думать только вредными мыслями, будущее кажется закрытым. Если добавлять полезные, видно, куда можно шагнуть.",
+      "en": "Thoughts affect what you choose to do. If you think only unhelpful thoughts, the future seems closed. If you add helpful ones, you can see where to step next.",
       "es": "Los pensamientos influyen en lo que eliges hacer. Si piensas solo con pensamientos dañinos, el futuro parece cerrado. Si añades los útiles, se ve hacia dónde se puede dar un paso."
      }
     },
@@ -1383,16 +1611,19 @@
      "id": "m4",
      "title": {
       "ru": "Итог модуля",
+      "en": "Module summary",
       "es": "Resumen del módulo"
      },
      "body": {
       "ru": "Вы можете улучшить настроение, улучшая внутреннюю реальность: больше полезных мыслей, меньше вредных. Дальше модуль «Активность»: что вы делаете в течение дня.",
+      "en": "You can lift your mood by improving your inner reality: more helpful thoughts, fewer unhelpful ones. Next comes the “Activity” module: what you do during the day.",
       "es": "Puedes mejorar tu ánimo mejorando tu realidad interior: más pensamientos útiles, menos dañinos. Ahora viene el módulo «Actividad»: lo que haces durante el día."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Расширение набора полезных, реалистичных мыслей и самосострадание изучались в исследованиях: метаанализ вмешательств по самосостраданию нашёл небольшой и умеренный эффект.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Widening the set of helpful, realistic thoughts and self-compassion have been studied: a meta-analysis of self-compassion interventions found a small to moderate effect.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Ampliar el conjunto de pensamientos útiles y realistas y la autocompasión se han estudiado en investigaciones: un metaanálisis de intervenciones de autocompasión encontró un efecto pequeño a moderado."
    },
    "basis_refs": [
@@ -1410,10 +1641,12 @@
    "group": "main",
    "title": {
     "ru": "Дела и настроение",
+    "en": "Activities and mood",
     "es": "Actividades y estado de ánimo"
    },
    "card": {
     "ru": "Модуль «Активность», неделя 5. От мыслей переходим к делам: что вы делаете в течение дня и как это связано с настроением. Начинаем с небольшого шага и отметок.",
+    "en": "Module “Activity”, week 5. We move from thoughts to actions: what you do during the day and how it connects with your mood. We start with a small step and a few ratings.",
     "es": "Módulo «Actividad», semana 5. De los pensamientos pasamos a las actividades: qué haces durante el día y cómo se relaciona con el estado de ánimo. Empezamos con un pequeño paso y con anotaciones."
    },
    "minutes": 4,
@@ -1421,11 +1654,13 @@
    "task": {
     "title": {
      "ru": "Личный проект: дела и настроение",
+     "en": "Personal project: activities and mood",
      "es": "Proyecto personal: actividades y estado de ánimo"
     },
     "card_type": "activities_week5",
     "intro": {
      "ru": "В течение недели отмечайте настроение и число приятных или полезных дел за день. Начните с одного маленького шага.",
+     "en": "During the week, rate your mood and count the pleasant or useful things you did each day. Start with one small step.",
      "es": "Durante la semana anota tu estado de ánimo y el número de actividades agradables o útiles de cada día. Empieza con un pequeño paso."
     },
     "fields": [
@@ -1433,12 +1668,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сегодня, 0-10",
+       "en": "Mood today, 0-10",
        "es": "Estado de ánimo hoy, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1448,12 +1685,14 @@
       "id": "count",
       "label": {
        "ru": "Сколько приятных или значимых дел было вчера, 0-10",
+       "en": "How many pleasant or meaningful things I did yesterday, 0-10",
        "es": "Cuántas actividades agradables o significativas tuviste ayer, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Приятные дела за день (курс «Опора»)",
+        "ru": "Приятные дела за день (курс «Меланхолия»)",
+        "en": "Pleasant activities per day (“Melancholia” course)",
         "es": "Actividades agradables del día (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1463,32 +1702,39 @@
       "id": "step",
       "label": {
        "ru": "Один маленький шаг на ближайшие дни",
+       "en": "One small step for the coming days",
        "es": "Un pequeño paso para los próximos días"
       },
       "type": "text",
       "hint": {
        "ru": "Выйти на пять минут, выпить тёплое, полить растение, принять душ",
+       "en": "Step outside for five minutes, have something warm to drink, water a plant, take a shower",
        "es": "Salir cinco minutos, tomar algo caliente, regar una planta, darme una ducha"
       },
       "chips": [
        {
         "ru": "Выйти на улицу на пять минут",
+        "en": "Step outside for five minutes",
         "es": "Salir a la calle cinco minutos"
        },
        {
         "ru": "Выпить тёплое",
+        "en": "Have something warm to drink",
         "es": "Tomar algo caliente"
        },
        {
         "ru": "Полить растение",
+        "en": "Water a plant",
         "es": "Regar una planta"
        },
        {
         "ru": "Принять душ",
+        "en": "Take a shower",
         "es": "Darme una ducha"
        },
        {
         "ru": "Написать одно сообщение",
+        "en": "Send one message",
         "es": "Escribir un mensaje"
        }
       ]
@@ -1497,12 +1743,14 @@
       "id": "when",
       "label": {
        "ru": "Когда",
+       "en": "When",
        "es": "Cuándo"
       },
       "type": "time",
       "notify_before": 15,
       "notify_body": {
-       "ru": "Ваш маленький шаг из курса «Опора» ждёт.",
+       "ru": "Ваш маленький шаг из курса «Меланхолия» ждёт.",
+       "en": "Your small step from the “Melancholia” course is waiting.",
        "es": "Tu pequeño paso del curso «Melancolía» te espera."
       }
      }
@@ -1513,10 +1761,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "В модуле «Мысли» вы смотрели на внутреннюю реальность. Теперь смотрим на внешнюю: что вы делаете в течение дня.",
+      "en": "In the “Thoughts” module you looked at your inner reality. Now we look at the outer one: what you do during the day.",
       "es": "En el módulo «Pensamientos» miraste la realidad interior. Ahora miramos la exterior: lo que haces durante el día."
      }
     },
@@ -1524,10 +1774,12 @@
      "id": "m2",
      "title": {
       "ru": "Дела и настроение",
+      "en": "Activities and mood",
       "es": "Actividades y estado de ánimo"
      },
      "body": {
       "ru": "Когда настроение низкое, дел становится меньше, а чем меньше приятных и значимых дел, тем ниже настроение. Это замкнутый круг. Его можно разорвать с любой стороны, например, добавив небольшое действие.",
+      "en": "When mood is low, you do less, and the fewer pleasant and meaningful things you do, the lower your mood gets. It’s a vicious circle. You can break it from any side, for example by adding one small action.",
       "es": "Cuando el ánimo está bajo, hay menos actividades, y cuantas menos actividades agradables y significativas, más bajo el ánimo. Es un círculo cerrado. Se puede romper por cualquier lado, por ejemplo añadiendo una pequeña acción."
      }
     },
@@ -1535,10 +1787,12 @@
      "id": "m3",
      "title": {
       "ru": "Блоки времени",
+      "en": "Blocks of time",
       "es": "Bloques de tiempo"
      },
      "body": {
       "ru": "День состоит из блоков времени. Если в них постепенно становится больше приятного и полезного, личная реальность становится ровнее и приятнее. Начинать нужно с очень небольшого.",
+      "en": "A day is made of blocks of time. If they gradually hold more that is pleasant and worthwhile, your personal reality becomes steadier and more enjoyable. You need to start with something very small.",
       "es": "El día se compone de bloques de tiempo. Si poco a poco hay más cosas agradables y útiles en ellos, tu realidad personal se vuelve más pareja y agradable. Hay que empezar por algo muy pequeño."
      }
     },
@@ -1546,10 +1800,12 @@
      "id": "m4",
      "title": {
       "ru": "Шаг, а не настроение",
+      "en": "A step, not a mood",
       "es": "El paso, no el ánimo"
      },
      "body": {
       "ru": "Не нужно ждать, пока станет лучше. Маленькое действие приходит первым, настроение может откликнуться позже, не всегда сразу. Если сил совсем нет, уменьшите шаг вдвое. Он всё равно считается.",
+      "en": "You don’t have to wait until you feel better. The small action comes first, and your mood may respond later, not always right away. If you have no energy at all, make the step half the size. It still counts.",
       "es": "No hace falta esperar a sentirte mejor. La pequeña acción llega primero, el ánimo puede responder más tarde, no siempre enseguida. Si no tienes fuerzas, reduce el paso a la mitad. Sigue contando."
      }
     },
@@ -1557,16 +1813,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Приятные дела формируют мою внешнюю реальность. Чем больше таких блоков времени, тем лучше я буду себя чувствовать.",
+      "en": "Pleasant activities shape my outer reality. The more of these blocks of time I have, the better I’ll feel.",
       "es": "Las actividades agradables dan forma a mi realidad exterior. Cuantos más bloques de tiempo así, mejor me sentiré."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Поведенческая активация (планирование небольших действий и отметка настроения) входит в рекомендованные вмешательства при депрессивных состояниях. В исследованиях, где её проводили специалисты или обученные консультанты, результаты были сопоставимы с когнитивно-поведенческой терапией.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Behavioral activation (planning small actions and rating mood) is among the recommended interventions for depression. In studies where it was delivered by professionals or trained counselors, results were comparable to cognitive behavioral therapy.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. La activación conductual (planificar pequeñas acciones y anotar el ánimo) forma parte de las intervenciones recomendadas en los estados depresivos. En los estudios en los que la aplicaron profesionales o consejeros formados, los resultados fueron comparables a los de la terapia cognitivo-conductual."
    },
    "basis_refs": [
@@ -1585,10 +1844,12 @@
    "group": "main",
    "title": {
     "ru": "Расслабление и приятные дела",
+    "en": "Relaxation and pleasant activities",
     "es": "Relajación y actividades agradables"
    },
    "card": {
     "ru": "Модуль «Активность», неделя 6. Учимся замедляться и планировать приятные дела заранее. Когда они запланированы, начать проще.",
+    "en": "Module “Activity”, week 6. We learn to slow down and plan pleasant activities in advance. When they’re scheduled, it’s easier to start.",
     "es": "Módulo «Actividad», semana 6. Aprendemos a ir más despacio y a planificar de antemano las actividades agradables. Si están planificadas, empezar es más fácil."
    },
    "minutes": 2,
@@ -1596,11 +1857,13 @@
    "task": {
     "title": {
      "ru": "План приятных дел",
+     "en": "A plan of pleasant activities",
      "es": "Plan de actividades agradables"
     },
     "card_type": "pleasant_plan",
     "intro": {
      "ru": "Составьте небольшой список приятных дел и запланируйте их на неделю. Сочетайте дела в одиночестве и с людьми.",
+     "en": "Make a short list of pleasant activities and schedule them for the week. Mix things you do alone with things you do with others.",
      "es": "Haz una pequeña lista de actividades agradables y planifícalas para la semana. Combina las que haces a solas y las que haces con otras personas."
     },
     "fields": [
@@ -1608,11 +1871,13 @@
       "id": "list",
       "label": {
        "ru": "Приятные дела, которые мне подходят",
+       "en": "Pleasant activities that suit me",
        "es": "Actividades agradables que me van bien"
       },
       "type": "text",
       "hint": {
        "ru": "Вкусный чай, музыка, прогулка, разговор, тёплый душ",
+       "en": "A nice cup of tea, music, a walk, a conversation, a warm shower",
        "es": "Un buen té, música, un paseo, una conversación, una ducha caliente"
       }
      },
@@ -1620,11 +1885,13 @@
       "id": "plan",
       "label": {
        "ru": "Что и когда я запланирую на эту неделю",
+       "en": "What I’ll plan for this week, and when",
        "es": "Qué y cuándo planificaré esta semana"
       },
       "type": "text",
       "hint": {
        "ru": "День и время",
+       "en": "Day and time",
        "es": "Día y hora"
       }
      },
@@ -1632,12 +1899,14 @@
       "id": "when",
       "label": {
        "ru": "Первое запланированное дело",
+       "en": "The first planned activity",
        "es": "La primera actividad planificada"
       },
       "type": "time",
       "notify_before": 15,
       "notify_body": {
-       "ru": "Ваше запланированное приятное дело из курса «Опора».",
+       "ru": "Ваше запланированное приятное дело из курса «Меланхолия».",
+       "en": "Your planned pleasant activity from the “Melancholia” course.",
        "es": "Tu actividad agradable planificada del curso «Melancolía»."
       }
      },
@@ -1645,6 +1914,7 @@
       "id": "relax",
       "label": {
        "ru": "Я попробовал(а) расслабление или дыхание",
+       "en": "I tried relaxation or breathing",
        "es": "Probé la relajación o la respiración"
       },
       "type": "check"
@@ -1653,12 +1923,14 @@
       "id": "pleasure",
       "label": {
        "ru": "Насколько было приятно, 0-10",
+       "en": "How pleasant it was, 0-10",
        "es": "Qué agradable fue, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Приятность дела (курс «Опора»)",
+        "ru": "Приятность дела (курс «Меланхолия»)",
+        "en": "How pleasant the activity was (“Melancholia” course)",
         "es": "Lo agradable de la actividad (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1671,10 +1943,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы смотрели, как дела и настроение связаны. Сейчас учимся делать приятные дела регулярными.",
+      "en": "You looked at how activities and mood are connected. Now we learn to make pleasant activities a regular part of life.",
       "es": "Viste cómo se relacionan las actividades y el ánimo. Ahora aprendemos a hacer regulares las actividades agradables."
      }
     },
@@ -1682,10 +1956,12 @@
      "id": "m2",
      "title": {
       "ru": "Расслабление",
+      "en": "Relaxation",
       "es": "Relajación"
      },
      "body": {
       "ru": "Короткое расслабление или дыхание помогает снизить напряжение, которое часто сопровождает подавленность. Подойдёт любая запись из блока «Аудио на выбор»: дыхание или расслабление мышц.",
+      "en": "A short relaxation or breathing practice can ease the tension that often comes with low mood. Any recording from the “Audio of your choice” block will do: breathing or muscle relaxation.",
       "es": "Una relajación o respiración breve ayuda a bajar la tensión que suele acompañar al abatimiento. Sirve cualquier grabación del bloque «Audios a elegir»: respiración o relajación muscular."
      }
     },
@@ -1693,10 +1969,12 @@
      "id": "m3",
      "title": {
       "ru": "Планировать, а не ждать",
+      "en": "Plan, don’t wait",
       "es": "Planificar, no esperar"
      },
      "body": {
       "ru": "Когда я подавлен(а), начинать трудно. Поэтому приятные дела лучше планировать заранее: что, когда и с кем. Начинайте с небольшого, и по мере того как вы втягиваетесь, делать станет легче.",
+      "en": "When you feel low, it’s hard to start. That’s why it’s better to plan pleasant activities in advance: what, when and with whom. Start small, and as you get going, it gets easier.",
       "es": "Cuando estoy decaído, empezar cuesta. Por eso conviene planificar de antemano las actividades agradables: qué, cuándo y con quién. Empieza por algo pequeño, y a medida que entres en ritmo será más fácil."
      }
     },
@@ -1704,10 +1982,12 @@
      "id": "m4",
      "title": {
       "ru": "Если радость не приходит",
+      "en": "If joy doesn’t come",
       "es": "Si la alegría no llega"
      },
      "body": {
       "ru": "Если интерес и радость не возвращаются больше двух недель, обсудите это с врачом или психологом.",
+      "en": "If interest and enjoyment don’t return for more than two weeks, talk to a doctor or psychologist about it.",
       "es": "Si el interés y la alegría no vuelven durante más de dos semanas, coméntalo con un médico o psicólogo."
      }
     },
@@ -1715,16 +1995,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Приятные дела так же нужны, как еда и сон. В депрессивном состоянии начать трудно, поэтому их нужно заранее планировать.",
+      "en": "Pleasant activities are as necessary as food and sleep. When your mood is low it’s hard to start, so they need to be planned in advance.",
       "es": "Las actividades agradables hacen tanta falta como la comida y el sueño. En un estado depresivo empezar cuesta, por eso hay que planificarlas de antemano."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Планирование приятных событий входит в классическую поведенческую модель депрессии (Lewinsohn) и в поведенческую активацию.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Planning pleasant events is part of the classic behavioral model of depression (Lewinsohn) and of behavioral activation.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Planificar acontecimientos agradables forma parte del modelo conductual clásico de la depresión (Lewinsohn) y de la activación conductual."
    },
    "basis_refs": [
@@ -1742,10 +2025,12 @@
    "group": "main",
    "title": {
     "ru": "Что мешает приятным делам",
+    "en": "What gets in the way of pleasant activities",
     "es": "Qué dificulta las actividades agradables"
    },
    "card": {
     "ru": "Модуль «Активность», неделя 7. Находим препятствия, из-за которых запланированное не получается, и решаем их по одному.",
+    "en": "Module “Activity”, week 7. We find the obstacles that make plans fall through and solve them one at a time.",
     "es": "Módulo «Actividad», semana 7. Buscamos los obstáculos por los que lo planificado no sale y los resolvemos uno por uno."
    },
    "minutes": 4,
@@ -1753,11 +2038,13 @@
    "task": {
     "title": {
      "ru": "Препятствие и шаг",
+     "en": "The obstacle and the step",
      "es": "Obstáculo y paso"
     },
     "card_type": "roadblock_plan",
     "intro": {
      "ru": "Выберите одно препятствие, которое чаще всего мешает.",
+     "en": "Choose the one obstacle that gets in the way most often.",
      "es": "Elige el obstáculo que más suele estorbar."
     },
     "fields": [
@@ -1765,28 +2052,34 @@
       "id": "roadblock",
       "label": {
        "ru": "Что мешает",
+       "en": "What gets in the way",
        "es": "Qué lo dificulta"
       },
       "type": "text",
       "hint": {
        "ru": "Нет сил, мысль «не получится», нет времени или денег, нет компании",
+       "en": "No energy, the thought “it won’t work”, no time or money, no company",
        "es": "Sin fuerzas, pensamiento «no va a salir», sin tiempo o dinero, sin compañía"
       },
       "chips": [
        {
         "ru": "Нет сил",
+        "en": "No energy",
         "es": "Sin fuerzas"
        },
        {
         "ru": "Мысль «не получится»",
+        "en": "The thought “it won’t work”",
         "es": "Pensamiento «no va a salir»"
        },
        {
         "ru": "Нет времени или денег",
+        "en": "No time or money",
         "es": "Sin tiempo o dinero"
        },
        {
         "ru": "Не с кем",
+        "en": "No one to do it with",
         "es": "Sin compañía"
        }
       ]
@@ -1795,6 +2088,7 @@
       "id": "options",
       "label": {
        "ru": "Что можно сделать: любые варианты, даже странные",
+       "en": "What could be done: any options, even odd ones",
        "es": "Qué se puede hacer: cualquier opción, incluso las raras"
       },
       "type": "text"
@@ -1803,6 +2097,7 @@
       "id": "chosen",
       "label": {
        "ru": "Что выбираю",
+       "en": "What I choose",
        "es": "Qué elijo"
       },
       "type": "text"
@@ -1811,6 +2106,7 @@
       "id": "first",
       "label": {
        "ru": "Самый маленький первый шаг, до десяти минут",
+       "en": "The smallest first step, ten minutes or less",
        "es": "El primer paso más pequeño, de hasta diez minutos"
       },
       "type": "text"
@@ -1819,12 +2115,14 @@
       "id": "when",
       "label": {
        "ru": "Когда",
+       "en": "When",
        "es": "Cuándo"
       },
       "type": "time",
       "notify_before": 15,
       "notify_body": {
-       "ru": "Ваш шаг из курса «Опора» ждёт.",
+       "ru": "Ваш шаг из курса «Меланхолия» ждёт.",
+       "en": "Your step from the “Melancholia” course is waiting.",
        "es": "Tu paso del curso «Melancolía» te espera."
       }
      }
@@ -1835,10 +2133,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы запланировали приятные дела. Часто что-то мешает, и это нормально.",
+      "en": "You planned pleasant activities. Often something gets in the way, and that’s normal.",
       "es": "Planificaste actividades agradables. A menudo algo lo impide, y es normal."
      }
     },
@@ -1846,10 +2146,12 @@
      "id": "m2",
      "title": {
       "ru": "Виды препятствий",
+      "en": "Kinds of obstacles",
       "es": "Tipos de obstáculos"
      },
      "body": {
       "ru": "Усталость и нехватка сил. Мысли вроде «всё равно не получится». Нет времени или денег. Нет подходящих людей. С мыслями вы работали в первом модуле, с остальным помогает решение проблем.",
+      "en": "Tiredness and low energy. Thoughts like “it won’t work anyway”. No time or money. No suitable people. You worked with thoughts in the first module, and problem solving helps with the rest.",
       "es": "Cansancio y falta de fuerzas. Pensamientos como «de todos modos no va a salir». Falta de tiempo o de dinero. No hay personas adecuadas. Con los pensamientos trabajaste en el primer módulo; con el resto ayuda la resolución de problemas."
      }
     },
@@ -1857,10 +2159,12 @@
      "id": "m3",
      "title": {
       "ru": "Одна проблема за раз",
+      "en": "One problem at a time",
       "es": "Un problema a la vez"
      },
      "body": {
       "ru": "Выберите одну трудность, придумайте варианты, выберите посильный, разбейте на шаги, попробуйте и посмотрите, что получилось. Если не вышло, это не провал: возьмите шаг меньше.",
+      "en": "Choose one difficulty, come up with options, pick one that is manageable, break it into steps, try it and see what happened. If it didn’t work out, that isn’t failure: take a smaller step.",
       "es": "Elige una dificultad, piensa opciones, escoge una que puedas, divídela en pasos, pruébala y mira qué ha resultado. Si no sale, no es un fracaso: toma un paso más pequeño."
      }
     },
@@ -1868,10 +2172,12 @@
      "id": "m4",
      "title": {
       "ru": "Если препятствия настоящие",
+      "en": "If the obstacles are real",
       "es": "Si los obstáculos son reales"
      },
      "body": {
       "ru": "Работа, деньги, жильё, безопасность: за этим можно и нужно обращаться к специалистам и службам поддержки. Курс не заменяет такую помощь.",
+      "en": "Work, money, housing, safety: for these you can and should turn to professionals and support services. The course does not replace that kind of help.",
       "es": "Trabajo, dinero, vivienda, seguridad: para esto se puede y se debe acudir a profesionales y a servicios de apoyo. El curso no sustituye esa ayuda."
      }
     },
@@ -1879,16 +2185,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Я могу распознать, что мешает, и найти способ преодолеть это маленькими шагами.",
+      "en": "I can recognize what’s in the way and find a way past it in small steps.",
       "es": "Puedo reconocer qué me estorba y encontrar la manera de superarlo con pequeños pasos."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Обучение решению проблем входит в рекомендованные вмешательства при депрессивных состояниях. Метаанализ нашёл, что оно снижает симптомы, хотя результаты исследований различаются между собой.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Problem-solving training is among the recommended interventions for depression. A meta-analysis found that it reduces symptoms, although results vary between studies.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. El entrenamiento en resolución de problemas forma parte de las intervenciones recomendadas en los estados depresivos. Un metaanálisis encontró que reduce los síntomas, aunque los resultados de los estudios difieren entre sí."
    },
    "basis_refs": [
@@ -1906,10 +2215,12 @@
    "group": "main",
    "title": {
     "ru": "Цели и своя жизнь",
+    "en": "Goals and your own life",
     "es": "Metas y vida propia"
    },
    "card": {
     "ru": "Модуль «Активность», неделя 8. Чтобы день было ради чего начинать, нужны небольшие радости каждый день и что-то, чего ждёшь. Ставим небольшие цели.",
+    "en": "Module “Activity”, week 8. To have a reason to start the day, you need small joys every day and something to look forward to. We set small goals.",
     "es": "Módulo «Actividad», semana 8. Para que valga la pena empezar el día hacen falta pequeñas alegrías cada día y algo que esperar. Nos ponemos pequeñas metas."
    },
    "minutes": 8,
@@ -1917,11 +2228,13 @@
    "task": {
     "title": {
      "ru": "Мои цели",
+     "en": "My goals",
      "es": "Mis metas"
     },
     "card_type": "goals_week8",
     "intro": {
      "ru": "Одна цель на ближайшие недели и одна на несколько месяцев. Разбейте их на шаги.",
+     "en": "One goal for the coming weeks and one for the next few months. Break them into steps.",
      "es": "Una meta para las próximas semanas y otra para dentro de unos meses. Divídelas en pasos."
     },
     "fields": [
@@ -1929,6 +2242,7 @@
       "id": "short",
       "label": {
        "ru": "Короткая цель, на одну-две недели",
+       "en": "A short-term goal, for one or two weeks",
        "es": "Meta corta, para una o dos semanas"
       },
       "type": "text"
@@ -1937,6 +2251,7 @@
       "id": "long",
       "label": {
        "ru": "Цель на несколько месяцев, к которой хочется идти",
+       "en": "A goal for the next few months that I want to work toward",
        "es": "Meta para dentro de unos meses a la que quiero ir"
       },
       "type": "text"
@@ -1945,11 +2260,13 @@
       "id": "value",
       "label": {
        "ru": "Что для меня здесь важно",
+       "en": "What matters to me about this",
        "es": "Qué es importante para mí en esto"
       },
       "type": "text",
       "hint": {
        "ru": "Одной фразой",
+       "en": "In one sentence",
        "es": "En una frase"
       }
      },
@@ -1957,6 +2274,7 @@
       "id": "first",
       "label": {
        "ru": "Первый шаг к короткой цели",
+       "en": "The first step toward the short-term goal",
        "es": "Primer paso hacia la meta corta"
       },
       "type": "text"
@@ -1965,12 +2283,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сейчас, 0-10",
+       "en": "Mood right now, 0-10",
        "es": "Estado de ánimo ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -1983,10 +2303,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы планируете приятные дела и учитесь обходить препятствия. Теперь добавим смотрение вперёд.",
+      "en": "You’re planning pleasant activities and learning to get around obstacles. Now we add looking ahead.",
       "es": "Estás planificando actividades agradables y aprendiendo a sortear obstáculos. Ahora añadimos mirar hacia delante."
      }
     },
@@ -1994,10 +2316,12 @@
      "id": "m2",
      "title": {
       "ru": "Радость сегодня и ожидание завтра",
+      "en": "Joy today and something to look forward to",
       "es": "Alegría hoy y expectativa de mañana"
      },
      "body": {
       "ru": "Для хорошего самочувствия помогают две вещи: ежедневные приятные и значимые дела и то, чего вы ждёте в ближайшем и в дальнем будущем. Это хорошее противоядие от безнадёжности и беспомощности.",
+      "en": "Two things help you feel well: pleasant and meaningful activities every day, and something you look forward to in the near and distant future. This is a good antidote to hopelessness and helplessness.",
       "es": "Para encontrarse bien ayudan dos cosas: las actividades agradables y significativas de cada día y lo que esperas en el futuro cercano y lejano. Es un buen antídoto contra la desesperanza y la impotencia."
      }
     },
@@ -2005,10 +2329,12 @@
      "id": "m3",
      "title": {
       "ru": "Цели шагами",
+      "en": "Goals in steps",
       "es": "Metas por pasos"
      },
      "body": {
       "ru": "Цель становится посильной, когда она разбита на шаги. Задайте себе: что я могу сделать в ближайшие дни? Как я узнаю, что шаг сделан?",
+      "en": "A goal becomes manageable when it’s broken into steps. Ask yourself: what can I do in the next few days? How will I know the step is done?",
       "es": "Una meta se vuelve posible cuando se divide en pasos. Pregúntate: ¿qué puedo hacer en los próximos días? ¿Cómo sabré que he dado el paso?"
      }
     },
@@ -2016,16 +2342,19 @@
      "id": "m4",
      "title": {
       "ru": "Итог модуля",
+      "en": "Module summary",
       "es": "Resumen del módulo"
      },
      "body": {
       "ru": "Я в любой момент могу выбрать, что делать и как реагировать. Выбирая то, что поддерживает моё состояние, я постепенно меняю личную реальность. Дальше модуль «Люди».",
+      "en": "At any moment I can choose what to do and how to respond. By choosing what supports me, I gradually change my personal reality. Next comes the “People” module.",
       "es": "En cualquier momento puedo elegir qué hacer y cómo reaccionar. Eligiendo lo que sostiene mi estado, voy cambiando poco a poco mi realidad personal. Ahora viene el módulo «Personas»."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Определение сфер жизни, ценностей и действий разной сложности описано в кратком руководстве по поведенческой активации при депрессивных состояниях.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Identifying areas of life, values and actions of different difficulty is described in a brief behavioral activation manual for depression.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. La identificación de áreas de la vida, valores y acciones de distinta dificultad se describe en la breve guía de activación conductual para estados depresivos."
    },
    "basis_refs": [
@@ -2042,10 +2371,12 @@
    "group": "main",
    "title": {
     "ru": "Люди и настроение",
+    "en": "People and mood",
     "es": "Personas y estado de ánimo"
    },
    "card": {
     "ru": "Модуль «Люди», неделя 9. Отношения с людьми влияют на настроение, и наоборот. Смотрим, кто вас поддерживает и какие встречи помогают, а какие ранят.",
+    "en": "Module “People”, week 9. Your relationships affect your mood, and your mood affects them. We look at who supports you and which encounters help and which hurt.",
     "es": "Módulo «Personas», semana 9. Las relaciones con la gente influyen en el ánimo, y al revés. Miramos quién te apoya y qué encuentros ayudan y cuáles hieren."
    },
    "minutes": 5,
@@ -2053,11 +2384,13 @@
    "task": {
     "title": {
      "ru": "Личный проект: контакты и настроение",
+     "en": "Personal project: contacts and mood",
      "es": "Proyecto personal: contactos y estado de ánimo"
     },
     "card_type": "people_week9",
     "intro": {
      "ru": "В течение недели отмечайте настроение и считайте, сколько контактов за день были приятными или поддерживающими и сколько тяжёлыми.",
+     "en": "During the week, rate your mood and count how many of your contacts each day were pleasant or supportive and how many were hard.",
      "es": "Durante la semana anota tu estado de ánimo y cuenta cuántos contactos al día fueron agradables o de apoyo y cuántos fueron difíciles."
     },
     "fields": [
@@ -2065,12 +2398,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сегодня, 0-10",
+       "en": "Mood today, 0-10",
        "es": "Estado de ánimo hoy, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2080,12 +2415,14 @@
       "id": "helpful",
       "label": {
        "ru": "Приятных или поддерживающих контактов вчера, 0-10",
+       "en": "Pleasant or supportive contacts yesterday, 0-10",
        "es": "Contactos agradables o de apoyo ayer, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Поддерживающие контакты (курс «Опора»)",
+        "ru": "Поддерживающие контакты (курс «Меланхолия»)",
+        "en": "Supportive contacts (“Melancholia” course)",
         "es": "Contactos de apoyo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2095,12 +2432,14 @@
       "id": "harmful",
       "label": {
        "ru": "Тяжёлых контактов вчера, 0-10",
+       "en": "Hard contacts yesterday, 0-10",
        "es": "Contactos difíciles ayer, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Тяжёлые контакты (курс «Опора»)",
+        "ru": "Тяжёлые контакты (курс «Меланхолия»)",
+        "en": "Hard contacts (“Melancholia” course)",
         "es": "Contactos difíciles (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -2110,11 +2449,13 @@
       "id": "support",
       "label": {
        "ru": "Кто меня поддерживает",
+       "en": "Who supports me",
        "es": "Quién me apoya"
       },
       "type": "text",
       "hint": {
        "ru": "Один-два человека, даже если это редкие разговоры",
+       "en": "One or two people, even if we only talk rarely",
        "es": "Una o dos personas, aunque sean conversaciones poco frecuentes"
       }
      },
@@ -2122,28 +2463,34 @@
       "id": "area",
       "label": {
        "ru": "Что я хотел(а) бы улучшить",
+       "en": "What I’d like to improve",
        "es": "Qué me gustaría mejorar"
       },
       "type": "text",
       "hint": {
        "ru": "Одно",
+       "en": "One thing",
        "es": "Una cosa"
       },
       "chips": [
        {
         "ru": "Потеря близкого",
+        "en": "Losing someone close",
         "es": "Pérdida de un ser querido"
        },
        {
         "ru": "Перемены в жизни",
+        "en": "Changes in life",
         "es": "Cambios en la vida"
        },
        {
         "ru": "Конфликт с кем-то",
+        "en": "Conflict with someone",
         "es": "Un conflicto con alguien"
        },
        {
         "ru": "Трудно общаться и сближаться",
+        "en": "Finding it hard to talk to people and get close",
         "es": "Cuesta comunicarse y acercarse"
        }
       ]
@@ -2155,10 +2502,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы научились смотреть на мысли и на дела. Теперь третья область: люди рядом с вами.",
+      "en": "You’ve learned to look at your thoughts and your activities. Now the third area: the people around you.",
       "es": "Has aprendido a mirar los pensamientos y las actividades. Ahora la tercera área: las personas que tienes cerca."
      }
     },
@@ -2166,10 +2515,12 @@
      "id": "m2",
      "title": {
       "ru": "Люди и настроение",
+      "en": "People and mood",
       "es": "Personas y estado de ánimo"
      },
      "body": {
       "ru": "Контакты с людьми могут улучшать настроение и ухудшать его. Цель в том, чтобы чувствовать себя лучше и в одиночестве, и рядом с другими.",
+      "en": "Contact with people can lift your mood and can lower it. The goal is to feel better both when you’re alone and when you’re with others.",
       "es": "Los contactos con la gente pueden mejorar el ánimo y empeorarlo. El objetivo es sentirte mejor tanto a solas como junto a otros."
      }
     },
@@ -2177,10 +2528,12 @@
      "id": "m3",
      "title": {
       "ru": "Моя опора",
+      "en": "My support",
       "es": "Mi apoyo"
      },
      "body": {
       "ru": "Оцените, кто сейчас рядом: с кем можно поговорить, кто помогает делами, кто выслушивает. Если людей мало, это не вина, это повод постепенно что-то менять и вспомнить о группах поддержки.",
+      "en": "Take stock of who is around you now: who you can talk to, who helps with practical things, who listens. If there are few people, that’s not your fault. It’s a reason to change things gradually and to consider support groups.",
       "es": "Valora quién está cerca ahora: con quién puedes hablar, quién ayuda con cosas concretas, quién te escucha. Si hay pocas personas, no es culpa tuya, es un motivo para ir cambiando algo poco a poco y pensar en los grupos de apoyo."
      }
     },
@@ -2188,10 +2541,12 @@
      "id": "m4",
      "title": {
       "ru": "Что хочется улучшить",
+      "en": "What I want to improve",
       "es": "Qué quiero mejorar"
      },
      "body": {
       "ru": "Часто трудности связаны с потерей близкого, большими переменами, конфликтом или с тем, что трудно общаться. Выберите одну область на ближайшие недели.",
+      "en": "Difficulties are often connected to losing someone close, big changes, a conflict, or finding it hard to communicate. Choose one area for the coming weeks.",
       "es": "A menudo las dificultades tienen que ver con la pérdida de un ser querido, grandes cambios, un conflicto o con que cuesta comunicarse. Elige un área para las próximas semanas."
      }
     },
@@ -2199,16 +2554,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Отношения могут делать моё настроение лучше или хуже. Цель в том, чтобы чувствовать себя лучше и наедине с собой, и рядом с людьми.",
+      "en": "Relationships can make my mood better or worse. The goal is to feel better both on my own and around other people.",
       "es": "Las relaciones pueden mejorar o empeorar mi ánimo. El objetivo es sentirme mejor tanto conmigo mismo como junto a otras personas."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Влияние отношений на настроение и обучение навыкам общения входили в исходное исследование этого подхода и в межличностную терапию депрессивных состояний, которую рекомендуют руководства.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. The effect of relationships on mood and training in communication skills were part of the original research on this approach and of interpersonal therapy for depression, which guidelines recommend.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. La influencia de las relaciones en el ánimo y el aprendizaje de habilidades de comunicación formaban parte del estudio original de este enfoque y de la terapia interpersonal de los estados depresivos, que recomiendan las guías."
    },
    "basis_refs": [
@@ -2225,10 +2583,12 @@
    "group": "main",
    "title": {
     "ru": "Трудности в отношениях и умение слушать",
+    "en": "Relationship difficulties and the skill of listening",
     "es": "Dificultades en las relaciones y saber escuchar"
    },
    "card": {
     "ru": "Модуль «Люди», неделя 10. Как чувства, мысли и поведение влияют на отношения. Учимся слушать так, чтобы человек чувствовал, что его услышали.",
+    "en": "Module “People”, week 10. How feelings, thoughts and behavior affect relationships. We learn to listen so that the other person feels heard.",
     "es": "Módulo «Personas», semana 10. Cómo influyen los sentimientos, los pensamientos y la conducta en las relaciones. Aprendemos a escuchar de modo que la persona sienta que la han escuchado."
    },
    "minutes": 3,
@@ -2236,11 +2596,13 @@
    "task": {
     "title": {
      "ru": "Попытка услышать",
+     "en": "An attempt to listen",
      "es": "Un intento de escuchar"
     },
     "card_type": "active_listening",
     "intro": {
      "ru": "Попробуйте один раз за неделю поговорить с кем-то, слушая по-новому.",
+     "en": "Once this week, try talking with someone while listening in a new way.",
      "es": "Prueba una vez a lo largo de la semana a hablar con alguien escuchando de una manera nueva."
     },
     "fields": [
@@ -2248,11 +2610,13 @@
       "id": "situation",
       "label": {
        "ru": "Ситуация, которая вызывает трудности",
+       "en": "A situation that causes difficulty",
        "es": "La situación que genera dificultades"
       },
       "type": "text",
       "hint": {
        "ru": "С кем и о чём",
+       "en": "With whom and about what",
        "es": "Con quién y de qué"
       }
      },
@@ -2260,6 +2624,7 @@
       "id": "thought",
       "label": {
        "ru": "Какая мысль при этом приходит",
+       "en": "What thought comes up",
        "es": "Qué pensamiento aparece"
       },
       "type": "text"
@@ -2268,6 +2633,7 @@
       "id": "listen",
       "label": {
        "ru": "Я попробовал(а) пересказать услышанное и уточнить, правильно ли понял(а)",
+       "en": "I tried repeating back what I heard and checking that I understood",
        "es": "Probé a repetir lo que oí y a preguntar si lo había entendido bien"
       },
       "type": "check"
@@ -2276,6 +2642,7 @@
       "id": "noticed",
       "label": {
        "ru": "Что я заметил(а)",
+       "en": "What I noticed",
        "es": "Qué noté"
       },
       "type": "text"
@@ -2287,10 +2654,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы определили, кто вас поддерживает, и выбрали одну область отношений, которую хотите улучшить.",
+      "en": "You’ve identified who supports you and chosen one area of your relationships that you want to improve.",
       "es": "Identificaste quién te apoya y elegiste un área de las relaciones que quieres mejorar."
      }
     },
@@ -2298,10 +2667,12 @@
      "id": "m2",
      "title": {
       "ru": "Чувства, мысли, поведение",
+      "en": "Feelings, thoughts, behavior",
       "es": "Sentimientos, pensamientos, conducta"
      },
      "body": {
       "ru": "В отношениях действует та же цепочка: ситуация, мысль, чувство, поведение. Например, мысль «ему всё равно» вызывает обиду, и вы молчите, и человек действительно не знает о вашем состоянии.",
+      "en": "The same chain works in relationships: situation, thought, feeling, behavior. For example, the thought “they don’t care” brings hurt, you stay silent, and the other person genuinely doesn’t know how you’re doing.",
       "es": "En las relaciones actúa la misma cadena: situación, pensamiento, sentimiento, conducta. Por ejemplo, el pensamiento «le da igual» provoca resentimiento, tú te callas, y la persona de verdad no sabe cómo estás."
      }
     },
@@ -2309,10 +2680,12 @@
      "id": "m3",
      "title": {
       "ru": "Умение слушать",
+      "en": "The skill of listening",
       "es": "Saber escuchar"
      },
      "body": {
       "ru": "Активное слушание: дать договорить, пересказать своими словами, уточнить, не пытаться сразу советовать или защищаться. Так человеку проще открыться, а вам понятнее, что он имеет в виду.",
+      "en": "Active listening: let the person finish, repeat it back in your own words, check what you understood, and resist the urge to advise or defend yourself right away. That makes it easier for them to open up and clearer to you what they mean.",
       "es": "Escucha activa: dejar terminar de hablar, repetir con tus palabras, preguntar, no intentar aconsejar ni defenderte enseguida. Así a la persona le resulta más fácil abrirse y a ti te queda más claro qué quiere decir."
      }
     },
@@ -2320,10 +2693,12 @@
      "id": "m4",
      "title": {
       "ru": "Приятное вместе",
+      "en": "Enjoying things together",
       "es": "Lo agradable juntos"
      },
      "body": {
       "ru": "Приятные дела вместе с другими людьми часто легче начинать и они дольше радуют. Подумайте об одном небольшом совместном деле.",
+      "en": "Pleasant activities with other people are often easier to start and keep bringing joy for longer. Think of one small thing to do together.",
       "es": "Las actividades agradables con otras personas suelen ser más fáciles de empezar y alegran más tiempo. Piensa en una pequeña actividad conjunta."
      }
     },
@@ -2331,16 +2706,19 @@
      "id": "m5",
      "title": {
       "ru": "Главная мысль недели",
+      "en": "The main idea of the week",
       "es": "La idea de la semana"
      },
      "body": {
       "ru": "Я могу понимать, как отношения влияют на мои мысли, поведение и настроение, и делать здоровые выборы.",
+      "en": "I can understand how relationships affect my thoughts, behavior and mood, and make healthy choices.",
       "es": "Puedo entender cómo influyen las relaciones en mis pensamientos, mi conducta y mi ánimo, y hacer elecciones sanas."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Обучение навыкам общения было одним из трёх компонентов подхода в исходном исследовании.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Communication skills training was one of three components of the approach in the original study.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. El entrenamiento en habilidades de comunicación era uno de los tres componentes del enfoque en el estudio original."
    },
    "basis_refs": [
@@ -2356,10 +2734,12 @@
    "group": "main",
    "title": {
     "ru": "Ясные просьбы и границы",
+    "en": "Clear requests and boundaries",
     "es": "Peticiones claras y límites"
    },
    "card": {
     "ru": "Модуль «Люди», неделя 11. Учимся говорить о своих потребностях спокойно и ясно. И понимать, когда это небезопасно.",
+    "en": "Module “People”, week 11. We learn to talk about our needs calmly and clearly, and to recognize when it isn’t safe.",
     "es": "Módulo «Personas», semana 11. Aprendemos a hablar de tus necesidades con calma y con claridad. Y a entender cuándo no es seguro."
    },
    "minutes": 5,
@@ -2367,11 +2747,13 @@
    "task": {
     "title": {
      "ru": "Моя просьба",
+     "en": "My request",
      "es": "Mi petición"
     },
     "card_type": "assertive_request",
     "intro": {
      "ru": "Сформулируйте одну небольшую просьбу. Если рядом с этим человеком вам небезопасно, не делайте её, а обратитесь за помощью.",
+     "en": "Put one small request into words. If you don’t feel safe with this person, don’t make it, and reach out for help instead.",
      "es": "Formula una petición pequeña. Si junto a esa persona no te sientes seguro, no la hagas y busca ayuda."
     },
     "fields": [
@@ -2379,11 +2761,13 @@
       "id": "request",
       "label": {
        "ru": "Что я хочу попросить",
+       "en": "What I want to ask for",
        "es": "Qué quiero pedir"
       },
       "type": "text",
       "hint": {
        "ru": "Спокойно и конкретно: «Когда..., я чувствую..., мне нужно...»",
+       "en": "Calmly and specifically: “When..., I feel..., I need...”",
        "es": "Con calma y de forma concreta: «Cuando..., siento..., necesito...»"
       }
      },
@@ -2391,6 +2775,7 @@
       "id": "whom",
       "label": {
        "ru": "У кого и когда",
+       "en": "Who I’ll ask, and when",
        "es": "A quién y cuándo"
       },
       "type": "text"
@@ -2399,6 +2784,7 @@
       "id": "safe",
       "label": {
        "ru": "Мне безопасно это сказать",
+       "en": "It’s safe for me to say this",
        "es": "Me siento seguro al decirlo"
       },
       "type": "check"
@@ -2407,6 +2793,7 @@
       "id": "result",
       "label": {
        "ru": "Как прошло",
+       "en": "How it went",
        "es": "Cómo fue"
       },
       "type": "text"
@@ -2418,10 +2805,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы тренировали слушать. Теперь вторая половина общения: говорить о себе.",
+      "en": "You practiced listening. Now the second half of communication: talking about yourself.",
       "es": "Has practicado escuchar. Ahora la segunda mitad de la comunicación: hablar de ti."
      }
     },
@@ -2429,10 +2818,12 @@
      "id": "m2",
      "title": {
       "ru": "Ясная просьба",
+      "en": "A clear request",
       "es": "Una petición clara"
      },
      "body": {
       "ru": "Уверенное общение не значит давить или уступать. Это спокойно назвать, что происходит и что вам нужно, и дать человеку возможность ответить. Просьба лучше, когда она конкретная и небольшая.",
+      "en": "Assertive communication doesn’t mean pushing or giving in. It means calmly saying what’s happening and what you need, and giving the other person a chance to respond. A request works better when it’s specific and small.",
       "es": "La comunicación asertiva no significa presionar ni ceder. Es nombrar con calma lo que ocurre y lo que necesitas, y dejar que la persona responda. Una petición funciona mejor cuando es concreta y pequeña."
      }
     },
@@ -2440,10 +2831,12 @@
      "id": "m3",
      "title": {
       "ru": "Если небезопасно",
+      "en": "If it isn’t safe",
       "es": "Si no es seguro"
      },
      "body": {
       "ru": "Если рядом человек, который унижает, запугивает, угрожает или применяет насилие, просьбы и разговоры могут быть опасны. В таких случаях важно обратиться за помощью: на линии помощи пострадавшим, к специалистам, к близким. Это не слабость и не вина.",
+      "en": "If you’re near someone who humiliates, intimidates, threatens or is violent, requests and conversations can be dangerous. In that case it’s important to reach out for help: to helplines for people affected by violence, to professionals, to people close to you. This is not weakness and not your fault.",
       "es": "Si cerca hay una persona que humilla, intimida, amenaza o ejerce violencia, las peticiones y las conversaciones pueden ser peligrosas. En esos casos es importante buscar ayuda: en las líneas de ayuda a víctimas, con profesionales, con personas cercanas. No es debilidad ni culpa."
      }
     },
@@ -2451,16 +2844,19 @@
      "id": "m4",
      "title": {
       "ru": "Что мешает",
+      "en": "What gets in the way",
       "es": "Qué lo dificulta"
      },
      "body": {
       "ru": "Страх, что человек рассердится или уйдёт, и мысль «мне не положено просить». Подумайте, какая из мыслей недели 2 и 3 здесь работает.",
+      "en": "Fear that the person will get angry or leave, and the thought “I’m not allowed to ask”. Think about which of the thoughts from weeks 2 and 3 applies here.",
       "es": "El miedo a que la persona se enfade o se vaya, y el pensamiento «no tengo derecho a pedir». Piensa cuál de los pensamientos de las semanas 2 y 3 funciona aquí."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Навыки ясного общения и разбор препятствий к ним, включая страх ответной агрессии, входят в соответствующий модуль руководства.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. Skills for clear communication and for working through the obstacles to them, including the fear of an angry reaction, are part of the corresponding module of the manual.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Las habilidades de comunicación clara y el análisis de los obstáculos para ellas, incluido el miedo a una respuesta agresiva, forman parte del módulo correspondiente del manual."
    },
    "basis_refs": [
@@ -2476,10 +2872,12 @@
    "group": "main",
    "title": {
     "ru": "Гибкость, итоги и дальше",
+    "en": "Flexibility, review and what comes next",
     "es": "Flexibilidad, balance y lo que viene"
    },
    "card": {
     "ru": "Модуль «Люди», неделя 12. Общение бывает пассивным, агрессивным и уверенным, и правила отношений полезны, когда гибкие. Подводим итоги двенадцати недель.",
+    "en": "Module “People”, week 12. Communication can be passive, aggressive or assertive, and rules for relationships help when they’re flexible. We review the twelve weeks.",
     "es": "Módulo «Personas», semana 12. La comunicación puede ser pasiva, agresiva y asertiva, y las reglas de las relaciones son útiles cuando son flexibles. Hacemos el balance de las doce semanas."
    },
    "minutes": 11,
@@ -2487,11 +2885,13 @@
    "task": {
     "title": {
      "ru": "Итоги",
+     "en": "Summing up",
      "es": "Balance"
     },
     "card_type": "relapse_review",
     "intro": {
      "ru": "Ответьте так, как вам удобно. Покажите записи врачу или психологу, если захотите.",
+     "en": "Answer however suits you. Show your notes to a doctor or psychologist if you want to.",
      "es": "Responde como te resulte cómodo. Enséñale los registros a tu médico o psicólogo si quieres."
     },
     "fields": [
@@ -2499,24 +2899,29 @@
       "id": "style",
       "label": {
        "ru": "Как я чаще общаюсь",
+       "en": "How I usually communicate",
        "es": "Cómo me comunico con más frecuencia"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Пассивно",
+        "en": "Passively",
         "es": "De forma pasiva"
        },
        {
         "ru": "Агрессивно",
+        "en": "Aggressively",
         "es": "De forma agresiva"
        },
        {
         "ru": "Уверенно",
+        "en": "Assertively",
         "es": "De forma asertiva"
        },
        {
         "ru": "По-разному",
+        "en": "It depends",
         "es": "Depende"
        }
       ]
@@ -2525,6 +2930,7 @@
       "id": "rule",
       "label": {
        "ru": "Жёсткое правило отношений, которое хочу смягчить",
+       "en": "A rigid rule about relationships that I want to soften",
        "es": "Una regla rígida de las relaciones que quiero suavizar"
       },
       "type": "text"
@@ -2533,6 +2939,7 @@
       "id": "helped",
       "label": {
        "ru": "Что из курса помогло больше всего",
+       "en": "What from the course helped most",
        "es": "Qué del curso me ayudó más"
       },
       "type": "text"
@@ -2541,6 +2948,7 @@
       "id": "signs",
       "label": {
        "ru": "Мои ранние признаки, что становится тяжелее",
+       "en": "My early signs that things are getting harder",
        "es": "Mis primeras señales de que todo se pone más duro"
       },
       "type": "text"
@@ -2549,6 +2957,7 @@
       "id": "next",
       "label": {
        "ru": "Мой следующий шаг и с кем его обсудить",
+       "en": "My next step, and who I’ll talk it over with",
        "es": "Mi siguiente paso y con quién lo comentaré"
       },
       "type": "text"
@@ -2557,6 +2966,7 @@
       "id": "doctor",
       "label": {
        "ru": "Я обсужу итоги с врачом или психологом",
+       "en": "I’ll talk over the results with a doctor or psychologist",
        "es": "Comentaré el balance con mi médico o psicólogo"
       },
       "type": "check"
@@ -2565,12 +2975,14 @@
       "id": "mood",
       "label": {
        "ru": "Настроение сегодня, 0-10",
+       "en": "Mood today, 0-10",
        "es": "Estado de ánimo hoy, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Настроение (курс «Опора»)",
+        "ru": "Настроение (курс «Меланхолия»)",
+        "en": "Mood (“Melancholia” course)",
         "es": "Estado de ánimo (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2583,10 +2995,12 @@
      "id": "m1",
      "title": {
       "ru": "Повторение",
+      "en": "Review",
       "es": "Repaso"
      },
      "body": {
       "ru": "Вы научились слушать и просить. Осталось посмотреть, как вы обычно общаетесь и какие правила для отношений у вас внутри.",
+      "en": "You’ve learned to listen and to ask. What remains is to look at how you usually communicate and which rules for relationships you carry inside.",
       "es": "Has aprendido a escuchar y a pedir. Queda ver cómo te comunicas normalmente y qué reglas sobre las relaciones llevas dentro."
      }
     },
@@ -2594,10 +3008,12 @@
      "id": "m2",
      "title": {
       "ru": "Стили общения",
+      "en": "Styles of communication",
       "es": "Estilos de comunicación"
      },
      "body": {
       "ru": "Пассивный стиль: молчать и уступать. Агрессивный: давить и обвинять. Уверенный: говорить о своём и уважать другого. Бывают разные ситуации, и стиль можно выбирать.",
+      "en": "Passive style: staying silent and giving in. Aggressive: pushing and blaming. Assertive: speaking up about your own needs while respecting the other person. Situations differ, and you can choose your style.",
       "es": "Estilo pasivo: callar y ceder. Agresivo: presionar y acusar. Asertivo: hablar de lo tuyo y respetar al otro. Hay situaciones diferentes, y el estilo se puede elegir."
      }
     },
@@ -2605,10 +3021,12 @@
      "id": "m3",
      "title": {
       "ru": "Гибкость",
+      "en": "Flexibility",
       "es": "Flexibilidad"
      },
      "body": {
       "ru": "Жёсткие правила («люди должны быть всегда рядом», «просить нельзя») мешают отношениям. Смягчить их можно, как и вредные мысли первых недель.",
+      "en": "Rigid rules (“people must always be there for you”, “you must never ask”) get in the way of relationships. They can be softened, just like the unhelpful thoughts of the first weeks.",
       "es": "Las reglas rígidas («la gente debe estar siempre a mi lado», «no se puede pedir») dañan las relaciones. Se pueden suavizar, igual que los pensamientos dañinos de las primeras semanas."
      }
     },
@@ -2616,10 +3034,12 @@
      "id": "m4",
      "title": {
       "ru": "Что дальше",
+      "en": "What comes next",
       "es": "Y después"
      },
      "body": {
       "ru": "Завершение курса не значит завершение навыков. Выберите два-три приёма, которые помогли, и оставьте их в расписании. «План на трудные дни» можно обновлять. Курс можно пройти заново.",
+      "en": "Finishing the course doesn’t mean the skills end. Choose two or three techniques that helped and keep them in your routine. “A plan for difficult days” can be updated. You can take the course again.",
       "es": "Terminar el curso no significa terminar las habilidades. Elige dos o tres recursos que te hayan ayudado y déjalos en tu rutina. El «Plan para los días difíciles» se puede actualizar. El curso se puede hacer de nuevo."
      }
     },
@@ -2627,16 +3047,19 @@
      "id": "m5",
      "title": {
       "ru": "Ранние признаки",
+      "en": "Early signs",
       "es": "Señales tempranas"
      },
      "body": {
       "ru": "Раннее замеченное ухудшение проще остановить. Если плохое состояние возвращается и держится больше двух недель, обратитесь к врачу или психологу и покажите им ваши записи.",
+      "en": "A decline noticed early is easier to stop. If a low state comes back and lasts more than two weeks, see a doctor or psychologist and show them your notes.",
       "es": "Un empeoramiento que se nota pronto es más fácil de frenar. Si el malestar vuelve y dura más de dos semanas, acude a un médico o psicólogo y enséñale tus registros."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Порядок модулей (мысли, активность, люди) соответствует опубликованным руководствам по когнитивно-поведенческой терапии депрессивных состояний, в том числе руководству Muñoz и соавторов. Тексты курса написаны заново. Такие руководства рассчитаны на работу со специалистом, поэтому курс их не заменяет. Для профилактики возврата депрессивного состояния у людей с повторяющимися эпизодами в исследованиях подтверждена польза программы, основанной на осознанности и когнитивной терапии (MBCT), которую проводит специалист. Этот курс такой программой не является. Заметить ранние признаки и иметь план действий рекомендуют руководства.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. The order of the modules (thoughts, activity, people) follows published guidelines for cognitive behavioral therapy for depression, including the manual by Muñoz and colleagues. The course texts were written from scratch. Manuals like this are meant to be used with a professional, so the course does not replace them. For preventing relapse in people with recurring episodes of depression, studies have confirmed the benefit of a program based on mindfulness and cognitive therapy (MBCT) led by a professional. This course is not such a program. Guidelines recommend noticing early signs and having an action plan.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. El orden de los módulos (pensamientos, actividad, personas) corresponde a manuales publicados de terapia cognitivo-conductual de los estados depresivos, entre ellos el manual de Muñoz y colaboradores. Los textos del curso están escritos desde cero. Estos manuales están pensados para trabajar con un profesional, por eso el curso no los sustituye. Para prevenir la recaída del estado depresivo en personas con episodios repetidos, los estudios han confirmado el beneficio de un programa basado en la atención plena y la terapia cognitiva (MBCT), que dirige un profesional. Este curso no es un programa así. Las guías recomiendan notar las señales tempranas y tener un plan de acción."
    },
    "basis_refs": [
@@ -2654,10 +3077,12 @@
    "group": "family",
    "title": {
     "ru": "Помощь близкому в депрессивном состоянии",
+    "en": "Helping a loved one through low mood",
     "es": "Ayudar a un ser querido en un estado depresivo"
    },
    "card": {
     "ru": "Для тех, кто рядом с человеком, которому тяжело. Что обычно помогает, что нет и когда стоит позвать врача.",
+    "en": "For people close to someone who is struggling. What usually helps, what doesn’t, and when to call a doctor.",
     "es": "Para quienes están cerca de una persona que lo está pasando mal. Qué suele ayudar, qué no y cuándo conviene llamar al médico."
    },
    "minutes": 3,
@@ -2665,11 +3090,13 @@
    "task": {
     "title": {
      "ru": "Что я могу",
+     "en": "What I can do",
      "es": "Qué puedo hacer"
     },
     "card_type": "helper_plan",
     "intro": {
      "ru": "Отметьте один небольшой способ поддержать близкого и один способ позаботиться о себе.",
+     "en": "Mark one small way to support your loved one and one way to take care of yourself.",
      "es": "Anota una pequeña forma de apoyar a la otra persona y una forma de cuidarte a ti."
     },
     "fields": [
@@ -2677,11 +3104,13 @@
       "id": "help",
       "label": {
        "ru": "Что я могу сделать для близкого",
+       "en": "What I can do for my loved one",
        "es": "Qué puedo hacer por la persona cercana"
       },
       "type": "text",
       "hint": {
        "ru": "Побыть рядом, помочь с едой или записью к врачу",
+       "en": "Be nearby, help with meals or booking a doctor’s appointment",
        "es": "Estar a su lado, ayudar con la comida o con pedir cita con el médico"
       }
      },
@@ -2689,11 +3118,13 @@
       "id": "self",
       "label": {
        "ru": "Что я сделаю для себя",
+       "en": "What I’ll do for myself",
        "es": "Qué haré por mí"
       },
       "type": "text",
       "hint": {
        "ru": "Отдых, сон, разговор с кем-то",
+       "en": "Rest, sleep, talking to someone",
        "es": "Descanso, sueño, hablar con alguien"
       }
      }
@@ -2704,10 +3135,12 @@
      "id": "m1",
      "title": {
       "ru": "Не врач и не ответственность",
+      "en": "Not a doctor, and not responsible for everything",
       "es": "Ni médico ni responsable"
      },
      "body": {
       "ru": "Вы не врач и не отвечаете за результат. Можно мягко предложить обратиться к специалисту и помочь записаться, если человеку трудно.",
+      "en": "You’re not a doctor and you’re not responsible for the outcome. You can gently suggest seeing a professional and help book an appointment if it’s hard for the person.",
       "es": "No eres médico y no respondes del resultado. Puedes sugerir con suavidad que acuda a un profesional y ayudarle a pedir cita si le cuesta."
      }
     },
@@ -2715,10 +3148,12 @@
      "id": "m2",
      "title": {
       "ru": "Если человек говорит, что не хочет жить",
+      "en": "If the person says they don’t want to live",
       "es": "Si la persona dice que no quiere vivir"
      },
      "body": {
       "ru": "Не оставляйте его одного. Позвоните в экстренную службу. Кнопка «Срочная помощь» есть на каждом экране.",
+      "en": "Don’t leave them alone. Call emergency services. The “Urgent help” button is on every screen.",
       "es": "No la dejes sola. Llama al servicio de emergencias. El botón «Ayuda urgente» está en cada pantalla."
      }
     }
@@ -2732,10 +3167,12 @@
    "group": "family",
    "title": {
     "ru": "Как поддержать и не выгореть",
+    "en": "How to support without burning out",
     "es": "Cómo apoyar sin agotarte"
    },
    "card": {
     "ru": "Хочется помочь, и хочется, чтобы стало лучше быстро. Это нормально и утомляет. Несколько слов о том, как остаться рядом и не потерять себя.",
+    "en": "You want to help, and you want things to get better fast. That’s normal, and it’s exhausting. A few words on how to stay close without losing yourself.",
     "es": "Quieres ayudar, y quieres que mejore rápido. Es normal y cansa. Unas palabras sobre cómo seguir a su lado sin perderte a ti."
    },
    "minutes": 4,
@@ -2743,11 +3180,13 @@
    "task": {
     "title": {
      "ru": "Моя опора",
+     "en": "My support",
      "es": "Mi apoyo"
     },
     "card_type": "supporter_plan",
     "intro": {
      "ru": "Два коротких ответа.",
+     "en": "Two short answers.",
      "es": "Dos respuestas cortas."
     },
     "fields": [
@@ -2755,6 +3194,7 @@
       "id": "rest",
       "label": {
        "ru": "Когда у меня есть время только для себя",
+       "en": "When I have time just for myself",
        "es": "Cuando tengo tiempo solo para mí"
       },
       "type": "text"
@@ -2763,6 +3203,7 @@
       "id": "who",
       "label": {
        "ru": "С кем я могу поговорить о том, как мне самому(ой)",
+       "en": "Who I can talk to about how I’m doing",
        "es": "Con quién puedo hablar de cómo estoy yo"
       },
       "type": "text"
@@ -2774,10 +3215,12 @@
      "id": "m1",
      "title": {
       "ru": "Что обычно помогает",
+      "en": "What usually helps",
       "es": "Qué suele ayudar"
      },
      "body": {
       "ru": "Быть рядом, слушать без советов, спросить, что сейчас было бы полезно, предложить небольшую помощь: поесть вместе, прогуляться, съездить к врачу.",
+      "en": "Being there, listening without giving advice, asking what would be useful right now, offering small help: eating together, going for a walk, going to the doctor.",
       "es": "Estar a su lado, escuchar sin dar consejos, preguntar qué sería útil ahora, ofrecer una pequeña ayuda: comer juntos, dar un paseo, acompañar al médico."
      }
     },
@@ -2785,10 +3228,12 @@
      "id": "m2",
      "title": {
       "ru": "Что обычно не помогает",
+      "en": "What usually doesn’t help",
       "es": "Qué suele no ayudar"
      },
      "body": {
       "ru": "Фразы вроде «соберись» или «у тебя же всё хорошо». Они звучат как упрёк, даже когда не задумывались так.",
+      "en": "Phrases like “pull yourself together” or “but everything’s fine for you”. They sound like blame, even when that isn’t what was meant.",
       "es": "Frases como «anímate» o «si tienes de todo». Suenan a reproche, aunque no se dijeran con esa intención."
      }
     }
@@ -2802,10 +3247,12 @@
    "group": "extra",
    "title": {
     "ru": "Расслабление зажимов",
+    "en": "Relaxing the Clamps",
     "es": "El hilo de la respiración"
    },
    "card": {
     "ru": "Длинная практика расслабления тела. Подходит к неделе про приятные дела.",
+    "en": "A long practice for relaxing the body. It fits the week about pleasant activities.",
     "es": "Una práctica larga de relajación del cuerpo. Encaja con la semana de las actividades agradables."
    },
    "minutes": 16,
@@ -2813,11 +3260,13 @@
    "task": {
     "title": {
      "ru": "Как я сейчас",
+     "en": "How I am now",
      "es": "Cómo estoy ahora"
     },
     "card_type": "extra_e_relax",
     "intro": {
      "ru": "Если хотите, отметьте, как вы себя чувствуете после записи.",
+     "en": "If you like, note how you feel after the recording.",
      "es": "Si quieres, anota cómo te sientes después de la grabación."
     },
     "fields": [
@@ -2825,12 +3274,14 @@
       "id": "mood",
       "label": {
        "ru": "Самочувствие сейчас, 0-10",
+       "en": "How I feel now, 0-10",
        "es": "Bienestar ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Самочувствие (курс «Опора»)",
+        "ru": "Самочувствие (курс «Меланхолия»)",
+        "en": "How I feel (“Melancholia” course)",
         "es": "Bienestar (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2843,10 +3294,12 @@
      "id": "m1",
      "title": {
       "ru": "Как пользоваться",
+      "en": "How to use this",
       "es": "Cómo usarla"
      },
      "body": {
       "ru": "Это отдельная запись. Её можно слушать в любое время, не по порядку. Она не заменяет помощь специалиста.",
+      "en": "This is a standalone recording. You can listen to it any time, in any order. It does not replace help from a professional.",
       "es": "Es una grabación independiente. Puedes escucharla en cualquier momento, sin orden. No sustituye la ayuda de un profesional."
      }
     }
@@ -2859,10 +3312,12 @@
    "group": "extra",
    "title": {
     "ru": "Дыхание",
+    "en": "Breath",
     "es": "Respiración"
    },
    "card": {
     "ru": "Дыхательная практика на несколько минут.",
+    "en": "A breathing practice of a few minutes.",
     "es": "Una práctica de respiración de unos minutos."
    },
    "minutes": 9,
@@ -2870,11 +3325,13 @@
    "task": {
     "title": {
      "ru": "Как я сейчас",
+     "en": "How I am now",
      "es": "Cómo estoy ahora"
     },
     "card_type": "extra_e_breath",
     "intro": {
      "ru": "Если хотите, отметьте, как вы себя чувствуете после записи.",
+     "en": "If you like, note how you feel after the recording.",
      "es": "Si quieres, anota cómo te sientes después de la grabación."
     },
     "fields": [
@@ -2882,12 +3339,14 @@
       "id": "mood",
       "label": {
        "ru": "Самочувствие сейчас, 0-10",
+       "en": "How I feel now, 0-10",
        "es": "Bienestar ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Самочувствие (курс «Опора»)",
+        "ru": "Самочувствие (курс «Меланхолия»)",
+        "en": "How I feel (“Melancholia” course)",
         "es": "Bienestar (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2900,10 +3359,12 @@
      "id": "m1",
      "title": {
       "ru": "Как пользоваться",
+      "en": "How to use this",
       "es": "Cómo usarla"
      },
      "body": {
       "ru": "Это отдельная запись. Её можно слушать в любое время, не по порядку. Она не заменяет помощь специалиста.",
+      "en": "This is a standalone recording. You can listen to it any time, in any order. It does not replace help from a professional.",
       "es": "Es una grabación independiente. Puedes escucharla en cualquier momento, sin orden. No sustituye la ayuda de un profesional."
      }
     }
@@ -2916,10 +3377,12 @@
    "group": "extra",
    "title": {
     "ru": "Небольшое движение",
+    "en": "A little movement",
     "es": "Un poco de movimiento"
    },
    "card": {
     "ru": "Небольшая нагрузка, которая по силам сегодня: прогулка, лестница, растяжка.",
+    "en": "A light activity that’s within reach today: a walk, stairs, stretching.",
     "es": "Una pequeña carga que puedas hoy: un paseo, unas escaleras, estiramientos."
    },
    "minutes": 3,
@@ -2927,11 +3390,13 @@
    "task": {
     "title": {
      "ru": "Как я сейчас",
+     "en": "How I am now",
      "es": "Cómo estoy ahora"
     },
     "card_type": "extra_e_move",
     "intro": {
      "ru": "Если хотите, отметьте, как вы себя чувствуете после записи.",
+     "en": "If you like, note how you feel after the recording.",
      "es": "Si quieres, anota cómo te sientes después de la grabación."
     },
     "fields": [
@@ -2939,12 +3404,14 @@
       "id": "mood",
       "label": {
        "ru": "Самочувствие сейчас, 0-10",
+       "en": "How I feel now, 0-10",
        "es": "Bienestar ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Самочувствие (курс «Опора»)",
+        "ru": "Самочувствие (курс «Меланхолия»)",
+        "en": "How I feel (“Melancholia” course)",
         "es": "Bienestar (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -2957,10 +3424,12 @@
      "id": "m1",
      "title": {
       "ru": "Как пользоваться",
+      "en": "How to use this",
       "es": "Cómo usarla"
      },
      "body": {
       "ru": "Это отдельная запись. Её можно слушать в любое время, не по порядку. Она не заменяет помощь специалиста.",
+      "en": "This is a standalone recording. You can listen to it any time, in any order. It does not replace help from a professional.",
       "es": "Es una grabación independiente. Puedes escucharla en cualquier momento, sin orden. No sustituye la ayuda de un profesional."
      }
     }
@@ -2968,6 +3437,7 @@
    "always_available": true,
    "basis": {
     "ru": "Это приём из подходов, которые используют специалисты. В курсе он закрепляет навык и не заменяет работу с врачом или психологом. Крупный обзор исследований (Noetel и соавторы, 2024) показал, что физическая активность в среднем снижает выраженность депрессивных симптомов, однако авторы оценили уверенность в выводах как невысокую. Если у вас есть заболевания или трудно двигаться, обсудите посильную нагрузку с врачом.",
+    "en": "This technique comes from approaches that professionals use. In the course it helps you practice a skill and does not replace working with a doctor or psychologist. A large review of studies (Noetel and colleagues, 2024) found that physical activity, on average, reduces the severity of depressive symptoms, although the authors rated their confidence in the findings as low. If you have a health condition or find it hard to move, talk to your doctor about what level of activity is manageable.",
     "es": "Es un recurso de los enfoques que usan los profesionales. En el curso sirve para afianzar la habilidad y no sustituye el trabajo con un médico o psicólogo. Una gran revisión de estudios (Noetel y colaboradores, 2024) mostró que la actividad física reduce en promedio la intensidad de los síntomas depresivos, aunque sus autores valoraron la confianza en las conclusiones como no muy alta. Si tienes alguna enfermedad o te cuesta moverte, comenta con el médico la carga que puedes asumir."
    },
    "basis_refs": [
@@ -2981,10 +3451,12 @@
    "group": "extra",
    "title": {
     "ru": "Рекомендации: физическая сфера",
+    "en": "Recommendations: the physical side",
     "es": "Recomendaciones: aspectos físicos"
    },
    "card": {
     "ru": "Дополнение к неделям про дела и режим дня.",
+    "en": "A complement to the weeks about activities and daily routine.",
     "es": "Complemento de las semanas sobre actividades y rutina diaria."
    },
    "minutes": 6,
@@ -2992,11 +3464,13 @@
    "task": {
     "title": {
      "ru": "Как я сейчас",
+     "en": "How I am now",
      "es": "Cómo estoy ahora"
     },
     "card_type": "extra_e_phys",
     "intro": {
      "ru": "Если хотите, отметьте, как вы себя чувствуете после записи.",
+     "en": "If you like, note how you feel after the recording.",
      "es": "Si quieres, anota cómo te sientes después de la grabación."
     },
     "fields": [
@@ -3004,12 +3478,14 @@
       "id": "mood",
       "label": {
        "ru": "Самочувствие сейчас, 0-10",
+       "en": "How I feel now, 0-10",
        "es": "Bienestar ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Самочувствие (курс «Опора»)",
+        "ru": "Самочувствие (курс «Меланхолия»)",
+        "en": "How I feel (“Melancholia” course)",
         "es": "Bienestar (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -3022,10 +3498,12 @@
      "id": "m1",
      "title": {
       "ru": "Как пользоваться",
+      "en": "How to use this",
       "es": "Cómo usarla"
      },
      "body": {
       "ru": "Это отдельная запись. Её можно слушать в любое время, не по порядку. Она не заменяет помощь специалиста.",
+      "en": "This is a standalone recording. You can listen to it any time, in any order. It does not replace help from a professional.",
       "es": "Es una grabación independiente. Puedes escucharla en cualquier momento, sin orden. No sustituye la ayuda de un profesional."
      }
     }
@@ -3038,10 +3516,12 @@
    "group": "extra",
    "title": {
     "ru": "Рекомендации: психологическая сфера",
+    "en": "Recommendations: the psychological side",
     "es": "Recomendaciones: aspectos psicológicos"
    },
    "card": {
     "ru": "Дополнение к неделям про мысли и решение проблем.",
+    "en": "A complement to the weeks about thoughts and problem solving.",
     "es": "Complemento de las semanas sobre pensamientos y resolución de problemas."
    },
    "minutes": 7,
@@ -3049,11 +3529,13 @@
    "task": {
     "title": {
      "ru": "Как я сейчас",
+     "en": "How I am now",
      "es": "Cómo estoy ahora"
     },
     "card_type": "extra_e_psy",
     "intro": {
      "ru": "Если хотите, отметьте, как вы себя чувствуете после записи.",
+     "en": "If you like, note how you feel after the recording.",
      "es": "Si quieres, anota cómo te sientes después de la grabación."
     },
     "fields": [
@@ -3061,12 +3543,14 @@
       "id": "mood",
       "label": {
        "ru": "Самочувствие сейчас, 0-10",
+       "en": "How I feel now, 0-10",
        "es": "Bienestar ahora, 0-10"
       },
       "type": "scale",
       "record": {
        "name": {
-        "ru": "Самочувствие (курс «Опора»)",
+        "ru": "Самочувствие (курс «Меланхолия»)",
+        "en": "How I feel (“Melancholia” course)",
         "es": "Bienestar (curso «Melancolía»)"
        },
        "kind": "positive"
@@ -3079,10 +3563,12 @@
      "id": "m1",
      "title": {
       "ru": "Как пользоваться",
+      "en": "How to use this",
       "es": "Cómo usarla"
      },
      "body": {
       "ru": "Это отдельная запись. Её можно слушать в любое время, не по порядку. Она не заменяет помощь специалиста.",
+      "en": "This is a standalone recording. You can listen to it any time, in any order. It does not replace help from a professional.",
       "es": "Es una grabación independiente. Puedes escucharla en cualquier momento, sin orden. No sustituye la ayuda de un profesional."
      }
     }
@@ -3096,31 +3582,37 @@
    "id": "hard",
    "title": {
     "ru": "Сейчас очень тяжело",
+    "en": "It is very hard right now",
     "es": "Ahora es muy difícil"
    },
    "subtitle": {
     "ru": "Когда накрывает и трудно что-либо делать",
+    "en": "For when it all feels like too much and it’s hard to do anything",
     "es": "Cuando te desborda y cuesta hacer algo"
    },
    "pages": [
     {
      "title": {
       "ru": "Остановиться",
+      "en": "Pause",
       "es": "Detente"
      },
      "body": {
       "ru": "Поставьте ступни на пол. Сделайте выдох чуть длиннее вдоха. Состояние может быть очень сильным, но оно меняется со временем. Ничего не нужно решать прямо сейчас.",
+      "en": "Put your feet flat on the floor. Make your exhale a little longer than your inhale. The feeling can be very strong, but it changes with time. You don’t need to decide anything right now.",
       "es": "Apoya los pies en el suelo. Haz una exhalación un poco más larga que la inhalación. El estado puede ser muy intenso, pero cambia con el tiempo. No hace falta resolver nada ahora mismo."
      },
      "scale": {
       "id": "before",
       "label": {
        "ru": "Насколько тяжело сейчас, 0-10",
+       "en": "How hard it is right now, 0-10",
        "es": "Qué difícil es ahora, 0-10"
       },
       "record": {
        "name": {
-        "ru": "Тяжесть состояния (курс «Опора»)",
+        "ru": "Тяжесть состояния (курс «Меланхолия»)",
+        "en": "How hard it feels (“Melancholia” course)",
         "es": "Dificultad del estado (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -3130,10 +3622,12 @@
     {
      "title": {
       "ru": "Десять длинных выдохов",
+      "en": "Ten long exhales",
       "es": "Diez exhalaciones largas"
      },
      "body": {
       "ru": "Вдох короче, выдох длиннее. Следуйте за кругом. Десять дыханий занимают меньше двух минут.",
+      "en": "A shorter inhale, a longer exhale. Follow the circle. Ten breaths take less than two minutes.",
       "es": "Inhalación más corta, exhalación más larga. Sigue el círculo. Diez respiraciones llevan menos de dos minutos."
      },
      "breath": {
@@ -3145,31 +3639,37 @@
     {
      "title": {
       "ru": "Одно простое действие",
+      "en": "One simple action",
       "es": "Una acción sencilla"
      },
      "body": {
       "ru": "Выберите одно: выпить воды, умыться прохладной водой, выйти на воздух, написать близкому: «Мне сейчас тяжело».",
+      "en": "Choose one thing: drink some water, wash your face with cool water, step outside for air, or text someone close: “I’m struggling right now”.",
       "es": "Elige una cosa: beber agua, lavarte la cara con agua fresca, salir a tomar el aire, escribir a alguien cercano: «Ahora lo estoy pasando mal»."
      }
     },
     {
      "title": {
       "ru": "Как вы сейчас?",
+      "en": "How are you now?",
       "es": "¿Cómo estás ahora?"
      },
      "body": {
       "ru": "Если стало немного легче, это хорошо. Если нет, это тоже бывает. Если появились мысли причинить себе вред или не хочется жить, не оставайтесь одни: позвоните в экстренную службу или на линию поддержки, или скажите близкому человеку.",
+      "en": "If it got a little easier, that’s good. If not, that happens too. If you have thoughts of harming yourself or of not wanting to live, don’t stay alone: call emergency services or a crisis line, or tell someone close to you.",
       "es": "Si has mejorado un poco, está bien. Si no, también ocurre. Si han aparecido pensamientos de hacerte daño o de que no quieres vivir, no te quedes a solas: llama al servicio de emergencias o a una línea de ayuda, o díselo a una persona cercana."
      },
      "scale": {
       "id": "after",
       "label": {
        "ru": "Насколько тяжело теперь, 0-10",
+       "en": "How hard it is now, 0-10",
        "es": "Qué difícil es ahora, 0-10"
       },
       "record": {
        "name": {
-        "ru": "Тяжесть состояния (курс «Опора»)",
+        "ru": "Тяжесть состояния (курс «Меланхолия»)",
+        "en": "How hard it feels (“Melancholia” course)",
         "es": "Dificultad del estado (curso «Melancolía»)"
        },
        "kind": "negative"
@@ -3179,6 +3679,7 @@
       {
        "label": {
         "ru": "Стало легче",
+        "en": "It got easier",
         "es": "Estoy mejor"
        },
        "action": "close"
@@ -3194,10 +3695,12 @@
    "icon": "route",
    "title": {
     "ru": "Что это за курс и чем он не является",
+    "en": "What this course is and what it isn’t",
     "es": "Qué es este curso y qué no es"
    },
    "body": {
     "ru": "Это курс самопомощи по принципам когнитивно-поведенческой терапии и поведенческой активации. Он не лечит, не ставит диагноз и не заменяет врача или психолога. Лучше проходить его параллельно с помощью специалиста. Если вы принимаете лекарства, решения о них принимает только врач.",
+    "en": "This is a self-help course based on the principles of cognitive behavioral therapy and behavioral activation. It does not treat, diagnose or replace a doctor or psychologist. It works best alongside professional help. If you take medication, only your doctor makes decisions about it.",
     "es": "Es un curso de autoayuda basado en los principios de la terapia cognitivo-conductual y la activación conductual. No trata, no diagnostica y no sustituye al médico ni al psicólogo. Es mejor hacerlo junto con la ayuda de un profesional. Si tomas medicación, las decisiones sobre ella las toma solo el médico."
    }
   },
@@ -3205,10 +3708,12 @@
    "icon": "pace",
    "title": {
     "ru": "Как устроены двенадцать недель",
+    "en": "How the twelve weeks work",
     "es": "Cómo se organizan las doce semanas"
    },
    "body": {
     "ru": "Три модуля по четыре недели: «Мысли», «Активность», «Люди». Каждая неделя: короткая запись, пояснения и личный проект: небольшое дело для себя. Каждому шагу рекомендуем посвятить около недели. Не спешите и не давите на себя: когда торопишься, может стать хуже. Лучше повторить шаг или пройти его ещё несколько раз. Здесь нет серий и «провалов», пропуск это просто пауза. К любой неделе можно вернуться.",
+    "en": "Three modules of four weeks each: “Thoughts”, “Activity”, “People”. Each week has a short recording, explanations and a personal project: a small thing to do for yourself. We suggest spending about a week on each step. Don’t rush or push yourself: hurrying can make things worse. It’s better to repeat a step or go through it a few more times. There are no streaks or “failures” here; a missed day is just a pause. You can return to any week.",
     "es": "Tres módulos de cuatro semanas: «Pensamientos», «Actividad», «Personas». Cada semana: una grabación corta, explicaciones y un proyecto personal: una pequeña tarea para ti. Te recomendamos dedicar a cada paso alrededor de una semana. No tengas prisa ni te presiones: cuando se va deprisa, puede empeorar. Es mejor repetir el paso o hacerlo varias veces más. Aquí no hay rachas ni «fracasos», saltarse un día es solo una pausa. Puedes volver a cualquier semana."
    }
   },
@@ -3216,10 +3721,12 @@
    "icon": "route",
    "title": {
     "ru": "Одна мысль на каждый день",
+    "en": "One thought a day",
     "es": "Un pensamiento cada día"
    },
    "body": {
     "ru": "Главный навык курса тренируется каждый день. Один раз в день запишите в «Путь» вредную мысль: что произошло, о чём вы подумали, что почувствовали и что сделали (в когнитивной терапии, начиная с работ А. Бека, такую запись ведут по схеме «ситуация, мысль, эмоция, реакция», по-русски СМЭР). Затем проработайте её в разделе «Проработать иррациональное»: найдите ловушку мышления и подберите мысль, которая точнее и полезнее. Достаточно одной мысли в день. Так навык закрепляется, а не остаётся знанием.",
+    "en": "The main skill in this course is practiced every day. Once a day, write one unhelpful thought in the Path: what happened, what you thought, what you felt and what you did (in cognitive therapy, following A. Beck’s work, this kind of record follows the pattern “situation, thought, emotion, reaction”). Then work through it in the “Work through the irrational” section: find the thinking trap and choose a thought that is more accurate and more useful. One thought a day is enough. That’s how the skill sticks instead of staying as knowledge.",
     "es": "La habilidad principal del curso se entrena cada día. Una vez al día anota en el «Camino» un pensamiento dañino: qué pasó, qué pensaste, qué sentiste y qué hiciste (en la terapia cognitiva, desde los trabajos de A. Beck, este registro sigue el esquema «situación, pensamiento, emoción, reacción»). Después trabájalo en la sección «Trabajar lo irracional»: encuentra la trampa de pensamiento y elige un pensamiento más exacto y útil. Basta con un pensamiento al día. Así la habilidad se afianza en lugar de quedarse en conocimiento."
    }
   },
@@ -3227,10 +3734,12 @@
    "icon": "route",
    "title": {
     "ru": "Желания и эмоции",
+    "en": "Wishes and emotions",
     "es": "Deseos y emociones"
    },
    "body": {
     "ru": "При депрессивном состоянии часто пропадают желания: ничего не хочется, и это тоже часть состояния. Поэтому вместе с мыслями мы тренируем и желания: раз в день запишите в разделе «Желания» одно, даже самое простое, например выпить чай не спеша. Эту неделю можно сделать главным инструментом: иррациональные мысли, «Желания» или работа со своими эмоциями. Выберите то, что откликается, и не берите всё сразу.",
+    "en": "When mood is low, wishes often fade: nothing feels wanted, and that is part of it too. So alongside thoughts, we practice wishes as well: once a day, write one in the “Desires” section, even the simplest, like drinking a cup of tea slowly. You can make this week’s main tool one of these: irrational thoughts, “Desires”, or working with your emotions. Choose the one that speaks to you, and don’t take on everything at once.",
     "es": "En un estado depresivo los deseos suelen apagarse: no apetece nada, y eso también es parte del estado. Por eso, junto con los pensamientos, entrenamos también los deseos: una vez al día anota en la sección «Deseos» uno, aunque sea el más sencillo, por ejemplo tomar un té sin prisa. Puedes hacer de esta semana tu herramienta principal: los pensamientos irracionales, los «Deseos» o el trabajo con tus emociones. Elige lo que te hable y no lo cojas todo a la vez."
    }
   },
@@ -3238,10 +3747,12 @@
    "icon": "help",
    "title": {
     "ru": "Если станет хуже",
+    "en": "If things get worse",
     "es": "Si empeoras"
    },
    "body": {
     "ru": "Откройте «План на трудные дни» и заполните его в первые дни. Инструмент «Сейчас очень тяжело» всегда под рукой. Если появились мысли причинить себе вред или не хочется жить, позвоните в экстренную службу или на линию поддержки. Кнопка «Срочная помощь» есть на каждом экране.",
+    "en": "Open “A plan for difficult days” and fill it in during the first few days. The “It is very hard right now” tool is always at hand. If you have thoughts of harming yourself or of not wanting to live, call emergency services or a crisis line. The “Urgent help” button is on every screen.",
     "es": "Abre el «Plan para los días difíciles» y rellénalo en los primeros días. La herramienta «Ahora es muy difícil» siempre está a mano. Si han aparecido pensamientos de hacerte daño o de que no quieres vivir, llama al servicio de emergencias o a una línea de ayuda. El botón «Ayuda urgente» está en cada pantalla."
    }
   },
@@ -3249,10 +3760,12 @@
    "icon": "route",
    "title": {
     "ru": "Научная основа",
+    "en": "Scientific basis",
     "es": "Base científica"
    },
    "body": {
     "ru": "У каждой недели есть значок «Научная основа и источники»: там описано, на чём построен приём, и есть ссылки на клинические руководства и исследования. Важно знать: доказательства получены при работе со специалистом, а сам курс как приложение в исследованиях не проверялся.",
+    "en": "Every week has a “Scientific basis and sources” icon: it explains what the technique is built on and links to clinical guidelines and studies. It’s important to know that the evidence comes from work with professionals, and the course itself, as an app, has not been tested in research.",
     "es": "Cada semana tiene un icono «Base científica y fuentes»: describe en qué se apoya el recurso y enlaza con guías clínicas e investigaciones. Es importante saber que la evidencia se obtuvo trabajando con un profesional, y que el curso, como aplicación, no se ha evaluado en investigaciones."
    }
   }
@@ -3266,10 +3779,12 @@
    "icon": "spa",
    "title": {
     "ru": "Что это",
+    "en": "What it is",
     "es": "Qué es"
    },
    "body": {
     "ru": "Курс самопомощи по принципам когнитивно-поведенческой терапии и поведенческой активации. Он помогает закреплять навыки в обычной жизни, дополняет помощь специалиста и не заменяет её.",
+    "en": "A self-help course based on cognitive behavioral therapy and behavioral activation. It helps you practice skills in everyday life, complements help from a professional and does not replace it.",
     "es": "Un curso de autoayuda basado en los principios de la terapia cognitivo-conductual y la activación conductual. Te ayuda a afianzar las habilidades en la vida diaria, complementa la ayuda profesional y no la sustituye."
    }
   },
@@ -3277,6 +3792,7 @@
    "icon": "layers",
    "title": {
     "ru": "Три модуля по четыре недели",
+    "en": "Three modules of four weeks",
     "es": "Tres módulos de cuatro semanas"
    },
    "body": "",
@@ -3284,30 +3800,36 @@
     {
      "title": {
       "ru": "Мысли.",
+      "en": "Thoughts.",
       "es": "Pensamientos."
      },
      "body": {
       "ru": "Замечать вредные мысли и отвечать им.",
+      "en": "Notice unhelpful thoughts and answer them.",
       "es": "Notar los pensamientos dañinos y responderles."
      }
     },
     {
      "title": {
       "ru": "Активность.",
+      "en": "Activity.",
       "es": "Actividad."
      },
      "body": {
       "ru": "Приятные дела, желания и небольшие цели.",
+      "en": "Pleasant activities, wishes and small goals.",
       "es": "Actividades agradables, deseos y pequeñas metas."
      }
     },
     {
      "title": {
       "ru": "Люди.",
+      "en": "People.",
       "es": "Personas."
      },
      "body": {
       "ru": "Отношения, общение, ясные просьбы и границы.",
+      "en": "Relationships, communication, clear requests and boundaries.",
       "es": "Relaciones, comunicación, peticiones claras y límites."
      }
     }
@@ -3317,6 +3839,7 @@
    "icon": "time",
    "title": {
     "ru": "Как идти",
+    "en": "How to go through it",
     "es": "Cómo avanzar"
    },
    "tone": "plain",
@@ -3326,50 +3849,60 @@
     {
      "title": {
       "ru": "Неделя на шаг.",
+      "en": "A week per step.",
       "es": "Una semana por paso."
      },
      "body": {
       "ru": "Не спешите и не давите на себя: когда торопишься, может стать хуже. Шаг можно повторять.",
+      "en": "Don’t rush or push yourself: hurrying can make things worse. You can repeat a step.",
       "es": "No tengas prisa ni te presiones: cuando se va deprisa, puede empeorar. El paso se puede repetir."
      }
     },
     {
      "title": {
       "ru": "Один главный инструмент.",
+      "en": "One main tool.",
       "es": "Una herramienta principal."
      },
      "body": {
       "ru": "На неделю выберите: иррациональные мысли, «Желания» или работу с эмоциями.",
+      "en": "Each week, choose one: irrational thoughts, “Desires”, or working with emotions.",
       "es": "Para la semana elige: los pensamientos irracionales, los «Deseos» o el trabajo con las emociones."
      }
     },
     {
      "title": {
       "ru": "Каждый день.",
+      "en": "Every day.",
       "es": "Cada día."
      },
      "body": {
       "ru": "Запись в «Путь», проработка и одно желание. Достаточно одного шага.",
+      "en": "A Path entry, working it through and one wish. One step is enough.",
       "es": "Un registro en el «Camino», trabajarlo y un deseo. Basta con un paso."
      }
     },
     {
      "title": {
       "ru": "Следующий шаг",
+      "en": "The next step",
       "es": "El siguiente paso"
      },
      "body": {
       "ru": "открывается на следующий день после завершения предыдущего, но это не повод спешить.",
+      "en": "opens the day after you finish the previous one, but that is no reason to hurry.",
       "es": "se abre al día siguiente de completar el anterior, pero eso no es motivo para correr."
      }
     },
     {
      "title": {
       "ru": "Без серий.",
+      "en": "No streaks.",
       "es": "Sin rachas."
      },
      "body": {
       "ru": "Пропуск это просто пауза. «Опора на трудные дни» и «Для близких» открыты всегда.",
+      "en": "A missed day is just a pause. “Support for difficult days” and “For loved ones” are always open.",
       "es": "Saltarse un día es solo una pausa. «Apoyo para los días difíciles» y «Para los cercanos» están siempre abiertos."
      }
     }
@@ -3379,11 +3912,13 @@
    "icon": "warn",
    "title": {
     "ru": "Важно",
+    "en": "Important",
     "es": "Importante"
    },
    "tone": "warn",
    "body": {
     "ru": "Курс не лечит, не ставит диагноз и не заменяет врача или психолога. Если вы принимаете лекарства, решения о них принимает только врач. Если сниженное настроение держится больше двух недель, обратитесь к врачу.",
+    "en": "The course does not treat, diagnose or replace a doctor or psychologist. If you take medication, only your doctor makes decisions about it. If low mood lasts more than two weeks, see a doctor.",
     "es": "El curso no trata, no diagnostica y no sustituye al médico ni al psicólogo. Si tomas medicación, las decisiones sobre ella las toma solo el médico. Si el ánimo bajo dura más de dos semanas, acude al médico."
    }
   }
@@ -3394,10 +3929,12 @@
    "id": "thoughts",
    "title": {
     "ru": "Мысли",
+    "en": "Thoughts",
     "es": "Pensamientos"
    },
    "subtitle": {
     "ru": "Замечать вредные мысли и отвечать им.",
+    "en": "Notice unhelpful thoughts and answer them.",
     "es": "Notar los pensamientos dañinos y responderles."
    },
    "steps": [
@@ -3411,10 +3948,12 @@
    "id": "activity",
    "title": {
     "ru": "Активность",
+    "en": "Activity",
     "es": "Actividad"
    },
    "subtitle": {
     "ru": "Приятные дела, желания и небольшие цели.",
+    "en": "Pleasant activities, wishes and small goals.",
     "es": "Actividades agradables, deseos y pequeñas metas."
    },
    "steps": [
@@ -3428,10 +3967,12 @@
    "id": "people",
    "title": {
     "ru": "Люди",
+    "en": "People",
     "es": "Personas"
    },
    "subtitle": {
     "ru": "Отношения, общение, ясные просьбы и границы.",
+    "en": "Relationships, communication, clear requests and boundaries.",
     "es": "Relaciones, comunicación, peticiones claras y límites."
    },
    "steps": [

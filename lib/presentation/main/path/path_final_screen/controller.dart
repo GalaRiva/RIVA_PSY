@@ -7,7 +7,6 @@ import 'package:get/get.dart' hide Trans;
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:record/record.dart';
 
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/models/day_event_model.dart';
 import '../../../../core/utils/color_constant.dart';
@@ -63,17 +62,6 @@ class K39Controller extends GetxController {
     }
   }
   final record = AudioRecorder();
-  void initRecorder() async {
-    try {
-
-      await Permission.microphone.request();
-      await Permission.storage.request();
-      await Permission.manageExternalStorage.request();
-    } catch (_) {
-
-    }
-  }
-
   @override
   void dispose() async {
     // TODO: implement dispose

@@ -7,7 +7,12 @@ import '../../../theme/app_icons.dart';
 class DropTextWidget extends StatefulWidget {
   final DropTextModel model;
 
-  const DropTextWidget({Key? key, required this.model}) : super(key: key);
+  // Opened from a "Privacy Policy" / "Terms of Use" link on a purchase screen.
+  final bool initiallyExpanded;
+
+  const DropTextWidget(
+      {Key? key, required this.model, this.initiallyExpanded = false})
+      : super(key: key);
 
   @override
   State<DropTextWidget> createState() => _DropTextWidgetState();
@@ -39,6 +44,11 @@ class _DropTextWidgetState extends State<DropTextWidget>
       parent: slideController,
       curve: Curves.linear,
     ));
+    if (widget.initiallyExpanded) {
+      wasTapped = true;
+      fadeController.value = 1;
+      slideController.value = 1;
+    }
   }
 
   @override

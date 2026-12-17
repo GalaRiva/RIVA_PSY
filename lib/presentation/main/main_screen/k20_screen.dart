@@ -25,6 +25,7 @@ import '../../../core/services/in_app_update_service.dart';
 
 import '../../../providers/language_provider.dart';
 import '../../../widgets/chip_selector.dart';
+import '../../../widgets/for_you_card.dart';
 import '../../../widgets/inner_shadow.dart';
 import '../../../widgets/hero_banner.dart';
 import '../../../widgets/pressable_scale.dart';
@@ -124,6 +125,8 @@ class K20Screen extends GetWidget<K20Controller> {
                           ),
                         ),
                       ),
+                      // One question or observation a day, from what is on this phone.
+                      const ForYouCardHost(),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(

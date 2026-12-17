@@ -1,0 +1,742 @@
+{
+ "program_return__urge": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__urge",
+  "fields": {
+   "fileName_es": {
+    "stringValue": "es/program_return/Cuando_siento_atraccion_por_esa_persona"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "name": {
+    "stringValue": "Когда меня тянет к нему или к ней"
+   },
+   "duration_ms": {
+    "integerValue": "437487"
+   },
+   "duration_ms_es": {
+    "integerValue": "818812"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_return/kogda_menya_tyanet"
+   },
+   "name_es": {
+    "stringValue": "Cuando siento atracción por esa persona"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   }
+  },
+  "createTime": "2026-10-21T14:20:14.591915Z",
+  "updateTime": "2026-11-14T14:21:42.741447Z"
+ },
+ "program_return__thoughts": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__thoughts",
+  "fields": {
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms": {
+    "integerValue": "517698"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Romper_el_ciclo_de_los_pensamientos_obsesivos"
+   },
+   "name": {
+    "stringValue": "Разорвать круг навязчивых мыслей"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "name_es": {
+    "stringValue": "Romper el ciclo de los pensamientos obsesivos"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_return/razorvat_krug_myslei"
+   },
+   "duration_ms_es": {
+    "integerValue": "674645"
+   }
+  },
+  "createTime": "2026-10-21T14:20:15.125058Z",
+  "updateTime": "2026-11-14T14:21:42.521989Z"
+ },
+ "program_return__worth": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__worth",
+  "fields": {
+   "duration_ms": {
+    "integerValue": "498188"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "name_es": {
+    "stringValue": "Recupera tu propio valor"
+   },
+   "duration_ms_es": {
+    "integerValue": "627860"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Recupera_tu_propio_valor"
+   },
+   "fileName": {
+    "stringValue": "program_return/vernut_cennost"
+   },
+   "name": {
+    "stringValue": "Вернуть себе собственную ценность"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   }
+  },
+  "createTime": "2026-10-21T14:20:15.441563Z",
+  "updateTime": "2026-11-14T14:21:42.961817Z"
+ },
+ "program_return__traits": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__traits",
+  "fields": {
+   "duration_ms_es": {
+    "integerValue": "601715"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_return/neudobnye_cherty"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms": {
+    "integerValue": "519703"
+   },
+   "name_es": {
+    "stringValue": "Aceptar tus rasgos incómodos"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "name": {
+    "stringValue": "Принятие своих неудобных черт"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Aceptar_tus_rasgos_incomodos"
+   }
+  },
+  "createTime": "2026-10-21T14:20:15.870407Z",
+  "updateTime": "2026-11-14T14:21:42.634680Z"
+ },
+ "program_return__compassion": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__compassion",
+  "fields": {
+   "name": {
+    "stringValue": "Сострадательное «я»"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Yo_compasivo"
+   },
+   "fileName": {
+    "stringValue": "program_return/sostradatelnoe_ya"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms_es": {
+    "integerValue": "623127"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "duration_ms": {
+    "integerValue": "522990"
+   },
+   "name_es": {
+    "stringValue": "Yo compasivo"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "folder": {
+    "stringValue": "audio"
+   }
+  },
+  "createTime": "2026-10-21T14:20:16.208604Z",
+  "updateTime": "2026-11-14T14:21:41.200388Z"
+ },
+ "program_return__control": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__control",
+  "fields": {
+   "fileName": {
+    "stringValue": "program_return/otpustit_kontrol"
+   },
+   "duration_ms_es": {
+    "integerValue": "746253"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Soltar_el_control_y_recuperar_los_limites"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "duration_ms": {
+    "integerValue": "564393"
+   },
+   "name": {
+    "stringValue": "Отпустить контроль и вернуть границы"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "name_es": {
+    "stringValue": "Soltar el control y recuperar los límites"
+   }
+  },
+  "createTime": "2026-10-21T14:20:16.578882Z",
+  "updateTime": "2026-11-14T14:21:41.310065Z"
+ },
+ "program_return__life": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__life",
+  "fields": {
+   "name": {
+    "stringValue": "Моя жизнь больше этих отношений"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Mi_vida_es_mas_grande_que_esta_relacion"
+   },
+   "name_es": {
+    "stringValue": "Mi vida es más grande que esta relación"
+   },
+   "duration_ms_es": {
+    "integerValue": "663999"
+   },
+   "fileName": {
+    "stringValue": "program_return/zhizn_bolshe_otnosheniy"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms": {
+    "integerValue": "539656"
+   },
+   "folder": {
+    "stringValue": "audio"
+   }
+  },
+  "createTime": "2026-10-21T14:20:16.931070Z",
+  "updateTime": "2026-11-14T14:21:41.906082Z"
+ },
+ "program_return__night": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__night",
+  "fields": {
+   "name": {
+    "stringValue": "Ночные мысли"
+   },
+   "duration_ms_es": {
+    "integerValue": "544345"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Pensamientos_nocturnos"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName": {
+    "stringValue": "program_return/nochnye_mysli"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "name_es": {
+    "stringValue": "Pensamientos nocturnos"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms": {
+    "integerValue": "689349"
+   }
+  },
+  "createTime": "2026-10-21T14:20:17.253546Z",
+  "updateTime": "2026-11-14T14:21:42.291172Z"
+ },
+ "program_return__meeting": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__meeting",
+  "fields": {
+   "name_es": {
+    "stringValue": "Cuando verse es inevitable"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Cuando_verse_es_inevitable"
+   },
+   "name": {
+    "stringValue": "Когда видеться неизбежно"
+   },
+   "fileName": {
+    "stringValue": "program_return/kogda_videtsya_neizbezhno"
+   },
+   "duration_ms": {
+    "integerValue": "410297"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms_es": {
+    "integerValue": "483119"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "folder": {
+    "stringValue": "audio"
+   }
+  },
+  "createTime": "2026-10-21T14:20:17.627960Z",
+  "updateTime": "2026-11-14T14:21:42.173945Z"
+ },
+ "program_return__jealousy": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__jealousy",
+  "fields": {
+   "emotions": {
+    "stringValue": ""
+   },
+   "name": {
+    "stringValue": "Ревность и сравнение"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "duration_ms": {
+    "integerValue": "405841"
+   },
+   "name_es": {
+    "stringValue": "Celos y comparación"
+   },
+   "fileName": {
+    "stringValue": "program_return/revnost_i_sravnenie"
+   },
+   "duration_ms_es": {
+    "integerValue": "542762"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Celos_y_comparacion"
+   }
+  },
+  "createTime": "2026-10-21T14:20:17.998159Z",
+  "updateTime": "2026-11-14T14:21:41.777196Z"
+ },
+ "program_return__intimacy": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__intimacy",
+  "fields": {
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "name": {
+    "stringValue": "Новая близость"
+   },
+   "duration_ms": {
+    "integerValue": "412295"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Nueva_intimidad"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_return/novaya_blizost"
+   },
+   "duration_ms_es": {
+    "integerValue": "430650"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "name_es": {
+    "stringValue": "Nueva intimidad"
+   }
+  },
+  "createTime": "2026-10-21T14:20:18.337016Z",
+  "updateTime": "2026-11-14T14:21:41.676851Z"
+ },
+ "program_return__wave": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__wave",
+  "fields": {
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "name": {
+    "stringValue": "Острая волна"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Ola_aguda_tres_minutos"
+   },
+   "duration_ms": {
+    "integerValue": "268408"
+   },
+   "fileName": {
+    "stringValue": "program_return/ostraya_volna"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "duration_ms_es": {
+    "integerValue": "320492"
+   },
+   "name_es": {
+    "stringValue": "Ola aguda"
+   }
+  },
+  "createTime": "2026-10-21T14:20:18.650628Z",
+  "updateTime": "2026-11-14T14:21:42.852509Z"
+ },
+ "program_return__loss": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__loss",
+  "fields": {
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "name": {
+    "stringValue": "Место для потери"
+   },
+   "fileName": {
+    "stringValue": "program_return/mesto_dlya_poteri"
+   },
+   "name_es": {
+    "stringValue": "Un espacio para la pérdida"
+   },
+   "duration_ms": {
+    "integerValue": "511924"
+   },
+   "duration_ms_es": {
+    "integerValue": "550350"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Un_espacio_para_la_perdida"
+   }
+  },
+  "createTime": "2026-10-21T14:20:18.970528Z",
+  "updateTime": "2026-11-14T14:21:42.059072Z"
+ },
+ "program_return__slip": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__slip",
+  "fields": {
+   "duration_ms": {
+    "integerValue": "370629"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Despues_de_una_recaida"
+   },
+   "duration_ms_es": {
+    "integerValue": "454026"
+   },
+   "name": {
+    "stringValue": "После срыва"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_return/posle_sryva"
+   },
+   "name_es": {
+    "stringValue": "Después de una recaída"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "format": {
+    "stringValue": "mp3"
+   }
+  },
+  "createTime": "2026-10-21T14:20:19.347730Z",
+  "updateTime": "2026-11-14T14:21:42.414492Z"
+ },
+ "program_return__evening": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__evening",
+  "fields": {
+   "folder": {
+    "stringValue": "audio"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "name_es": {
+    "stringValue": "Una tarde difícil"
+   },
+   "name": {
+    "stringValue": "Трудный вечер"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms_es": {
+    "integerValue": "487960"
+   },
+   "duration_ms": {
+    "integerValue": "383464"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Una_tarde_dificil"
+   },
+   "fileName": {
+    "stringValue": "program_return/trudnyy_vecher"
+   }
+  },
+  "createTime": "2026-10-21T14:20:19.851242Z",
+  "updateTime": "2026-11-14T14:21:41.564120Z"
+ },
+ "program_return__direct": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__direct",
+  "fields": {
+   "name_es": {
+    "stringValue": "Hablar directamente"
+   },
+   "name": {
+    "stringValue": "Сказать прямо"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Hablar_directamente"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "fileName": {
+    "stringValue": "program_return/skazat_pryamo"
+   },
+   "duration_ms_es": {
+    "integerValue": "517777"
+   },
+   "duration_ms": {
+    "integerValue": "508404"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "folder": {
+    "stringValue": "audio"
+   }
+  },
+  "createTime": "2026-10-21T14:20:20.186517Z",
+  "updateTime": "2026-11-14T14:21:41.416873Z"
+ },
+ "program_return__invested": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__invested",
+  "fields": {
+   "fileName_es": {
+    "stringValue": "es/program_return/El_observador_y_lo_invertido"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "duration_ms_es": {
+    "integerValue": "754978"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName": {
+    "stringValue": "program_return/nablyudatel_i_vlozhennoe"
+   },
+   "duration_ms": {
+    "integerValue": "738673"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "name": {
+    "stringValue": "Наблюдатель и вложенное"
+   },
+   "name_es": {
+    "stringValue": "El observador y lo invertido"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.371387Z",
+  "updateTime": "2026-12-02T18:01:02.836286Z"
+ },
+ "program_return__take_back": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__take_back",
+  "fields": {
+   "name": {
+    "stringValue": "Вернуть своё"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "duration_ms": {
+    "integerValue": "659139"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName": {
+    "stringValue": "program_return/vernut_svoe"
+   },
+   "name_es": {
+    "stringValue": "Recupera el tuyo"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Recupera_el_tuyo"
+   },
+   "duration_ms_es": {
+    "integerValue": "748873"
+   },
+   "format": {
+    "stringValue": "mp3"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.678877Z",
+  "updateTime": "2026-12-02T18:01:03.172851Z"
+ },
+ "program_return__future": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__future",
+  "fields": {
+   "duration_ms": {
+    "integerValue": "444506"
+   },
+   "name_es": {
+    "stringValue": "Adiós al futuro"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "tab": {
+    "stringValue": "program_return"
+   },
+   "duration_ms_es": {
+    "integerValue": "426198"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Adios_al_futuro"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "name": {
+    "stringValue": "Прощание с будущим"
+   },
+   "fileName": {
+    "stringValue": "program_return/proshchanie_s_buduschim"
+   }
+  },
+  "createTime": "2026-12-02T11:26:31.926868Z",
+  "updateTime": "2026-12-02T18:01:03.550609Z"
+ },
+ "program_return__wishes": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_return__wishes",
+  "fields": {
+   "name_es": {
+    "stringValue": "Mis deseos"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms_es": {
+    "integerValue": "248459"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "duration_ms": {
+    "integerValue": "246464"
+   },
+   "name": {
+    "stringValue": "Мои желания"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_return/Mis_deseos"
+   },
+   "fileName": {
+    "stringValue": "program_return/moi_zhelaniya"
+   },
+   "tab": {
+    "stringValue": "program_return"
+   }
+  },
+  "createTime": "2026-12-02T11:26:32.202635Z",
+  "updateTime": "2026-12-02T18:01:03.955497Z"
+ }
+}

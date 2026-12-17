@@ -20,6 +20,7 @@ import '../../../widgets/medical_disclaimer.dart';
 import '../../recomendation/recomendation_screen/working_out/programs/data/course_repository.dart';
 import '../strengths_quiz/quiz_flow.dart';
 import 'onboarding_concern.dart';
+import '../../../widgets/mini_player_bar.dart';
 
 const String _r2AudioBase = 'https://pub-cd14ca249f1e4d4fbfb07ca99a7efe6d.r2.dev/audio/';
 
@@ -354,8 +355,20 @@ class _OnboardingPracticeScreenState extends State<OnboardingPracticeScreen> {
   bool _courseAvailable = false;
 
   @override
+  void dispose() {
+    // Not during the frame that is tearing this screen down.
+    WidgetsBinding.instance.addPostFrameCallback(
+        (_) => MiniPlayerBar.suppressed.value = false);
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
+    // This screen has its own player.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) MiniPlayerBar.suppressed.value = true;
+    });
     _load();
     final id = widget.concern.courseId;
     if (id != null) {

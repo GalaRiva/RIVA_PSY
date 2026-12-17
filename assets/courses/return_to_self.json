@@ -5,54 +5,65 @@
  "order": 3,
  "languages": [
   "ru",
+  "en",
   "es"
  ],
  "cover": "assets/images/courses/return_to_self.jpg",
  "title": {
   "ru": "После расставания. Вернуться к себе",
-  "es": "Después de la ruptura. Volver a ti"
+  "es": "Después de la ruptura. Volver a ti",
+  "en": "After a Breakup: Coming Back to Yourself"
  },
  "card_title": {
   "ru": "После расставания",
-  "es": "Después de la ruptura"
+  "es": "Después de la ruptura",
+  "en": "After a breakup"
  },
  "subtitle": {
   "ru": "Аудио-практики для тех, кому тяжело после расставания или трудно перестать думать о партнёре или бывшем партнёре",
-  "es": "Prácticas de audio para quien lo pasa mal tras una ruptura o le cuesta dejar de pensar en su pareja o expareja"
+  "es": "Prácticas de audio para quien lo pasa mal tras una ruptura o le cuesta dejar de pensar en su pareja o expareja",
+  "en": "Guided audio practices for when a breakup hurts, or when you can’t stop thinking about your partner or ex"
  },
  "intro": {
   "ru": "Навыки, каждый опирается на предыдущий: заметить тягу, отойти от мыслей и проверить их, отделить свою ценность от чужого выбора, прожить обиду, отпустить контроль, вернуть вложенное и попрощаться с будущим, услышать свои желания, вернуть внимание к своей жизни. Программа не требует ни разрыва, ни сохранения отношений: навыки подходят и после расставания, и в отношениях. Два упражнения, «Вернуть своё» и «Прощание с будущим», помечены «после разрыва», их можно пропустить. Блоки «Первая опора» и «На трудные часы» открыты в любой момент: там то, что помогает, когда накрывает, не спится или сорвалось. В большинстве аудио в конце есть приём, который можно повторить за одну-три минуты. Это инструмент самопомощи: он может поддержать изменения, но не заменяет психотерапию, если трудности сильные или длятся давно.",
-  "es": "Habilidades, cada una apoyada en la anterior: notar el impulso, distanciarte de los pensamientos y ponerlos a prueba, separar tu valor de la decisión de otra persona, vivir el resentimiento, soltar el control, recuperar lo invertido y despedirte del futuro, escuchar tus deseos y volver a poner la atención en tu propia vida. El programa no exige ni romper la relación ni mantenerla: las habilidades sirven tanto después de una ruptura como dentro de una relación. Dos ejercicios, «Recupera el tuyo» y «Adiós al futuro», están marcados como «después de la ruptura» y se pueden saltar. Los bloques «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento: ahí está lo que ayuda cuando todo te desborda, cuando no puedes dormir o cuando has recaído. En la mayoría de los audios, al final hay un recurso que puedes repetir en 1 a 3 minutos. Es una herramienta de autoayuda: puede apoyar los cambios, pero no sustituye la psicoterapia si las dificultades son intensas o llevan mucho tiempo."
+  "es": "Habilidades, cada una apoyada en la anterior: notar el impulso, distanciarte de los pensamientos y ponerlos a prueba, separar tu valor de la decisión de otra persona, vivir el resentimiento, soltar el control, recuperar lo invertido y despedirte del futuro, escuchar tus deseos y volver a poner la atención en tu propia vida. El programa no exige ni romper la relación ni mantenerla: las habilidades sirven tanto después de una ruptura como dentro de una relación. Dos ejercicios, «Recupera el tuyo» y «Adiós al futuro», están marcados como «después de la ruptura» y se pueden saltar. Los bloques «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento: ahí está lo que ayuda cuando todo te desborda, cuando no puedes dormir o cuando has recaído. En la mayoría de los audios, al final hay un recurso que puedes repetir en 1 a 3 minutos. Es una herramienta de autoayuda: puede apoyar los cambios, pero no sustituye la psicoterapia si las dificultades son intensas o llevan mucho tiempo.",
+  "en": "A set of skills, each one building on the last: noticing the urge, stepping back from your thoughts and testing them, untangling your worth from someone else’s choices, working through resentment, letting go of control, reclaiming what you gave and saying goodbye to the future you imagined, reconnecting with what you want, and turning back toward your own life. The program doesn’t ask you to leave the relationship or to save it: these skills help whether you’ve broken up or you’re still together. Two exercises, “Reclaiming what’s yours” and “Letting go of the future”, are marked “after a breakup”, and you’re welcome to skip them. “Steady ground” and “For the hard hours” are always open, for the moments when it all hits, when you can’t sleep, or when you’ve slipped. Most recordings end with a short technique you can repeat in one to three minutes. This is a self-help tool. It can support change, but it isn’t a substitute for therapy if what you’re going through is intense or has been going on for a long time."
  },
  "pace_note": {
   "ru": "Рекомендуем одно новое упражнение раз в 2 или 3 дня и каждое прослушать минимум дважды. Блоки «Первая опора» и «На трудные часы» открыты в любой момент и не входят в этот темп. Программу можно проходить с начала столько раз, сколько захочется.",
-  "es": "Recomendamos un ejercicio nuevo cada 2 o 3 días y escuchar cada uno al menos dos veces. Los bloques «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento y no entran en este ritmo. Puedes recorrer el programa desde el principio tantas veces como quieras."
+  "es": "Recomendamos un ejercicio nuevo cada 2 o 3 días y escuchar cada uno al menos dos veces. Los bloques «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento y no entran en este ritmo. Puedes recorrer el programa desde el principio tantas veces como quieras.",
+  "en": "We suggest a new exercise every 2 or 3 days, and listening to each one at least twice. “Steady ground” and “For the hard hours” are always open and don’t count toward this pace. You can start the program over as many times as you like."
  },
  "free_note": {
   "ru": "Бесплатно: блок «Первая опора» и первое упражнение. Остальное открывается с подпиской Orion. Инструменты, опрос безопасности и страница помощи всегда бесплатны.",
-  "es": "Gratis: el bloque «Primer apoyo» y el primer ejercicio. El resto se abre con la suscripción Orion. Las herramientas, las preguntas de seguridad y la página de ayuda son siempre gratuitas."
+  "es": "Gratis: el bloque «Primer apoyo» y el primer ejercicio. El resto se abre con la suscripción Orion. Las herramientas, las preguntas de seguridad y la página de ayuda son siempre gratuitas.",
+  "en": "Free: “Steady ground” and the first exercise. Everything else comes with an Orion subscription. The tools, the safety check-in and the help page are always free."
  },
  "intro_audio_doc_id": null,
  "max_new_per_day": 1,
  "calm_step_id": "wave",
  "specialist_title": {
   "ru": "Сначала лучше обратиться за поддержкой",
-  "es": "Es mejor buscar apoyo primero"
+  "es": "Es mejor buscar apoyo primero",
+  "en": "Please reach out for support first"
  },
  "specialist_body": {
   "ru": "Из ваших ответов видно, что сейчас важны поддержка специалиста или помощь служб, которые работают с безопасностью. Этот курс не заменяет помощь. Вы можете пройти его как дополнение, но, пожалуйста, обратитесь за поддержкой.",
-  "es": "Por tus respuestas, ahora es importante el apoyo de un especialista o de servicios que trabajan con la seguridad. Este programa no sustituye la ayuda. Puedes recorrerlo como complemento, pero, por favor, busca apoyo."
+  "es": "Por tus respuestas, ahora es importante el apoyo de un especialista o de servicios que trabajan con la seguridad. Este programa no sustituye la ayuda. Puedes recorrerlo como complemento, pero, por favor, busca apoyo.",
+  "en": "From your answers, it sounds like what matters most right now is support from a professional, or from a service that helps people stay safe. This course can’t take the place of that help. You’re welcome to use it alongside, but please reach out."
  },
  "groups": [
   {
    "id": "support1",
    "title": {
     "ru": "Первая опора",
-    "es": "Primer apoyo"
+    "es": "Primer apoyo",
+    "en": "Steady ground"
    },
    "subtitle": {
     "ru": "Открыты в любой момент: когда накрывает и когда хочется погоревать.",
-    "es": "Abiertos en todo momento: cuando todo te desborda y cuando necesitas hacer el duelo."
+    "es": "Abiertos en todo momento: cuando todo te desborda y cuando necesitas hacer el duelo.",
+    "en": "Always open: for when it all hits, and for when you need to grieve."
    },
    "numbered": false,
    "suggest": false
@@ -61,11 +72,13 @@
    "id": "support2",
    "title": {
     "ru": "На трудные часы",
-    "es": "Para las horas difíciles"
+    "es": "Para las horas difíciles",
+    "en": "For the hard hours"
    },
    "subtitle": {
     "ru": "Для ночи, вечера и случаев, когда сорвалось.",
-    "es": "Para la noche, la tarde y los momentos en que has recaído."
+    "es": "Para la noche, la tarde y los momentos en que has recaído.",
+    "en": "For nights, evenings, and the times you’ve slipped."
    },
    "numbered": false,
    "suggest": false
@@ -74,11 +87,13 @@
    "id": "main",
    "title": {
     "ru": "Вернуться к себе",
-    "es": "Volver a ti"
+    "es": "Volver a ti",
+    "en": "Coming back to yourself"
    },
    "subtitle": {
     "ru": "Восемнадцать упражнений: каждое опирается на предыдущее. Лучше идти по порядку. Подходят и тем, кто расстался, и тем, кто остаётся в отношениях; два упражнения помечены «после разрыва», их можно пропустить.",
-    "es": "Dieciocho ejercicios, cada uno apoyado en el anterior. Es mejor seguir el orden. Sirven tanto para quien ha roto como para quien sigue en la relación; dos ejercicios están marcados como «después de la ruptura» y se pueden saltar."
+    "es": "Dieciocho ejercicios, cada uno apoyado en el anterior. Es mejor seguir el orden. Sirven tanto para quien ha roto como para quien sigue en la relación; dos ejercicios están marcados como «después de la ruptura» y se pueden saltar.",
+    "en": "Eighteen exercises, each building on the one before, so it’s best to go in order. They work whether you’ve broken up or you’re still together. Two are marked “after a breakup”, and you can skip them."
    },
    "numbered": true,
    "suggest": true
@@ -87,60 +102,68 @@
  "weekly": [
   {
    "id": "pain",
-   "short": {"ru": "Эмоциональная боль", "es": "Dolor emocional"},
+   "short": {"ru": "Эмоциональная боль", "es": "Dolor emocional", "en": "Emotional pain"},
    "label": {
     "ru": "Насколько сильной была эмоциональная боль на этой неделе?",
-    "es": "¿Qué intensidad tuvo el dolor emocional esta semana?"
+    "es": "¿Qué intensidad tuvo el dolor emocional esta semana?",
+    "en": "How intense was the emotional pain this week?"
    },
    "record": {
     "name": {
      "ru": "Эмоциональная боль",
-     "es": "Dolor emocional"
+     "es": "Dolor emocional",
+     "en": "Emotional pain"
     },
     "kind": "negative"
    }
   },
   {
    "id": "urge",
-   "short": {"ru": "Тянуло написать или проверить", "es": "Ganas de escribir o comprobar"},
+   "short": {"ru": "Тянуло написать или проверить", "es": "Ganas de escribir o comprobar", "en": "Urge to text or check"},
    "label": {
     "ru": "Насколько сильно тянуло написать или проверить на этой неделе?",
-    "es": "¿Con qué fuerza sentiste el impulso de escribir o de comprobar esta semana?"
+    "es": "¿Con qué fuerza sentiste el impulso de escribir o de comprobar esta semana?",
+    "en": "How strong was the urge to text or check this week?"
    },
    "record": {
     "name": {
      "ru": "Тяга написать или проверить",
-     "es": "Impulso de escribir o comprobar"
+     "es": "Impulso de escribir o comprobar",
+     "en": "Urge to text or check"
     },
     "kind": "negative"
    }
   },
   {
    "id": "checks",
-   "short": {"ru": "Проверки вчера, 10 и больше", "es": "Comprobaciones de ayer, 10 o más"},
+   "short": {"ru": "Проверки вчера, 10 и больше", "es": "Comprobaciones de ayer, 10 o más", "en": "Checking yesterday, 10+"},
    "label": {
     "ru": "Сколько проверяющих действий было вчера? (от 0 до 10, где 10 означает десять и больше)",
-    "es": "¿Cuántas acciones de comprobación hiciste ayer? (de 0 a 10, donde 10 significa diez o más)"
+    "es": "¿Cuántas acciones de comprobación hiciste ayer? (de 0 a 10, donde 10 significa diez o más)",
+    "en": "How many times did you check yesterday? (0 to 10, where 10 means ten or more)"
    },
    "record": {
     "name": {
      "ru": "Проверяющие действия",
-     "es": "Acciones de comprobación"
+     "es": "Acciones de comprobación",
+     "en": "Checking behaviors"
     },
     "kind": "negative"
    }
   },
   {
    "id": "support",
-   "short": {"ru": "Опора в себе или в людях", "es": "Apoyo en ti o en otras personas"},
+   "short": {"ru": "Опора в себе или в людях", "es": "Apoyo en ti o en otras personas", "en": "Support from within and around you"},
    "label": {
     "ru": "Насколько я чувствовал(а) опору в себе или в людях?",
-    "es": "¿Cuánto apoyo sentí esta semana, en mí o en otras personas?"
+    "es": "¿Cuánto apoyo sentí esta semana, en mí o en otras personas?",
+    "en": "How much could I lean on myself or on other people?"
    },
    "record": {
     "name": {
      "ru": "Опора",
-     "es": "Apoyo"
+     "es": "Apoyo",
+     "en": "Support"
     },
     "kind": "positive"
    }
@@ -160,7 +183,8 @@
    "level": "stop",
    "q": {
     "ru": "Бывают ли у вас мысли о том, чтобы причинить себе вред или что не хочется жить?",
-    "es": "¿Tienes a veces pensamientos de hacerte daño o de no querer vivir?"
+    "es": "¿Tienes a veces pensamientos de hacerte daño o de no querer vivir?",
+    "en": "Are you having thoughts of hurting yourself, or of not wanting to be alive?"
    }
   },
   {
@@ -168,7 +192,8 @@
    "level": "specialist",
    "q": {
     "ru": "Рядом с партнёром или бывшим партнёром вам страшно: вас запугивают, преследуют, контролируют или принуждают?",
-    "es": "¿Junto a tu pareja o expareja sientes miedo: te intimida, te persigue, te controla o te obliga?"
+    "es": "¿Junto a tu pareja o expareja sientes miedo: te intimida, te persigue, te controla o te obliga?",
+    "en": "Do you feel unsafe around your partner or ex? Are they threatening, stalking, controlling or pressuring you?"
    }
   },
   {
@@ -176,7 +201,8 @@
    "level": "specialist",
    "q": {
     "ru": "Вам трудно справляться с повседневными делами уже несколько недель?",
-    "es": "¿Te cuesta llevar el día a día desde hace varias semanas?"
+    "es": "¿Te cuesta llevar el día a día desde hace varias semanas?",
+    "en": "Has it been hard to keep up with everyday life for several weeks now?"
    }
   }
  ],
@@ -186,48 +212,57 @@
    "group": "support1",
    "title": {
     "ru": "Острая волна",
-    "es": "Ola aguda"
+    "es": "Ola aguda",
+    "en": "Sharp wave"
    },
    "card": {
     "ru": "Когда накрывает и думать не получается. Три минуты, которые ничего не решают, но помогают дожить до момента, когда решать станет возможно.",
-    "es": "Cuando todo te desborda y no puedes pensar. Tres minutos que no resuelven nada, pero ayudan a llegar al momento en que decidir será posible."
+    "es": "Cuando todo te desborda y no puedes pensar. Tres minutos que no resuelven nada, pero ayudan a llegar al momento en que decidir será posible.",
+    "en": "For when it all hits at once and you can’t think straight. Three minutes that don’t ask you to decide anything. They just help you get to a place where deciding is possible."
    },
    "minutes": 4,
    "audio_doc_id": "program_return__wave",
    "task": {
     "title": {
      "ru": "Одно простое действие",
-     "es": "Una acción sencilla"
+     "es": "Una acción sencilla",
+     "en": "One simple action"
     },
     "card_type": "wave_action",
     "intro": {
      "ru": "Выберите одно простое физическое действие из названных в записи и сделайте его. Телефон пусть пока полежит.",
-     "es": "Elige una acción física sencilla de las que se nombran en el audio y hazla. Deja el teléfono a un lado por ahora."
+     "es": "Elige una acción física sencilla de las que se nombran en el audio y hazla. Deja el teléfono a un lado por ahora.",
+     "en": "Pick one simple physical action mentioned in the recording and do it. Let your phone wait for now."
     },
     "fields": [
      {
       "id": "action",
       "label": {
        "ru": "Что я сделаю",
-       "es": "Qué voy a hacer"
+       "es": "Qué voy a hacer",
+       "en": "What I’ll do"
       },
       "type": "text",
       "hint": {
        "ru": "Выпить воды, умыться прохладной водой или выйти на воздух на пару минут",
-       "es": "Beber agua, lavarte la cara con agua fresca o salir a tomar el aire un par de minutos"
+       "es": "Beber agua, lavarte la cara con agua fresca o salir a tomar el aire un par de minutos",
+       "en": "Drink some water, splash cool water on your face, or step outside for a couple of minutes"
       },
       "chips": [
        {
         "ru": "Выпить воды",
-        "es": "Beber agua"
+        "es": "Beber agua",
+        "en": "Drink some water"
        },
        {
         "ru": "Умыться прохладной водой",
-        "es": "Lavarme la cara con agua fresca"
+        "es": "Lavarme la cara con agua fresca",
+        "en": "Splash cool water on my face"
        },
        {
         "ru": "Выйти на воздух",
-        "es": "Salir a tomar el aire"
+        "es": "Salir a tomar el aire",
+        "en": "Step outside"
        }
       ]
      },
@@ -235,13 +270,15 @@
       "id": "urge",
       "label": {
        "ru": "Сила тяги сейчас, от 0 до 10",
-       "es": "Intensidad del impulso ahora, de 0 a 10"
+       "es": "Intensidad del impulso ahora, de 0 a 10",
+       "en": "Strength of the urge now, 0 to 10"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Тяга написать или проверить",
-        "es": "Impulso de escribir o comprobar"
+        "es": "Impulso de escribir o comprobar",
+        "en": "Urge to text or check"
        },
        "kind": "negative"
       }
@@ -253,11 +290,13 @@
      "id": "m1",
      "title": {
       "ru": "Через десять минут",
-      "es": "Pasados diez minutos"
+      "es": "Pasados diez minutos",
+      "en": "Ten minutes later"
      },
      "body": {
       "ru": "Если всё ещё очень тяжело, откройте «Хочется написать или проверить» или страницу помощи. Спокойнее станет не сразу, и это нормально.",
-      "es": "Si sigue siendo muy difícil, abre «Quiero escribir o comprobar» o la página de ayuda. La calma no llega enseguida, y es normal."
+      "es": "Si sigue siendo muy difícil, abre «Quiero escribir o comprobar» o la página de ayuda. La calma no llega enseguida, y es normal.",
+      "en": "If it’s still really hard, open “Urge to text or check” or the help page. The calm may not come right away, and that’s normal."
      }
     }
    ],
@@ -267,11 +306,13 @@
     "minutes": 10,
     "title": {
      "ru": "Как вы сейчас?",
-     "es": "¿Cómo estás ahora?"
+     "es": "¿Cómo estás ahora?",
+     "en": "How are you doing now?"
     },
     "body": {
      "ru": "Прошло десять минут. Если всё ещё тяжело, откройте в курсе «Хочется написать или проверить» или страницу помощи.",
-     "es": "Han pasado diez minutos. Si sigue siendo difícil, abre en el programa «Quiero escribir o comprobar» o la página de ayuda."
+     "es": "Han pasado diez minutos. Si sigue siendo difícil, abre en el programa «Quiero escribir o comprobar» o la página de ayuda.",
+     "en": "It’s been ten minutes. If it’s still hard, open “Urge to text or check” in the course, or the help page."
     }
    }
   },
@@ -280,47 +321,55 @@
    "group": "support1",
    "title": {
     "ru": "Место для потери",
-    "es": "Un espacio para la pérdida"
+    "es": "Un espacio para la pérdida",
+    "en": "Space for loss"
    },
    "card": {
     "ru": "Расставание приносит не только тягу, но и горе. Учимся давать печали место и время, не проваливаясь в неё на весь день.",
-    "es": "Una ruptura trae no solo el impulso, sino también el duelo. Aprendemos a dar un lugar y un tiempo a la tristeza, sin hundirnos en ella todo el día."
+    "es": "Una ruptura trae no solo el impulso, sino también el duelo. Aprendemos a dar un lugar y un tiempo a la tristeza, sin hundirnos en ella todo el día.",
+    "en": "A breakup brings grief, not just longing. Here we practice giving sadness its own time and place, so it doesn’t take over your whole day."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__loss",
    "task": {
     "title": {
      "ru": "Два коротких списка",
-     "es": "Dos listas cortas"
+     "es": "Dos listas cortas",
+     "en": "Two short lists"
     },
     "card_type": "loss_lists",
     "intro": {
      "ru": "Запишите два списка, не больше пяти строк в каждом. Свободное письмо «обо всём, что чувствую» здесь намеренно не предлагается. Потом сразу займитесь выбранным делом.",
-     "es": "Escribe dos listas, de no más de cinco líneas cada una. Aquí no se propone a propósito escribir libremente «sobre todo lo que siento». Después ponte enseguida con la tarea que hayas elegido."
+     "es": "Escribe dos listas, de no más de cinco líneas cada una. Aquí no se propone a propósito escribir libremente «sobre todo lo que siento». Después ponte enseguida con la tarea que hayas elegido.",
+     "en": "Make two lists, five lines each at most. We’re deliberately not asking you to free-write about everything you feel. When you’re done, go straight to the activity you’ve chosen."
     },
     "fields": [
      {
       "id": "missing",
       "label": {
        "ru": "Чего мне не хватает",
-       "es": "Lo que echo de menos"
+       "es": "Lo que echo de menos",
+       "en": "What I miss"
       },
       "type": "text",
       "hint": {
        "ru": "До пяти строк, коротко",
-       "es": "Hasta cinco líneas, breves"
+       "es": "Hasta cinco líneas, breves",
+       "en": "Up to five short lines"
       }
      },
      {
       "id": "stays",
       "label": {
        "ru": "Что остаётся со мной",
-       "es": "Lo que se queda conmigo"
+       "es": "Lo que se queda conmigo",
+       "en": "What stays with me"
       },
       "type": "text",
       "hint": {
        "ru": "То, что вы знаете или умеете теперь, и то, что есть в жизни помимо потери",
-       "es": "Lo que sabes o sabes hacer ahora, y lo que hay en tu vida además de la pérdida"
+       "es": "Lo que sabes o sabes hacer ahora, y lo que hay en tu vida además de la pérdida",
+       "en": "What you know or can do now, and what’s in your life besides this loss"
       }
      }
     ]
@@ -330,11 +379,13 @@
      "id": "m1",
      "title": {
       "ru": "Дело руками",
-      "es": "Algo con las manos"
+      "es": "Algo con las manos",
+      "en": "Something for your hands"
      },
      "body": {
       "ru": "Сразу после упражнения займитесь чем-то простым: помойте чашку, разберите сумку, выйдите за хлебом. Печали можно дать своё время, например пятнадцать минут вечером, но не весь день.",
-      "es": "Justo después del ejercicio, ocúpate de algo sencillo: lava una taza, ordena el bolso, sal a comprar el pan. Puedes darle a la tristeza su tiempo, por ejemplo quince minutos por la tarde, pero no el día entero."
+      "es": "Justo después del ejercicio, ocúpate de algo sencillo: lava una taza, ordena el bolso, sal a comprar el pan. Puedes darle a la tristeza su tiempo, por ejemplo quince minutos por la tarde, pero no el día entero.",
+      "en": "Right after the exercise, do something simple with your hands: wash a mug, sort out your bag, walk to the store. Sadness can have its own time, say fifteen minutes in the evening, but not the whole day."
      }
     }
    ],
@@ -346,23 +397,27 @@
    "group": "support2",
    "title": {
     "ru": "Ночные мысли",
-    "es": "Pensamientos nocturnos"
+    "es": "Pensamientos nocturnos",
+    "en": "Night thoughts"
    },
    "card": {
     "ru": "Когда в постели мысли об этом человеке не дают уснуть. Запись не обещает сна, но помогает отложить разговор с собой до утра и занять ум чем-то спокойным.",
-    "es": "Cuando en la cama los pensamientos sobre esa persona no te dejan dormir. El audio no promete el sueño, pero ayuda a aplazar la conversación contigo hasta la mañana y a ocupar la mente con algo tranquilo."
+    "es": "Cuando en la cama los pensamientos sobre esa persona no te dejan dormir. El audio no promete el sueño, pero ayuda a aplazar la conversación contigo hasta la mañana y a ocupar la mente con algo tranquilo.",
+    "en": "For when you’re lying in bed and can’t stop thinking about them. The recording can’t promise sleep, but it can help you save that conversation with yourself for the morning and give your mind something gentle to do."
    },
    "minutes": 11,
    "audio_doc_id": "program_return__night",
    "task": {
     "title": {
      "ru": "Ящик для ночных мыслей",
-     "es": "Caja para pensamientos nocturnos"
+     "es": "Caja para pensamientos nocturnos",
+     "en": "A box for nighttime thoughts"
     },
     "card_type": "night_thought",
     "intro": {
      "ru": "Назовите мысли одним-двумя словами и положите в ящик. Утром, в назначенное время, откройте его: на разбор не больше пятнадцати минут.",
-     "es": "Nombra los pensamientos con una o dos palabras y ponlos en la caja. Por la mañana, a la hora acordada, ábrela: no más de quince minutos para revisarlos."
+     "es": "Nombra los pensamientos con una o dos palabras y ponlos en la caja. Por la mañana, a la hora acordada, ábrela: no más de quince minutos para revisarlos.",
+     "en": "Give each thought a word or two and put it in the box. Open it in the morning at a time you choose, for no more than fifteen minutes."
     },
     "fields": []
    },
@@ -371,11 +426,13 @@
      "id": "m1",
      "title": {
       "ru": "Утром",
-      "es": "Por la mañana"
+      "es": "Por la mañana",
+      "en": "In the morning"
      },
      "body": {
       "ru": "Откройте ящик в назначенное время. Если мысль требует решения, запишите один следующий шаг. Если нет, отметьте её как «историю» из упражнения «Разорвать круг навязчивых мыслей».",
-      "es": "Abre la caja a la hora acordada. Si un pensamiento pide una decisión, apunta un único paso siguiente. Si no, márcalo como «historia», como en el ejercicio «Romper el ciclo de los pensamientos obsesivos»."
+      "es": "Abre la caja a la hora acordada. Si un pensamiento pide una decisión, apunta un único paso siguiente. Si no, márcalo como «historia», como en el ejercicio «Romper el ciclo de los pensamientos obsesivos».",
+      "en": "Open the box at the time you chose. If a thought calls for a decision, write down one next step. If it doesn’t, label it a “story”, as in “Break the cycle of intrusive thoughts”."
      }
     }
    ],
@@ -388,56 +445,67 @@
    "group": "support2",
    "title": {
     "ru": "После срыва",
-    "es": "Después de una recaída"
+    "es": "Después de una recaída",
+    "en": "After a slip-up"
    },
    "card": {
     "ru": "Сообщение отправлено, страница открыта, хотя решение было другим. Разбираемся без упрёков: что произошло, что к этому привело и что изменить на завтра.",
-    "es": "El mensaje está enviado, la página abierta, aunque la decisión era otra. Lo revisamos sin reproches: qué pasó, qué llevó a ello y qué cambiar para mañana."
+    "es": "El mensaje está enviado, la página abierta, aunque la decisión era otra. Lo revisamos sin reproches: qué pasó, qué llevó a ello y qué cambiar para mañana.",
+    "en": "You sent the message or opened their page, even though you’d decided not to. Let’s look at it without blame: what happened, what led up to it, and what you can change for tomorrow."
    },
    "minutes": 6,
    "audio_doc_id": "program_return__slip",
    "task": {
     "title": {
      "ru": "Звено и план",
-     "es": "Eslabón y plan"
+     "es": "Eslabón y plan",
+     "en": "The weak link and your plan"
     },
     "card_type": "slip_plan",
     "intro": {
      "ru": "Запишите две строки: найденное звено и план «если… то». Счётчиков «дней без контакта» здесь нет и не будет.",
-     "es": "Escribe dos líneas: el eslabón que encontraste y un plan «si… entonces». Aquí no hay contador de «días sin contacto», ni lo habrá."
+     "es": "Escribe dos líneas: el eslabón que encontraste y un plan «si… entonces». Aquí no hay contador de «días sin contacto», ni lo habrá.",
+     "en": "Write two lines: the link in the chain you spotted, and an “if … then” plan. There are no “days of no contact” counters here, and there never will be."
     },
     "fields": [
      {
       "id": "link",
       "label": {
        "ru": "Что было раньше",
-       "es": "Qué hubo antes"
+       "es": "Qué hubo antes",
+       "en": "What led up to it"
       },
       "type": "text",
       "hint": {
        "ru": "Звено, где можно было поступить иначе: усталость, голод, одиночество, телефон под рукой",
-       "es": "El eslabón donde se podía actuar de otra manera: cansancio, hambre, soledad, el teléfono a mano"
+       "es": "El eslabón donde se podía actuar de otra manera: cansancio, hambre, soledad, el teléfono a mano",
+       "en": "The point in the chain where you could have done something different: tired, hungry, lonely, phone within reach"
       },
       "chips": [
        {
         "ru": "Усталость",
-        "es": "Cansancio"
+        "es": "Cansancio",
+        "en": "Being tired"
        },
        {
         "ru": "Голод",
-        "es": "Hambre"
+        "es": "Hambre",
+        "en": "Being hungry"
        },
        {
         "ru": "Одиночество",
-        "es": "Soledad"
+        "es": "Soledad",
+        "en": "Feeling lonely"
        },
        {
         "ru": "Алкоголь",
-        "es": "Alcohol"
+        "es": "Alcohol",
+        "en": "Drinking"
        },
        {
         "ru": "Телефон рядом",
-        "es": "El teléfono cerca"
+        "es": "El teléfono cerca",
+        "en": "Phone close by"
        }
       ]
      },
@@ -445,16 +513,19 @@
       "id": "plan",
       "label": {
        "ru": "Если …, я …",
-       "es": "Si …, yo …"
+       "es": "Si …, yo …",
+       "en": "If …, then I’ll …"
       },
       "type": "text",
       "hint": {
        "ru": "На ближайшие сутки",
-       "es": "Para las próximas veinticuatro horas"
+       "es": "Para las próximas veinticuatro horas",
+       "en": "For the next 24 hours"
       },
       "default": {
        "ru": "Если …, я …",
-       "es": "Si …, yo …"
+       "es": "Si …, yo …",
+       "en": "If …, then I’ll …"
       }
      }
     ]
@@ -464,11 +535,13 @@
      "id": "m1",
      "title": {
       "ru": "Без счёта",
-      "es": "Sin contar"
+      "es": "Sin contar",
+      "en": "No counting"
      },
      "body": {
       "ru": "Один срыв не отменяет пройденного. Серий и подсчёта дней в курсе нет: возвращаться можно в любой момент.",
-      "es": "Una recaída no anula lo recorrido. En el programa no hay rachas ni cuenta de días: puedes volver en cualquier momento."
+      "es": "Una recaída no anula lo recorrido. En el programa no hay rachas ni cuenta de días: puedes volver en cualquier momento.",
+      "en": "One slip doesn’t erase your progress. There are no streaks or day counts here, and you can come back anytime."
      }
     }
    ],
@@ -479,77 +552,91 @@
    "group": "support2",
    "title": {
     "ru": "Трудный вечер",
-    "es": "Una tarde difícil"
+    "es": "Una tarde difícil",
+    "en": "A difficult evening"
    },
    "card": {
     "ru": "У тяги есть расписание. Заранее, в спокойном состоянии, собираем план на то время суток, когда труднее всего.",
-    "es": "El impulso tiene su horario. De antemano, con calma, preparamos un plan para el momento del día en que cuesta más."
+    "es": "El impulso tiene su horario. De antemano, con calma, preparamos un plan para el momento del día en que cuesta más.",
+    "en": "Urges often run on a schedule. While you’re feeling steady, let’s plan ahead for the hardest part of your day."
    },
    "minutes": 6,
    "audio_doc_id": "program_return__evening",
    "task": {
     "title": {
      "ru": "Мой план на трудный вечер",
-     "es": "Mi plan para la tarde difícil"
+     "es": "Mi plan para la tarde difícil",
+     "en": "My plan for a difficult evening"
     },
     "card_type": "evening_plan",
     "intro": {
-     "ru": "Заполните план из пяти строк и сегодня же выполните один пункт из «Убрать лишнее». План, который лежит перед глазами, выполнить проще, чем план в голове.",
-     "es": "Rellena un plan de cinco líneas y hoy mismo cumple uno de los puntos de «Quitar de en medio». Un plan que tienes delante es más fácil de cumplir que uno que solo está en la cabeza."
+     "ru": "Заполните план из пяти строк и сегодня же выполните один пункт из «До него я убираю…». План, который лежит перед глазами, выполнить проще, чем план в голове.",
+     "es": "Rellena un plan de cinco líneas y hoy mismo cumple uno de los puntos de «Antes de ella quito de en medio…». Un plan que tienes delante es más fácil de cumplir que uno que solo está en la cabeza.",
+     "en": "Fill in your five-line plan, then do one thing from “Before it hits, I’ll clear away…” today. A plan you can see is much easier to follow than one you keep in your head."
     },
     "fields": [
      {
       "id": "hour",
       "label": {
        "ru": "Мой трудный час",
-       "es": "Mi hora difícil"
+       "es": "Mi hora difícil",
+       "en": "My hardest time"
       },
       "type": "text",
       "hint": {
        "ru": "Время и место, когда тянет сильнее всего",
-       "es": "La hora y el lugar en que el impulso es más fuerte"
+       "es": "La hora y el lugar en que el impulso es más fuerte",
+       "en": "When and where the urge tends to be strongest"
       }
      },
      {
       "id": "time",
       "label": {
        "ru": "Время для напоминания",
-       "es": "Hora del recordatorio"
+       "es": "Hora del recordatorio",
+       "en": "Reminder time"
       },
       "type": "time",
       "notify_before": 30,
       "notify_body": {
        "ru": "Скоро ваш трудный час. Ваш план на вечер ждёт в курсе «Вернуться к себе».",
-       "es": "Se acerca tu hora difícil. Tu plan para la tarde te espera en el programa «Volver a ti»."
+       "es": "Se acerca tu hora difícil. Tu plan para la tarde te espera en el programa «Volver a ti».",
+       "en": "Your hardest time is coming up. Your evening plan is waiting for you in “Coming back to yourself”."
       }
      },
      {
       "id": "remove",
       "label": {
        "ru": "До него я убираю…",
-       "es": "Antes de ella quito de en medio…"
+       "es": "Antes de ella quito de en medio…",
+       "en": "Before it hits, I’ll clear away…"
       },
       "type": "text",
       "hint": {
        "ru": "Что можно изменить заранее",
-       "es": "Lo que se puede cambiar de antemano"
+       "es": "Lo que se puede cambiar de antemano",
+       "en": "Changes you can make ahead of time"
       },
       "chips": [
        {
         "ru": "Отключить уведомления от этого человека",
-        "es": "Silenciar las notificaciones de esa persona"
+        "es": "Silenciar las notificaciones de esa persona",
+        "en": "Mute their notifications"
        },
        {
         "ru": "Убрать переписку из закреплённых",
-        "es": "Quitar la conversación de los chats fijados"
+        "es": "Quitar la conversación de los chats fijados",
+        "en": "Unpin our chat"
        },
        {
         "ru": "Телефон на зарядку в другую комнату",
-        "es": "Poner el teléfono a cargar en otra habitación"
+        "es": "Poner el teléfono a cargar en otra habitación",
+        "en": "Charge my phone in another room"
        },
        {
         "ru": "Сложить фото и вещи в коробку",
-        "es": "Guardar las fotos y los objetos en una caja"
+        "es": "Guardar las fotos y los objetos en una caja",
+        "en": "Box up photos and their things"
        }
       ]
      },
@@ -557,33 +644,40 @@
       "id": "doing",
       "label": {
        "ru": "В это время я занимаюсь…",
-       "es": "A esa hora me ocupo de…"
+       "es": "A esa hora me ocupo de…",
+       "en": "During that time, I’ll…"
       },
       "type": "text",
       "hint": {
        "ru": "Выполнимое дело, лучше руками или телом",
-       "es": "Algo factible, mejor con las manos o con el cuerpo"
+       "es": "Algo factible, mejor con las manos o con el cuerpo",
+       "en": "Something doable, ideally using your hands or body"
       },
       "chips": [
        {
         "ru": "Душ или ванна",
-        "es": "Una ducha o un baño"
+        "es": "Una ducha o un baño",
+        "en": "Take a shower or bath"
        },
        {
         "ru": "Прогулка вокруг квартала",
-        "es": "Un paseo alrededor de la manzana"
+        "es": "Un paseo alrededor de la manzana",
+        "en": "Walk around the block"
        },
        {
         "ru": "Готовка на завтра",
-        "es": "Cocinar para mañana"
+        "es": "Cocinar para mañana",
+        "en": "Prep food for tomorrow"
        },
        {
         "ru": "Фильм не про любовь",
-        "es": "Una película que no sea de amor"
+        "es": "Una película que no sea de amor",
+        "en": "Watch something that isn’t a love story"
        },
        {
         "ru": "Растяжка",
-        "es": "Estiramientos"
+        "es": "Estiramientos",
+        "en": "Stretch"
        }
       ]
      },
@@ -591,24 +685,28 @@
       "id": "people",
       "label": {
        "ru": "И пишу или звоню…",
-       "es": "Y escribo o llamo a…"
+       "es": "Y escribo o llamo a…",
+       "en": "And I’ll text or call…"
       },
       "type": "text",
       "hint": {
        "ru": "Кому можно написать вечером без повода",
-       "es": "A quién puedes escribir por la tarde sin motivo"
+       "es": "A quién puedes escribir por la tarde sin motivo",
+       "en": "Someone you can text in the evening, no reason needed"
       }
      },
      {
       "id": "plan_b",
       "label": {
        "ru": "Если меня потянет написать…",
-       "es": "Si me entran ganas de escribir…"
+       "es": "Si me entran ganas de escribir…",
+       "en": "If I get the urge to text them…"
       },
       "type": "text",
       "default": {
        "ru": "Я включу короткую запись «Острая волна» и сделаю десять длинных выдохов",
-       "es": "Pondré el audio corto «Ola aguda» y haré diez exhalaciones largas"
+       "es": "Pondré el audio corto «Ola aguda» y haré diez exhalaciones largas",
+       "en": "I’ll play the short “Sharp wave” recording and take ten slow, long exhales"
       }
      }
     ]
@@ -618,11 +716,13 @@
      "id": "m1",
      "title": {
       "ru": "Сегодня",
-      "es": "Hoy"
+      "es": "Hoy",
+      "en": "Today"
      },
      "body": {
       "ru": "Выполните один пункт из «До него я убираю…». Если что-то не подошло, замените пункт. Вы не сдаёте экзамен, вы подбираете то, что подходит именно вам.",
-      "es": "Cumple un punto de «Antes de ella quito de en medio…». Si algo no encaja, cámbialo. No estás haciendo un examen: estás eligiendo lo que te sirve a ti."
+      "es": "Cumple un punto de «Antes de ella quito de en medio…». Si algo no encaja, cámbialo. No estás haciendo un examen: estás eligiendo lo que te sirve a ti.",
+      "en": "Do one thing from “Before it hits, I’ll clear away…”. If something doesn’t work for you, swap it out. This isn’t a test. You’re finding what fits you."
      }
     }
    ],
@@ -633,68 +733,81 @@
    "group": "main",
    "title": {
     "ru": "Когда меня тянет к нему или к ней",
-    "es": "Cuando siento atracción por esa persona"
+    "es": "Cuando siento atracción por esa persona",
+    "en": "When I’m drawn to them"
    },
    "card": {
     "ru": "Желание написать может быть очень сильным, и всё же это не приказ. Учимся замечать тягу и пережидать её пик, ничего не делая.",
-    "es": "El deseo de escribir puede ser muy fuerte, y aun así no es una orden. Aprendemos a notar el impulso y a esperar su pico sin hacer nada."
+    "es": "El deseo de escribir puede ser muy fuerte, y aun así no es una orden. Aprendemos a notar el impulso y a esperar su pico sin hacer nada.",
+    "en": "The urge to reach out can be intense, but it isn’t an order. Here we practice noticing it and riding it out until it peaks and passes."
    },
    "minutes": 7,
    "audio_doc_id": "program_return__urge",
    "task": {
     "title": {
      "ru": "Моя пауза",
-     "es": "Mi pausa"
+     "es": "Mi pausa",
+     "en": "My pause"
     },
     "card_type": "urge_pause",
     "intro": {
      "ru": "При ближайшей тяге выполните «стоп, назови, десять дыханий» один раз и отметьте три вещи. Оценивается не решение, а сам факт паузы.",
-     "es": "La próxima vez que sientas el impulso, haz una vez «para, nómbralo, diez respiraciones» y anota tres cosas. No se valora la decisión, sino el hecho mismo de la pausa."
+     "es": "La próxima vez que sientas el impulso, haz una vez «para, nómbralo, diez respiraciones» y anota tres cosas. No se valora la decisión, sino el hecho mismo de la pausa.",
+     "en": "Next time the urge shows up, try “stop, name it, ten breaths” once and note three things. What counts isn’t what you decide. It’s that you paused."
     },
     "fields": [
      {
       "id": "trigger",
       "label": {
        "ru": "Что послужило толчком",
-       "es": "Qué lo desencadenó"
+       "es": "Qué lo desencadenó",
+       "en": "What set it off"
       },
       "type": "text",
       "hint": {
        "ru": "Молчание, напоминание, неопределённость…",
-       "es": "Silencio, un recordatorio, incertidumbre…"
+       "es": "Silencio, un recordatorio, incertidumbre…",
+       "en": "Silence, a reminder, not knowing…"
       }
      },
      {
       "id": "word",
       "label": {
        "ru": "Какое слово подошло чувству",
-       "es": "Qué palabra encajó con el sentimiento"
+       "es": "Qué palabra encajó con el sentimiento",
+       "en": "The word that fit the feeling"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Тревога",
-        "es": "Ansiedad"
+        "es": "Ansiedad",
+        "en": "Anxiety"
        },
        {
         "ru": "Одиночество",
-        "es": "Soledad"
+        "es": "Soledad",
+        "en": "Feeling lonely"
        },
        {
         "ru": "Обида",
-        "es": "Resentimiento"
+        "es": "Resentimiento",
+        "en": "Hurt"
        },
        {
         "ru": "Пустота",
-        "es": "Vacío"
+        "es": "Vacío",
+        "en": "Emptiness"
        },
        {
         "ru": "Стыд",
-        "es": "Vergüenza"
+        "es": "Vergüenza",
+        "en": "Shame"
        },
        {
         "ru": "Тоска",
-        "es": "Añoranza"
+        "es": "Añoranza",
+        "en": "Longing"
        }
       ]
      },
@@ -702,7 +815,8 @@
       "id": "decision",
       "label": {
        "ru": "Что было решено после паузы",
-       "es": "Qué decidí después de la pausa"
+       "es": "Qué decidí después de la pausa",
+       "en": "What I decided after pausing"
       },
       "type": "text"
      },
@@ -710,13 +824,15 @@
       "id": "urge",
       "label": {
        "ru": "Сила тяги, от 0 до 10",
-       "es": "Intensidad del impulso, de 0 a 10"
+       "es": "Intensidad del impulso, de 0 a 10",
+       "en": "How strong the urge is, 0 to 10"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Тяга написать или проверить",
-        "es": "Impulso de escribir o comprobar"
+        "es": "Impulso de escribir o comprobar",
+        "en": "Urge to text or check"
        },
        "kind": "negative"
       }
@@ -728,11 +844,13 @@
      "id": "m1",
      "title": {
       "ru": "Стоп, назови, десять дыханий",
-      "es": "Para, nómbralo, diez respiraciones"
+      "es": "Para, nómbralo, diez respiraciones",
+      "en": "Stop, name it, ten breaths"
      },
      "body": {
       "ru": "Когда потянет: остановиться, назвать про себя чувство одним словом, сделать десять длинных выдохов. Решать ничего не нужно. Иногда написать бывает нормальным решением, но не на пике.",
-      "es": "Cuando te entre el impulso: detente, nombra para ti el sentimiento con una palabra y haz diez exhalaciones largas. No hace falta decidir nada. A veces escribir es una decisión normal, pero no en el pico."
+      "es": "Cuando te entre el impulso: detente, nombra para ti el sentimiento con una palabra y haz diez exhalaciones largas. No hace falta decidir nada. A veces escribir es una decisión normal, pero no en el pico.",
+      "en": "When the urge hits, stop, name the feeling silently in one word, and take ten long exhales. You don’t have to decide anything. Sometimes reaching out is a fine choice, just not at the peak."
      }
     }
    ],
@@ -743,42 +861,49 @@
    "group": "main",
    "title": {
     "ru": "Разорвать круг навязчивых мыслей",
-    "es": "Romper el ciclo de los pensamientos obsesivos"
+    "es": "Romper el ciclo de los pensamientos obsesivos",
+    "en": "Break the cycle of intrusive thoughts"
    },
    "card": {
     "ru": "Мысли об этом человеке идут по кругу? Запрещать их бесполезно. Учимся замечать мысль, называть её и возвращать внимание туда, где вы сейчас.",
-    "es": "¿Los pensamientos sobre esa persona dan vueltas en círculo? Prohibirlos no sirve. Aprendemos a notar el pensamiento, ponerle nombre y devolver la atención a donde estás ahora."
+    "es": "¿Los pensamientos sobre esa persona dan vueltas en círculo? Prohibirlos no sirve. Aprendemos a notar el pensamiento, ponerle nombre y devolver la atención a donde estás ahora.",
+    "en": "Do thoughts about them keep looping? Trying to ban them doesn’t work. Here we practice noticing a thought, naming it, and coming back to where you are right now."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__thoughts",
    "task": {
     "title": {
      "ru": "Мои истории",
-     "es": "Mis historias"
+     "es": "Mis historias",
+     "en": "My stories"
     },
     "card_type": "thought_stories",
     "intro": {
      "ru": "Запишите названия двух-трёх своих «историй», то есть мыслей, которые возвращаются чаще всего. Короткое название, как у фильма.",
-     "es": "Escribe los títulos de dos o tres de tus «historias»: los pensamientos que vuelven con más frecuencia. Un título corto, como el de una película."
+     "es": "Escribe los títulos de dos o tres de tus «historias»: los pensamientos que vuelven con más frecuencia. Un título corto, como el de una película.",
+     "en": "Give a name to two or three of your “stories”, the thoughts that visit most often. Keep it short, like a movie title."
     },
     "fields": [
      {
       "id": "s1",
       "label": {
        "ru": "История 1",
-       "es": "Historia 1"
+       "es": "Historia 1",
+       "en": "Story 1"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Он обо мне забыл», «Всё было зря»",
-       "es": "Por ejemplo: «Se ha olvidado de mí», «Todo fue en vano»"
+       "es": "Por ejemplo: «Se ha olvidado de mí», «Todo fue en vano»",
+       "en": "For example: “They’ve already forgotten me” or “It was all for nothing”"
       }
      },
      {
       "id": "s2",
       "label": {
        "ru": "История 2",
-       "es": "Historia 2"
+       "es": "Historia 2",
+       "en": "Story 2"
       },
       "type": "text"
      },
@@ -786,12 +911,14 @@
       "id": "s3",
       "label": {
        "ru": "История 3",
-       "es": "Historia 3"
+       "es": "Historia 3",
+       "en": "Story 3"
       },
       "type": "text",
       "hint": {
        "ru": "Необязательно",
-       "es": "Opcional"
+       "es": "Opcional",
+       "en": "Optional"
       },
       "optional": true
      }
@@ -802,11 +929,13 @@
      "id": "m1",
      "title": {
       "ru": "Замечаю мысль",
-      "es": "Noto el pensamiento"
+      "es": "Noto el pensamiento",
+      "en": "Noticing a thought"
      },
      "body": {
       "ru": "В течение дня один раз поймайте любую из историй: «замечаю мысль», назвать её по имени, вернуть внимание в руки.",
-      "es": "A lo largo del día, atrapa una vez cualquiera de las historias: «noto el pensamiento», nómbrala por su nombre y devuelve la atención a las manos."
+      "es": "A lo largo del día, atrapa una vez cualquiera de las historias: «noto el pensamiento», nómbrala por su nombre y devuelve la atención a las manos.",
+      "en": "Once today, catch one of your stories: say “I’m noticing a thought”, call it by its name, and bring your attention back to what your hands are doing."
      }
     }
    ]
@@ -816,11 +945,13 @@
    "group": "main",
    "title": {
     "ru": "Ловушки мышления",
-    "es": "Trampas del pensamiento"
+    "es": "Trampas del pensamiento",
+    "en": "Thinking traps"
    },
    "card": {
     "ru": "После расставания боль подсказывает мысли, которые звучат как факты: «всё было зря», «никогда не будет лучше», «со мной что-то не так». Чаще всего это не факты, а привычные ловушки мышления. Здесь мы учимся замечать, какая из них включилась. Спорить с мыслью пока не нужно.",
-    "es": "Tras una ruptura, el dolor sugiere pensamientos que suenan a hechos: «todo fue en vano», «nunca estaré mejor», «algo va mal en mí». La mayoría de las veces no son hechos, sino trampas habituales del pensamiento. Aquí aprendemos a notar cuál se ha activado. Por ahora no hace falta discutir con el pensamiento."
+    "es": "Tras una ruptura, el dolor sugiere pensamientos que suenan a hechos: «todo fue en vano», «nunca estaré mejor», «algo va mal en mí». La mayoría de las veces no son hechos, sino trampas habituales del pensamiento. Aquí aprendemos a notar cuál se ha activado. Por ahora no hace falta discutir con el pensamiento.",
+    "en": "After a breakup, pain hands you thoughts that sound like facts: “It was all for nothing”, “It’ll never get better”, “There’s something wrong with me”. More often than not, these aren’t facts but familiar thinking traps. Here we practice spotting which one has kicked in. No need to argue with the thought yet."
    },
    "minutes": 8,
    "audio_doc_id": null,
@@ -828,57 +959,68 @@
    "task": {
     "title": {
      "ru": "Моя ловушка",
-     "es": "Mi trampa"
+     "es": "Mi trampa",
+     "en": "My trap"
     },
     "card_type": "thinking_trap",
     "intro": {
      "ru": "Выберите одну мысль, которая сегодня болит сильнее всего. Запишите её так, как она звучит в голове, и назовите ловушку.",
-     "es": "Elige un pensamiento que hoy duela más. Anótalo tal como suena en tu cabeza y ponle nombre a la trampa."
+     "es": "Elige un pensamiento que hoy duela más. Anótalo tal como suena en tu cabeza y ponle nombre a la trampa.",
+     "en": "Pick the one thought that hurts most today. Write it down exactly as it sounds in your head, then name the trap."
     },
     "fields": [
      {
       "id": "thought",
       "label": {
        "ru": "Мысль, как она звучит",
-       "es": "El pensamiento, tal como suena"
+       "es": "El pensamiento, tal como suena",
+       "en": "The thought, word for word"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Мне больше никто не будет нужен»",
-       "es": "Por ejemplo: «Nadie más me va a querer»"
+       "es": "Por ejemplo: «Nadie más me va a querer»",
+       "en": "For example: “I’ll never be wanted again”"
       }
      },
      {
       "id": "trap",
       "label": {
        "ru": "Какая это ловушка",
-       "es": "Qué trampa es"
+       "es": "Qué trampa es",
+       "en": "Which trap is it?"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Катастрофизация",
-        "es": "Catastrofismo"
+        "es": "Catastrofismo",
+        "en": "Catastrophizing"
        },
        {
         "ru": "Всё или ничего",
-        "es": "Todo o nada"
+        "es": "Todo o nada",
+        "en": "All or nothing"
        },
        {
         "ru": "Приговор себе",
-        "es": "Sentencia sobre ti"
+        "es": "Sentencia sobre ti",
+        "en": "Labeling myself"
        },
        {
         "ru": "Чтение мыслей",
-        "es": "Lectura de pensamientos"
+        "es": "Lectura de pensamientos",
+        "en": "Mind reading"
        },
        {
         "ru": "Долженствование",
-        "es": "Deberías"
+        "es": "Deberías",
+        "en": "“Should” statements"
        },
        {
         "ru": "Рассуждение по чувству",
-        "es": "Razonar desde el sentimiento"
+        "es": "Razonar desde el sentimiento",
+        "en": "Emotional reasoning"
        }
       ]
      },
@@ -886,13 +1028,15 @@
       "id": "belief",
       "label": {
        "ru": "Насколько ты в это веришь сейчас, от 0 до 10",
-       "es": "Cuánto lo crees ahora, de 0 a 10"
+       "es": "Cuánto lo crees ahora, de 0 a 10",
+       "en": "How much do you believe it right now, 0 to 10?"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Вера в тяжёлую мысль",
-        "es": "Creencia en el pensamiento difícil"
+        "es": "Creencia en el pensamiento difícil",
+        "en": "How true the painful thought feels"
        },
        "kind": "negative"
       }
@@ -904,11 +1048,13 @@
      "id": "m1",
      "title": {
       "ru": "Шесть частых ловушек",
-      "es": "Seis trampas frecuentes"
+      "es": "Seis trampas frecuentes",
+      "en": "Six common thinking traps"
      },
      "body": {
       "ru": "• Катастрофизация: «Никогда не будет лучше», «Я этого не переживу».\n• Всё или ничего: «Это была единственная любовь», «Всё было зря».\n• Приговор себе: «Со мной что-то не так», «Меня невозможно любить».\n• Чтение мыслей: «Он уже забыл меня», «Все видят, как мне плохо».\n• Долженствование: «Надо было заметить раньше», «Нужно быстрее прийти в себя».\n• Рассуждение по чувству: «Мне так больно, значит, всё безнадёжно».",
-      "es": "• Catastrofismo: «Nunca estaré mejor», «No lo voy a superar».\n• Todo o nada: «Fue el único amor», «Todo fue en vano».\n• Sentencia sobre ti: «Algo va mal en mí», «Es imposible quererme».\n• Lectura de pensamientos: «Ya me ha olvidado», «Todos ven lo mal que estoy».\n• Deberías: «Tendría que haberlo notado antes», «Debería recuperarme más rápido».\n• Razonar desde el sentimiento: «Me duele tanto que todo es una causa perdida»."
+      "es": "• Catastrofismo: «Nunca estaré mejor», «No lo voy a superar».\n• Todo o nada: «Fue el único amor», «Todo fue en vano».\n• Sentencia sobre ti: «Algo va mal en mí», «Es imposible quererme».\n• Lectura de pensamientos: «Ya me ha olvidado», «Todos ven lo mal que estoy».\n• Deberías: «Tendría que haberlo notado antes», «Debería recuperarme más rápido».\n• Razonar desde el sentimiento: «Me duele tanto que todo es una causa perdida».",
+      "en": "• Catastrophizing: “It’ll never get better.” “I won’t survive this.”\n• All-or-nothing thinking: “That was my only chance at love.” “It was all for nothing.”\n• Labeling yourself: “There’s something wrong with me.” “I’m unlovable.”\n• Mind reading: “They’ve already forgotten me.” “Everyone can see what a mess I am.”\n• “Should” statements: “I should have seen it coming.” “I should be over this by now.”\n• Emotional reasoning: “It hurts this much, so it must be hopeless.”"
      },
      "required": true
     },
@@ -916,17 +1062,20 @@
      "id": "m2",
      "title": {
       "ru": "Мысль не равна факту",
-      "es": "Un pensamiento no es un hecho"
+      "es": "Un pensamiento no es un hecho",
+      "en": "Thoughts aren’t facts"
      },
      "body": {
       "ru": "Мысль, которая приходит вместе с сильным чувством, кажется правдивее, чем она есть. Заметить ловушку не значит согласиться с мыслью или спорить с собой: это просто шаг назад. Если мысли идут по кругу и не отпускают, вернитесь к уроку «Разорвать круг навязчивых мыслей». Если очень тяжело, начните с «Острой волны».",
-      "es": "Un pensamiento que llega junto con un sentimiento fuerte parece más cierto de lo que es. Notar la trampa no significa darle la razón al pensamiento ni discutir contigo: es solo dar un paso atrás. Si los pensamientos dan vueltas y no te sueltan, vuelve a la lección «Romper el ciclo de los pensamientos obsesivos». Si ahora es muy duro, empieza por la «Ola aguda»."
+      "es": "Un pensamiento que llega junto con un sentimiento fuerte parece más cierto de lo que es. Notar la trampa no significa darle la razón al pensamiento ni discutir contigo: es solo dar un paso atrás. Si los pensamientos dan vueltas y no te sueltan, vuelve a la lección «Romper el ciclo de los pensamientos obsesivos». Si ahora es muy duro, empieza por la «Ola aguda».",
+      "en": "A thought that comes with a strong feeling seems truer than it is. Spotting the trap doesn’t mean you agree with the thought or have to fight with yourself. It’s simply a step back. If your thoughts keep looping and won’t let go, revisit “Break the cycle of intrusive thoughts”. If things feel very hard, start with “Sharp wave”."
      }
     }
    ],
    "basis": {
     "ru": "Это приём из когнитивной модели Бека: чувства связаны с тем, как человек оценивает события, а устойчивые искажения можно распознавать. Метод изучен в основном при депрессии и тревоге, чаще с участием специалиста; перенос на расставание теоретический. В курсе он помогает замечать мысль, а не заменяет работу со специалистом.",
-    "es": "Es un recurso del modelo cognitivo de Beck: los sentimientos se relacionan con cómo la persona valora los hechos, y las distorsiones persistentes se pueden reconocer. El método se ha estudiado sobre todo en la depresión y la ansiedad, casi siempre con un profesional; su aplicación a la ruptura es teórica. En el curso sirve para notar el pensamiento y no sustituye el trabajo con un profesional."
+    "es": "Es un recurso del modelo cognitivo de Beck: los sentimientos se relacionan con cómo la persona valora los hechos, y las distorsiones persistentes se pueden reconocer. El método se ha estudiado sobre todo en la depresión y la ansiedad, casi siempre con un profesional; su aplicación a la ruptura es teórica. En el curso sirve para notar el pensamiento y no sustituye el trabajo con un profesional.",
+    "en": "This technique comes from Beck’s cognitive model: how we interpret events shapes how we feel, and we can learn to recognize recurring distortions. It has mostly been studied in depression and anxiety, usually with a therapist; applying it to breakups is a theoretical extension. In this course it helps you notice a thought. It doesn’t replace working with a professional."
    },
    "basis_refs": [
     "beck1979",
@@ -938,11 +1087,13 @@
    "group": "main",
    "title": {
     "ru": "Проверить мысль",
-    "es": "Poner a prueba un pensamiento"
+    "es": "Poner a prueba un pensamiento",
+    "en": "Put the thought to the test"
    },
    "card": {
     "ru": "Теперь возьмём ту же мысль и посмотрим на неё как на гипотезу. Мы не заменяем её «позитивной». Мы ищем формулировку, которая точнее и с которой можно жить.",
-    "es": "Ahora tomemos el mismo pensamiento y miremos como una hipótesis. No lo sustituimos por uno «positivo». Buscamos una formulación más exacta y con la que se pueda vivir."
+    "es": "Ahora tomemos el mismo pensamiento y miremos como una hipótesis. No lo sustituimos por uno «positivo». Buscamos una formulación más exacta y con la que se pueda vivir.",
+    "en": "Now let’s take that thought and treat it as a guess rather than a fact. We won’t swap it for a “positive” one. We’re looking for something more accurate that you can actually live with."
    },
    "minutes": 10,
    "audio_doc_id": null,
@@ -950,19 +1101,22 @@
    "task": {
     "title": {
      "ru": "Мысль, которая точнее",
-     "es": "Un pensamiento más exacto"
+     "es": "Un pensamiento más exacto",
+     "en": "A more balanced thought"
     },
     "card_type": "thought_check",
     "intro": {
      "ru": "Возьмите мысль из прошлого урока или новую и пройдите по вопросам. Доказывать что-то себе на пике боли не нужно: можно вернуться к заданию позже.",
-     "es": "Toma el pensamiento de la lección anterior o uno nuevo y recorre las preguntas. No hace falta demostrarte nada en el pico del dolor: puedes volver a la tarea más tarde."
+     "es": "Toma el pensamiento de la lección anterior o uno nuevo y recorre las preguntas. No hace falta demostrarte nada en el pico del dolor: puedes volver a la tarea más tarde.",
+     "en": "Take the thought from the last lesson, or a new one, and go through the questions. You don’t have to prove anything to yourself while the pain is at its worst. You can come back to this later."
     },
     "fields": [
      {
       "id": "thought",
       "label": {
        "ru": "Мысль",
-       "es": "El pensamiento"
+       "es": "El pensamiento",
+       "en": "The thought"
       },
       "type": "text"
      },
@@ -970,7 +1124,8 @@
       "id": "for",
       "label": {
        "ru": "Что говорит за неё",
-       "es": "Qué dice a su favor"
+       "es": "Qué dice a su favor",
+       "en": "Evidence for it"
       },
       "type": "text"
      },
@@ -978,7 +1133,8 @@
       "id": "against",
       "label": {
        "ru": "Что говорит против: факты, прошлый опыт, слова близкого",
-       "es": "Qué dice en contra: hechos, experiencias pasadas, palabras de alguien cercano"
+       "es": "Qué dice en contra: hechos, experiencias pasadas, palabras de alguien cercano",
+       "en": "Evidence against it: facts, past experience, what someone close would say"
       },
       "type": "text"
      },
@@ -986,25 +1142,29 @@
       "id": "precise",
       "label": {
        "ru": "Как сказать точнее",
-       "es": "Cómo decirlo con más exactitud"
+       "es": "Cómo decirlo con más exactitud",
+       "en": "A more balanced way to say it"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Мне очень больно, и это не значит, что…»",
-       "es": "Por ejemplo: «Me duele mucho, y eso no significa que…»"
+       "es": "Por ejemplo: «Me duele mucho, y eso no significa que…»",
+       "en": "For example: “This really hurts, and that doesn’t mean…”"
       }
      },
      {
       "id": "belief",
       "label": {
        "ru": "Насколько ты веришь прежней мысли сейчас, от 0 до 10",
-       "es": "Cuánto crees ahora el pensamiento anterior, de 0 a 10"
+       "es": "Cuánto crees ahora el pensamiento anterior, de 0 a 10",
+       "en": "How much do you believe the original thought now, 0 to 10?"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Вера в прежнюю мысль",
-        "es": "Creencia en el pensamiento anterior"
+        "es": "Creencia en el pensamiento anterior",
+        "en": "How true the old thought feels"
        },
        "kind": "negative"
       }
@@ -1016,11 +1176,13 @@
      "id": "m1",
      "title": {
       "ru": "Пять вопросов к мысли",
-      "es": "Cinco preguntas al pensamiento"
+      "es": "Cinco preguntas al pensamiento",
+      "en": "Five questions to ask a thought"
      },
      "body": {
       "ru": "1. Что говорит в пользу этой мысли?\n2. Что говорит против, в том числе то, что боль не даёт заметить?\n3. Что вы сказали бы близкому человеку, который так думает?\n4. Что в этой мысли правда, а что преувеличение?\n5. Как сказать то же самое точнее?",
-      "es": "1. ¿Qué apoya este pensamiento?\n2. ¿Qué habla en contra, incluso lo que el dolor no te deja ver?\n3. ¿Qué le dirías a alguien cercano que piensa así?\n4. ¿Qué hay de cierto en este pensamiento y qué de exagerado?\n5. ¿Cómo decir lo mismo con más exactitud?"
+      "es": "1. ¿Qué apoya este pensamiento?\n2. ¿Qué habla en contra, incluso lo que el dolor no te deja ver?\n3. ¿Qué le dirías a alguien cercano que piensa así?\n4. ¿Qué hay de cierto en este pensamiento y qué de exagerado?\n5. ¿Cómo decir lo mismo con más exactitud?",
+      "en": "1. What supports this thought?\n2. What doesn’t fit, including things the pain makes hard to see?\n3. What would you say to someone you love who thought this way?\n4. Which part is true, and which part is magnified?\n5. How could you put it more accurately?"
      },
      "required": true
     },
@@ -1028,18 +1190,21 @@
      "id": "m2",
      "title": {
       "ru": "Когда это не работает",
-      "es": "Cuándo esto no funciona"
+      "es": "Cuándo esto no funciona",
+      "en": "When this doesn’t help"
      },
      "body": {
       "ru": "Если боль слишком сильная, отложите задание: доказывать что-то себе на пике не нужно. Если в отношениях были насилие, унижения или страх, не ищите «хорошее» ради равновесия и не убеждайте себя, что «всё было не так плохо»: точная мысль включает и это. Если приходят мысли причинить себе вред, откройте страницу помощи.",
-      "es": "Si el dolor es demasiado fuerte, deja la tarea para más tarde: no hace falta demostrarte nada en el pico. Si en la relación hubo violencia, humillaciones o miedo, no busques «lo bueno» para equilibrar ni te convenzas de que «no fue para tanto»: un pensamiento exacto también incluye eso. Si te vienen pensamientos de hacerte daño, abre la página de ayuda."
+      "es": "Si el dolor es demasiado fuerte, deja la tarea para más tarde: no hace falta demostrarte nada en el pico. Si en la relación hubo violencia, humillaciones o miedo, no busques «lo bueno» para equilibrar ni te convenzas de que «no fue para tanto»: un pensamiento exacto también incluye eso. Si te vienen pensamientos de hacerte daño, abre la página de ayuda.",
+      "en": "If the pain is too strong, set this aside. You don’t need to prove anything to yourself at the peak. If there was violence, humiliation or fear in the relationship, don’t go hunting for the “good side” to balance things out, or talk yourself into believing it “wasn’t that bad”. An accurate thought includes what happened. If you’re having thoughts of hurting yourself, open the help page."
      },
      "required": true
     }
    ],
    "basis": {
     "ru": "Те же основы, что в уроке «Ловушки мышления»: когнитивная модель Бека. Проверка мысли вопросами изучена в основном в терапии со специалистом при депрессии и тревоге; для расставания это теоретический перенос.",
-    "es": "Las mismas bases que en la lección «Trampas del pensamiento»: el modelo cognitivo de Beck. Comprobar el pensamiento con preguntas se ha estudiado sobre todo en terapia con un profesional en depresión y ansiedad; para la ruptura es una aplicación teórica."
+    "es": "Las mismas bases que en la lección «Trampas del pensamiento»: el modelo cognitivo de Beck. Comprobar el pensamiento con preguntas se ha estudiado sobre todo en terapia con un profesional en depresión y ansiedad; para la ruptura es una aplicación teórica.",
+    "en": "Same foundation as “Thinking traps”: Beck’s cognitive model. Questioning thoughts has mostly been studied in therapy for depression and anxiety; applying it to breakups is a theoretical extension."
    },
    "basis_refs": [
     "beck1979",
@@ -1051,42 +1216,49 @@
    "group": "main",
    "title": {
     "ru": "Вернуть себе собственную ценность",
-    "es": "Recupera tu propio valor"
+    "es": "Recupera tu propio valor",
+    "en": "Reclaiming your own worth"
    },
    "card": {
     "ru": "Когда важный человек отдаляется, легко решить: «со мной что-то не так». Учимся отделять то, что произошло, от приговора себе и говорить с собой по-человечески.",
-    "es": "Cuando una persona importante se aleja, es fácil concluir: «algo va mal en mí». Aprendemos a separar lo que ha pasado de una sentencia sobre ti y a hablarte con humanidad."
+    "es": "Cuando una persona importante se aleja, es fácil concluir: «algo va mal en mí». Aprendemos a separar lo que ha pasado de una sentencia sobre ti y a hablarte con humanidad.",
+    "en": "When someone who matters pulls away, it’s easy to conclude that something must be wrong with you. Here we practice separating what happened from a verdict on who you are, and speaking to yourself with kindness."
    },
    "minutes": 8,
    "audio_doc_id": "program_return__worth",
    "task": {
     "title": {
      "ru": "Три предложения себе",
-     "es": "Tres frases para ti"
+     "es": "Tres frases para ti",
+     "en": "Three sentences to yourself"
     },
     "card_type": "letter_to_self",
     "intro": {
      "ru": "Напишите себе три предложения от лица близкого человека, начав со своего имени. Перечитайте при следующем приступе самокритики.",
-     "es": "Escríbete tres frases con la voz de alguien cercano, empezando por tu nombre. Vuelve a leerlas en el próximo ataque de autocrítica."
+     "es": "Escríbete tres frases con la voz de alguien cercano, empezando por tu nombre. Vuelve a leerlas en el próximo ataque de autocrítica.",
+     "en": "Write yourself three sentences in the voice of someone who cares about you, starting with your name. Read them again the next time your inner critic speaks up."
     },
     "fields": [
      {
       "id": "fact",
       "label": {
        "ru": "Что произошло (факт)",
-       "es": "Qué ha pasado (el hecho)"
+       "es": "Qué ha pasado (el hecho)",
+       "en": "What happened (the fact)"
       },
       "type": "text",
       "hint": {
        "ru": "«Имя, …»",
-       "es": "«Nombre, …»"
+       "es": "«Nombre, …»",
+       "en": "“Your name, …”"
       }
      },
      {
       "id": "feel",
       "label": {
        "ru": "Что ты чувствуешь",
-       "es": "Qué sientes"
+       "es": "Qué sientes",
+       "en": "What you’re feeling"
       },
       "type": "text"
      },
@@ -1094,7 +1266,8 @@
       "id": "notme",
       "label": {
        "ru": "Что это не говорит о тебе",
-       "es": "Lo que esto no dice de ti"
+       "es": "Lo que esto no dice de ti",
+       "en": "What this doesn’t say about you"
       },
       "type": "text"
      }
@@ -1105,11 +1278,13 @@
      "id": "m1",
      "title": {
       "ru": "Перечитать",
-      "es": "Volver a leer"
+      "es": "Volver a leer",
+      "en": "Read it again"
      },
      "body": {
       "ru": "При самокритике откройте эту карточку в «Моей библиотеке» и прочитайте её вслух.",
-      "es": "Cuando te autocritiques, abre esta tarjeta en «Mi biblioteca» y léela en voz alta."
+      "es": "Cuando te autocritiques, abre esta tarjeta en «Mi biblioteca» y léela en voz alta.",
+      "en": "When you’re being hard on yourself, open this card in “My library” and read it out loud."
      }
     }
    ]
@@ -1119,42 +1294,49 @@
    "group": "main",
    "title": {
     "ru": "Принятие своих неудобных черт",
-    "es": "Aceptar tus rasgos incómodos"
+    "es": "Aceptar tus rasgos incómodos",
+    "en": "Accepting your uncomfortable traits"
    },
    "card": {
     "ru": "Есть черта, за которую стыдно и которую хочется спрятать, особенно от того, чьё внимание важно. Учимся смотреть на неё без приговора и отличать принятие от смирения.",
-    "es": "Hay un rasgo del que te avergüenzas y que quieres esconder, sobre todo de quien te importa. Aprendemos a mirarlo sin sentencia y a distinguir la aceptación de la resignación."
+    "es": "Hay un rasgo del que te avergüenzas y que quieres esconder, sobre todo de quien te importa. Aprendemos a mirarlo sin sentencia y a distinguir la aceptación de la resignación.",
+    "en": "Maybe there’s a part of you that you’re ashamed of and want to hide, especially from the person whose attention matters. Here we look at it without judgment, and learn the difference between accepting it and giving up on change."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__traits",
    "task": {
     "title": {
      "ru": "Черта без ярлыка",
-     "es": "Un rasgo sin etiqueta"
+     "es": "Un rasgo sin etiqueta",
+     "en": "A trait without the label"
     },
     "card_type": "trait_card",
     "intro": {
      "ru": "Запишите три строки: черту в форме описания, ответ на вопрос «От чего она меня защищает?» и одно поведение, которое хочется попробовать изменить на этой неделе.",
-     "es": "Escribe tres líneas: el rasgo como descripción, la respuesta a «¿De qué me protege?» y una conducta que quieras intentar cambiar esta semana."
+     "es": "Escribe tres líneas: el rasgo como descripción, la respuesta a «¿De qué me protege?» y una conducta que quieras intentar cambiar esta semana.",
+     "en": "Write three lines: the trait, described rather than labeled; your answer to “What is it protecting me from?”; and one behavior you’d like to try changing this week."
     },
     "fields": [
      {
       "id": "trait",
       "label": {
        "ru": "Когда …, я …, и чувствую …",
-       "es": "Cuando …, yo …, y siento …"
+       "es": "Cuando …, yo …, y siento …",
+       "en": "When …, I …, and I feel …"
       },
       "type": "text",
       "hint": {
        "ru": "Описание поведения вместо ярлыка",
-       "es": "Descripción de la conducta en lugar de una etiqueta"
+       "es": "Descripción de la conducta en lugar de una etiqueta",
+       "en": "Describe what you do instead of labeling who you are"
       }
      },
      {
       "id": "protects",
       "label": {
        "ru": "От чего она меня защищает?",
-       "es": "¿De qué me protege?"
+       "es": "¿De qué me protege?",
+       "en": "What is it protecting me from?"
       },
       "type": "text"
      },
@@ -1162,12 +1344,14 @@
       "id": "change",
       "label": {
        "ru": "Одно поведение на эту неделю",
-       "es": "Una conducta para esta semana"
+       "es": "Una conducta para esta semana",
+       "en": "One behavior for this week"
       },
       "type": "text",
       "hint": {
        "ru": "Из заботы о себе, а не из самокритики",
-       "es": "Desde el cuidado de ti, no desde la autocrítica"
+       "es": "Desde el cuidado de ti, no desde la autocrítica",
+       "en": "Coming from self-care, not self-criticism"
       }
      }
     ]
@@ -1179,44 +1363,52 @@
    "group": "main",
    "title": {
     "ru": "Сострадательное «я»",
-    "es": "Yo compasivo"
+    "es": "Yo compasivo",
+    "en": "The compassionate self"
    },
    "card": {
     "ru": "Внутри у многих есть громкий критик и тихий голос поддержки. Учимся делать второй голос сильнее: через позу, дыхание, тон и память о том, как вам уже удавалось поддерживать других.",
-    "es": "Dentro de mucha gente hay un crítico que grita y una voz de apoyo que habla bajito. Aprendemos a reforzar la segunda voz: con la postura, la respiración, el tono y el recuerdo de cómo ya has sabido apoyar a otras personas."
+    "es": "Dentro de mucha gente hay un crítico que grita y una voz de apoyo que habla bajito. Aprendemos a reforzar la segunda voz: con la postura, la respiración, el tono y el recuerdo de cómo ya has sabido apoyar a otras personas.",
+    "en": "Many of us have a loud inner critic and a much quieter supportive voice. Here we help the second one grow stronger, through posture, breath, tone of voice, and remembering how you’ve been there for others."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__compassion",
    "task": {
     "title": {
      "ru": "Мой якорь",
-     "es": "Mi ancla"
+     "es": "Mi ancla",
+     "en": "My anchor"
     },
     "card_type": "anchor",
     "intro": {
      "ru": "Запишите свой якорь из трёх частей и используйте его в течение дня хотя бы раз. Он занимает пятнадцать секунд.",
-     "es": "Escribe tu ancla de tres partes y úsala a lo largo del día al menos una vez. Dura quince segundos."
+     "es": "Escribe tu ancla de tres partes y úsala a lo largo del día al menos una vez. Dura quince segundos.",
+     "en": "Write down your three-part anchor and use it at least once today. It takes fifteen seconds."
     },
     "fields": [
      {
       "id": "posture",
       "label": {
        "ru": "Поза",
-       "es": "Postura"
+       "es": "Postura",
+       "en": "Posture"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Ладонь на груди",
-        "es": "La palma en el pecho"
+        "es": "La palma en el pecho",
+        "en": "Hand on my chest"
        },
        {
         "ru": "Опущенные плечи",
-        "es": "Los hombros relajados"
+        "es": "Los hombros relajados",
+        "en": "Shoulders relaxed"
        },
        {
         "ru": "Стопы на полу",
-        "es": "Los pies en el suelo"
+        "es": "Los pies en el suelo",
+        "en": "Feet on the floor"
        }
       ]
      },
@@ -1224,40 +1416,47 @@
       "id": "breath",
       "label": {
        "ru": "Дыхание",
-       "es": "Respiración"
+       "es": "Respiración",
+       "en": "Breathing"
       },
       "type": "text",
       "default": {
        "ru": "Длинный выдох",
-       "es": "Una exhalación larga"
+       "es": "Una exhalación larga",
+       "en": "A long exhale"
       }
      },
      {
       "id": "phrase",
       "label": {
        "ru": "Фраза сострадательного «я»",
-       "es": "La frase del yo compasivo"
+       "es": "La frase del yo compasivo",
+       "en": "Words from your compassionate self"
       },
       "type": "text",
       "hint": {
        "ru": "Что сказало бы это «я»",
-       "es": "Qué diría este yo"
+       "es": "Qué diría este yo",
+       "en": "What that part of you would say"
       },
       "default": {
        "ru": "Мне тяжело, и это понятно. Я рядом.",
-       "es": "Lo estoy pasando mal, y es comprensible. Estoy aquí contigo."
+       "es": "Lo estoy pasando mal, y es comprensible. Estoy aquí contigo.",
+       "en": "This is hard, and it makes sense that it hurts. I’m here with you."
       }
      },
      {
       "id": "where",
       "label": {
        "ru": "Где я использовал(а) якорь",
-       "es": "Dónde he usado el ancla"
+       "es": "Dónde he usado el ancla",
+       "en": "When I used my anchor"
       },
       "type": "text",
       "hint": {
        "ru": "После того как попробуете",
-       "es": "Después de probarla"
+       "es": "Después de probarla",
+       "en": "Once you’ve tried it"
       },
       "optional": true
      }
@@ -1268,11 +1467,13 @@
      "id": "m1",
      "title": {
       "ru": "Якорь на 15 секунд",
-      "es": "Un ancla de 15 segundos"
+      "es": "Un ancla de 15 segundos",
+      "en": "Your 15-second anchor"
      },
      "body": {
       "ru": "Когда заметите критика, тягу или стыд: поза, длинный выдох, фраза. Он не исправит ситуацию, но изменит то, с какого места внутри вы ею занимаетесь.",
-      "es": "Cuando notes al crítico, el impulso o la vergüenza: postura, exhalación larga, frase. No arregla la situación, pero cambia desde qué lugar de ti te ocupas de ella."
+      "es": "Cuando notes al crítico, el impulso o la vergüenza: postura, exhalación larga, frase. No arregla la situación, pero cambia desde qué lugar de ti te ocupas de ella.",
+      "en": "When you notice the critic, the urge or the shame: posture, long exhale, kind words. It won’t fix the situation, but it changes the place inside you that you’re responding from."
      }
     }
    ]
@@ -1282,11 +1483,13 @@
    "group": "main",
    "title": {
     "ru": "Прожить обиду",
-    "es": "Vivir el resentimiento"
+    "es": "Vivir el resentimiento",
+    "en": "Working through resentment"
    },
    "card": {
     "ru": "Обида и злость после расставания нормальны: они говорят, что задета граница или осталась без ответа важная потребность. Подавленные, они возвращаются ночью и в тяге написать, а прожитые теряют часть силы. В записи вы в воображении встречаетесь с тем, кто обидел, и говорите всё, что не было сказано. Это практика самопомощи: она не заменяет работу со специалистом, если обида очень сильная или связана с насилием.",
-    "es": "El resentimiento y la rabia tras una ruptura son normales: dicen que se ha tocado un límite o que una necesidad importante se quedó sin respuesta. Reprimidos, vuelven por la noche y en las ganas de escribir; vividos, pierden parte de su fuerza. En la grabación te encuentras en la imaginación con quien te hirió y dices todo lo que no se dijo. Es una práctica de autoayuda: no sustituye el trabajo con un profesional si el resentimiento es muy fuerte o está ligado a violencia."
+    "es": "El resentimiento y la rabia tras una ruptura son normales: dicen que se ha tocado un límite o que una necesidad importante se quedó sin respuesta. Reprimidos, vuelven por la noche y en las ganas de escribir; vividos, pierden parte de su fuerza. En la grabación te encuentras en la imaginación con quien te hirió y dices todo lo que no se dijo. Es una práctica de autoayuda: no sustituye el trabajo con un profesional si el resentimiento es muy fuerte o está ligado a violencia.",
+    "en": "Resentment and anger after a breakup are normal. They’re telling you that a line was crossed or an important need went unmet. Pushed down, they tend to come back at night and as an urge to reach out; felt through, they lose some of their grip. In the recording, you imagine facing the person who hurt you and say everything that went unsaid. It’s a self-help practice, not a replacement for therapy if the resentment runs very deep or is tied to abuse."
    },
    "minutes": 11,
    "audio_doc_id": "resentment__obida",
@@ -1294,25 +1497,29 @@
    "task": {
     "title": {
      "ru": "Что стоит за обидой",
-     "es": "Qué hay detrás del resentimiento"
+     "es": "Qué hay detrás del resentimiento",
+     "en": "What’s underneath the resentment"
     },
     "card_type": "resentment_card",
     "intro": {
      "ru": "После записи отметьте, что именно задело и что вам тогда было нужно. Это помогает отличить обиду от потребности и увидеть, что можно дать себе самому.",
-     "es": "Después de la grabación, anota qué fue lo que te hirió y qué necesitabas entonces. Ayuda a distinguir el resentimiento de la necesidad y a ver qué puedes darte tú mismo."
+     "es": "Después de la grabación, anota qué fue lo que te hirió y qué necesitabas entonces. Ayuda a distinguir el resentimiento de la necesidad y a ver qué puedes darte tú mismo.",
+     "en": "After the recording, note what exactly hurt and what you needed back then. This helps you separate the resentment from the need, and see what you can give yourself."
     },
     "fields": [
      {
       "id": "before",
       "label": {
        "ru": "Сила обиды до записи, от 0 до 10",
-       "es": "Intensidad del resentimiento antes de la grabación, de 0 a 10"
+       "es": "Intensidad del resentimiento antes de la grabación, de 0 a 10",
+       "en": "How strong the resentment is before listening, 0 to 10"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Сила обиды",
-        "es": "Intensidad del resentimiento"
+        "es": "Intensidad del resentimiento",
+        "en": "Intensity of resentment"
        },
        "kind": "negative"
       }
@@ -1321,7 +1528,8 @@
       "id": "episode",
       "label": {
        "ru": "Что задело: один эпизод, одной фразой",
-       "es": "Qué te hirió: un episodio, en una frase"
+       "es": "Qué te hirió: un episodio, en una frase",
+       "en": "What hurt: one moment, in one sentence"
       },
       "type": "text"
      },
@@ -1329,37 +1537,45 @@
       "id": "need",
       "label": {
        "ru": "Что мне тогда было нужно",
-       "es": "Qué necesitaba entonces"
+       "es": "Qué necesitaba entonces",
+       "en": "What I needed then"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Уважение",
-        "es": "Respeto"
+        "es": "Respeto",
+        "en": "Respect"
        },
        {
         "ru": "Честность",
-        "es": "Sinceridad"
+        "es": "Sinceridad",
+        "en": "Honesty"
        },
        {
         "ru": "Поддержка",
-        "es": "Apoyo"
+        "es": "Apoyo",
+        "en": "Support"
        },
        {
         "ru": "Внимание",
-        "es": "Atención"
+        "es": "Atención",
+        "en": "Attention"
        },
        {
         "ru": "Безопасность",
-        "es": "Seguridad"
+        "es": "Seguridad",
+        "en": "Safety"
        },
        {
         "ru": "Ясность",
-        "es": "Claridad"
+        "es": "Claridad",
+        "en": "Clarity"
        },
        {
         "ru": "Признание",
-        "es": "Reconocimiento"
+        "es": "Reconocimiento",
+        "en": "Acknowledgment"
        }
       ]
      },
@@ -1367,7 +1583,8 @@
       "id": "give",
       "label": {
        "ru": "Что ты можешь дать себе из этого списка",
-       "es": "Qué de esa lista puedes darte tú"
+       "es": "Qué de esa lista puedes darte tú",
+       "en": "Something on this list you can give yourself"
       },
       "type": "text"
      },
@@ -1375,13 +1592,15 @@
       "id": "after",
       "label": {
        "ru": "Сила обиды после записи, от 0 до 10",
-       "es": "Intensidad del resentimiento después de la grabación, de 0 a 10"
+       "es": "Intensidad del resentimiento después de la grabación, de 0 a 10",
+       "en": "How strong the resentment is after listening, 0 to 10"
       },
       "type": "scale",
       "record": {
        "name": {
         "ru": "Сила обиды",
-        "es": "Intensidad del resentimiento"
+        "es": "Intensidad del resentimiento",
+        "en": "Intensity of resentment"
        },
        "kind": "negative"
       }
@@ -1393,11 +1612,13 @@
      "id": "m1",
      "title": {
       "ru": "Перед записью",
-      "es": "Antes de la grabación"
+      "es": "Antes de la grabación",
+      "en": "Before you press play"
      },
      "body": {
       "ru": "• Слушайте в спокойном месте, сидя, не за рулём.\n• Не чаще раза в 5 дней: чувства уходят не сразу, это привычка, и повторение действует мягко.\n• Если с этим человеком были насилие, угрозы или страх, практику лучше пропустить и обратиться за поддержкой: контакты на странице помощи.\n• Если станет слишком, откройте глаза, назовите про себя пять предметов, поставьте запись на паузу. При необходимости включите «Острую волну».\n• Если в записи прозвучит предложение бить по подушке, этого можно не делать: сожмите и разожмите кулаки, надавите ладонями в стену, выдохните со звуком.\n• Если фраза в записи не подходит вам по форме, повторяйте её в своей.\n• «Обнять этого человека»: только если вам безопасно. Можно не делать.\n• Если сказать слова вслух слишком трудно, скажите их про себя или напишите позже.",
-      "es": "• Escúchala en un lugar tranquilo, sentado o sentada, y no al volante.\n• No más de una vez cada 5 días: los sentimientos no se van de golpe, es un hábito, y repetir actúa con suavidad.\n• Si con esa persona hubo violencia, amenazas o miedo, es mejor saltarse la práctica y buscar apoyo: los contactos están en la página de ayuda.\n• Si se hace demasiado, abre los ojos, nombra para ti cinco objetos y pon la grabación en pausa. Si hace falta, activa la «Ola aguda».\n• Si en la grabación suena la propuesta de golpear una almohada, puedes no hacerlo: aprieta y suelta los puños, empuja la pared con las palmas, exhala con un sonido.\n• Si una frase de la grabación no te encaja, repítela a tu manera.\n• «Abrazar a esa persona»: solo si te sientes seguro o segura. Puedes no hacerlo.\n• Si decir las palabras en voz alta es demasiado difícil, dilas para ti o escríbelas más tarde."
+      "es": "• Escúchala en un lugar tranquilo, sentado o sentada, y no al volante.\n• No más de una vez cada 5 días: los sentimientos no se van de golpe, es un hábito, y repetir actúa con suavidad.\n• Si con esa persona hubo violencia, amenazas o miedo, es mejor saltarse la práctica y buscar apoyo: los contactos están en la página de ayuda.\n• Si se hace demasiado, abre los ojos, nombra para ti cinco objetos y pon la grabación en pausa. Si hace falta, activa la «Ola aguda».\n• Si en la grabación suena la propuesta de golpear una almohada, puedes no hacerlo: aprieta y suelta los puños, empuja la pared con las palmas, exhala con un sonido.\n• Si una frase de la grabación no te encaja, repítela a tu manera.\n• «Abrazar a esa persona»: solo si te sientes seguro o segura. Puedes no hacerlo.\n• Si decir las palabras en voz alta es demasiado difícil, dilas para ti o escríbelas más tarde.",
+      "en": "• Listen somewhere quiet, sitting down, never while driving.\n• No more than once every 5 days. These feelings don’t lift all at once, and gentle repetition is what helps.\n• If this person was violent, threatened you or made you afraid, it’s best to skip this practice and reach out for support. You’ll find contacts on the help page.\n• If it gets to be too much, open your eyes, silently name five things you can see, and pause the recording. Play “Sharp wave” if you need it.\n• If the recording suggests hitting a pillow, you don’t have to. Clench and release your fists, press your palms into a wall, or let out an audible breath instead.\n• If a phrase doesn’t sound like you, say it your own way.\n• “Hug this person” is only for if that feels safe. It’s fine to leave it out.\n• If saying the words out loud is too much, say them in your head or write them down later."
      },
      "required": true
     },
@@ -1405,11 +1626,13 @@
      "id": "m2",
      "title": {
       "ru": "Обида не равна прощению",
-      "es": "Resentimiento no es perdón"
+      "es": "Resentimiento no es perdón",
+      "en": "You don’t have to forgive"
      },
      "body": {
       "ru": "От вас не требуется прощать, понимать или оправдывать. Задача проще: выпустить сказанное изнутри, чтобы оно перестало звучать по ночам. Простить или нет можно решить когда угодно потом, или не решать совсем.",
-      "es": "No se te pide perdonar, comprender ni justificar. La tarea es más sencilla: sacar lo que llevas dentro para que deje de sonar por las noches. Perdonar o no se puede decidir más adelante, cuando sea, o no decidirlo nunca."
+      "es": "No se te pide perdonar, comprender ni justificar. La tarea es más sencilla: sacar lo que llevas dentro para que deje de sonar por las noches. Perdonar o no se puede decidir más adelante, cuando sea, o no decidirlo nunca.",
+      "en": "No one is asking you to forgive, understand or excuse anything. The goal is simpler: to let out what you’ve been holding, so it stops replaying at night. You can decide about forgiveness later, or never."
      },
      "required": true
     },
@@ -1417,17 +1640,20 @@
      "id": "m3",
      "title": {
       "ru": "Письмо, которое не отправляется",
-      "es": "La carta que no se envía"
+      "es": "La carta que no se envía",
+      "en": "A letter you won’t send"
      },
      "body": {
       "ru": "Если осталось непроизнесённое, напишите письмо от руки. Не больше 15 или 20 минут. Не отправляйте. Закончите так: сложите, уберите в ящик и сделайте для себя что-то приятное. Перечитывать каждый день не нужно: это может раскачать обиду, а не отпустить её.",
-      "es": "Si quedó algo sin decir, escribe una carta a mano. No más de 15 a 20 minutos. No la envíes. Termina así: dóblala, guárdala en un cajón y haz algo agradable para ti. No hace falta releerla cada día: puede avivar el resentimiento en lugar de soltarlo."
+      "es": "Si quedó algo sin decir, escribe una carta a mano. No más de 15 a 20 minutos. No la envíes. Termina así: dóblala, guárdala en un cajón y haz algo agradable para ti. No hace falta releerla cada día: puede avivar el resentimiento en lugar de soltarlo.",
+      "en": "If there’s still something unsaid, write it in a letter by hand, for no more than 15 or 20 minutes. Don’t send it. To finish, fold it, put it away in a drawer, and do something kind for yourself. You don’t need to reread it every day; that can stir the resentment up instead of releasing it."
      }
     }
    ],
    "basis": {
     "ru": "Диалог с «пустым стулом» изучался в терапии с участием специалиста. Выпускание злости ударами исследования не поддерживают, поэтому в карточке есть безопасная замена. Выразительное письмо изучалось как письмо ограниченной длительности. Самостоятельную аудиоформу никто не проверял.",
-    "es": "El diálogo con la «silla vacía» se ha estudiado en terapia con un profesional. Las investigaciones no respaldan descargar la rabia con golpes, por eso la ficha ofrece una alternativa segura. La escritura expresiva se estudió como escritura de duración limitada. Nadie ha comprobado esta práctica en formato de audio por sí sola."
+    "es": "El diálogo con la «silla vacía» se ha estudiado en terapia con un profesional. Las investigaciones no respaldan descargar la rabia con golpes, por eso la ficha ofrece una alternativa segura. La escritura expresiva se estudió como escritura de duración limitada. Nadie ha comprobado esta práctica en formato de audio por sí sola.",
+    "en": "The “empty chair” dialogue has been studied in therapy with a professional. Research doesn’t support venting anger by hitting things, so the card offers a safe alternative. Expressive writing has been studied as a time-limited exercise. No one has tested this as a standalone audio practice."
    },
    "basis_refs": [
     "paivio1995",
@@ -1440,59 +1666,69 @@
    "group": "main",
    "title": {
     "ru": "Отпустить контроль и вернуть границы",
-    "es": "Soltar el control y recuperar los límites"
+    "es": "Soltar el control y recuperar los límites",
+    "en": "Letting go of control and reclaiming boundaries"
    },
    "card": {
     "ru": "Проверить, переспросить, угадать, и на минуту станет легче. Учимся отличать то, что в ваших руках, от того, что не в них, выдерживать «не знаю» и формулировать свою границу.",
-    "es": "Comprobar, volver a preguntar, adivinar: y por un minuto se alivia. Aprendemos a distinguir lo que está en tus manos de lo que no, a soportar el «no lo sé» y a formular tu límite."
+    "es": "Comprobar, volver a preguntar, adivinar: y por un minuto se alivia. Aprendemos a distinguir lo que está en tus manos de lo que no, a soportar el «no lo sé» y a formular tu límite.",
+    "en": "Checking, asking again, guessing: it helps for a minute. Here we practice telling apart what’s in your hands and what isn’t, living with “I don’t know”, and putting your boundary into words."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__control",
    "task": {
     "title": {
      "ru": "Моя граница и план",
-     "es": "Mi límite y mi plan"
+     "es": "Mi límite y mi plan",
+     "en": "My boundary and plan"
     },
     "card_type": "boundary_plan",
     "intro": {
      "ru": "Запишите две строки: свою границу и план «если… то». Выдержите выбранный отрезок без одного проверяющего действия. Если не получилось, отметьте, сколько удалось, и повторите завтра.",
-     "es": "Escribe dos líneas: tu límite y un plan «si… entonces». Aguanta el tramo elegido sin una sola acción de comprobación. Si no lo consigues, anota cuánto aguantaste y repítelo mañana."
+     "es": "Escribe dos líneas: tu límite y un plan «si… entonces». Aguanta el tramo elegido sin una sola acción de comprobación. Si no lo consigues, anota cuánto aguantaste y repítelo mañana.",
+     "en": "Write two lines: your boundary and an “if … then” plan. Try to get through the time you chose without checking once. If it doesn’t work out, note how long you made it and try again tomorrow."
     },
     "fields": [
      {
       "id": "boundary",
       "label": {
        "ru": "Моя граница: «Я …»",
-       "es": "Mi límite: «Yo …»"
+       "es": "Mi límite: «Yo …»",
+       "en": "My boundary: “I …”"
       },
       "type": "text",
       "hint": {
        "ru": "Только о вашем поведении",
-       "es": "Solo sobre tu propia conducta"
+       "es": "Solo sobre tu propia conducta",
+       "en": "About your own behavior only"
       }
      },
      {
       "id": "if_then",
       "label": {
        "ru": "Если мне захочется …, я сделаю десять дыханий и …",
-       "es": "Si me entran ganas de … haré diez respiraciones y …"
+       "es": "Si me entran ganas de … haré diez respiraciones y …",
+       "en": "If I feel like …, I’ll take ten breaths and …"
       },
       "type": "text",
       "default": {
        "ru": "Если мне захочется …, я сделаю десять дыханий и …",
-       "es": "Si me entran ganas de …, haré diez respiraciones y …"
+       "es": "Si me entran ganas de …, haré diez respiraciones y …",
+       "en": "If I feel like …, I’ll take ten breaths and …"
       }
      },
      {
       "id": "held",
       "label": {
        "ru": "Сколько удалось продержаться без проверок",
-       "es": "Cuánto he aguantado sin comprobar"
+       "es": "Cuánto he aguantado sin comprobar",
+       "en": "How long I went without checking"
       },
       "type": "text",
       "hint": {
        "ru": "Необязательно",
-       "es": "Opcional"
+       "es": "Opcional",
+       "en": "Optional"
       },
       "optional": true
      }
@@ -1503,11 +1739,13 @@
      "id": "m1",
      "title": {
       "ru": "Без проверок",
-      "es": "Sin comprobar"
+      "es": "Sin comprobar",
+      "en": "No checking"
      },
      "body": {
       "ru": "Выберите отрезок: час, вечер, день. Страницу, переписку и «просто узнаю» оставьте в стороне. Если сорвалось, это информация, а не провал.",
-      "es": "Elige un tramo: una hora, una tarde, un día. Deja a un lado la página, la conversación y el «solo voy a ver». Si recaes, es información, no un fracaso."
+      "es": "Elige un tramo: una hora, una tarde, un día. Deja a un lado la página, la conversación y el «solo voy a ver». Si recaes, es información, no un fracaso.",
+      "en": "Pick a window: an hour, an evening, a day. Stay away from their page, old chats and “I just need to know”. If you slip, that’s information, not failure."
      }
     }
    ]
@@ -1517,71 +1755,83 @@
    "group": "main",
    "title": {
     "ru": "Сказать прямо",
-    "es": "Hablar directamente"
+    "es": "Hablar directamente",
+    "en": "Speaking directly"
    },
    "card": {
     "ru": "Вместо намёков, проверок и пятого вопроса подряд: одна спокойная просьба. Учимся формулировать её и выдерживать любой ответ.",
-    "es": "En lugar de indirectas, comprobaciones y la quinta pregunta seguida: una petición tranquila. Aprendemos a formularla y a soportar cualquier respuesta."
+    "es": "En lugar de indirectas, comprobaciones y la quinta pregunta seguida: una petición tranquila. Aprendemos a formularla y a soportar cualquier respuesta.",
+    "en": "Instead of hints, checking up, or asking the same thing for the fifth time: one calm request. Here we practice putting it into words and being able to hear any answer."
    },
    "minutes": 8,
    "audio_doc_id": "program_return__direct",
    "task": {
     "title": {
      "ru": "Три предложения",
-     "es": "Tres frases"
+     "es": "Tres frases",
+     "en": "Three sentences"
     },
     "card_type": "direct_request",
     "intro": {
      "ru": "Запишите три предложения: факт, чувство, просьба. Выберите день и обстановку для разговора. После разговора отметьте, какой из ответов прозвучал, без оценки «хорошо» или «плохо».",
-     "es": "Escribe tres frases: hecho, sentimiento, petición. Elige el día y el lugar para hablar. Después de la conversación, anota qué respuesta hubo, sin valorarla como «buena» o «mala»."
+     "es": "Escribe tres frases: hecho, sentimiento, petición. Elige el día y el lugar para hablar. Después de la conversación, anota qué respuesta hubo, sin valorarla como «buena» o «mala».",
+     "en": "Write three sentences: a fact, a feeling, a request. Choose a day and a setting for the conversation. Afterward, note which answer you got, without rating it “good” or “bad”."
     },
     "fields": [
      {
       "id": "fact",
       "label": {
        "ru": "Факт: «Когда …»",
-       "es": "Hecho: «Cuando …»"
+       "es": "Hecho: «Cuando …»",
+       "en": "Fact: “When …”"
       },
       "type": "text",
       "hint": {
        "ru": "Без «всегда» и «никогда»",
-       "es": "Sin «siempre» ni «nunca»"
+       "es": "Sin «siempre» ni «nunca»",
+       "en": "Leave out “always” and “never”"
       }
      },
      {
       "id": "feel",
       "label": {
        "ru": "Чувство: «Я чувствую …»",
-       "es": "Sentimiento: «Siento …»"
+       "es": "Sentimiento: «Siento …»",
+       "en": "Feeling: “I feel …”"
       },
       "type": "text",
       "hint": {
        "ru": "От первого лица",
-       "es": "En primera persona"
+       "es": "En primera persona",
+       "en": "Use “I”"
       }
      },
      {
       "id": "ask",
       "label": {
        "ru": "Просьба: «Я хочу попросить …»",
-       "es": "Petición: «Quiero pedirte …»"
+       "es": "Petición: «Quiero pedirte …»",
+       "en": "Request: “Could you…”"
       },
       "type": "text",
       "hint": {
        "ru": "Конкретная и выполнимая",
-       "es": "Concreta y posible"
+       "es": "Concreta y posible",
+       "en": "Specific and doable"
       }
      },
      {
       "id": "when",
       "label": {
        "ru": "День и обстановка",
-       "es": "Día y lugar"
+       "es": "Día y lugar",
+       "en": "Day and setting"
       },
       "type": "text",
       "hint": {
        "ru": "Не в переписке, не ночью, не в разгар ссоры",
-       "es": "No por mensaje, no de noche, no en plena discusión"
+       "es": "No por mensaje, no de noche, no en plena discusión",
+       "en": "Not by text, not late at night, not mid-argument"
       },
       "optional": true
      }
@@ -1592,11 +1842,13 @@
      "id": "m1",
      "title": {
       "ru": "Один раз",
-      "es": "Una vez"
+      "es": "Una vez",
+      "en": "Ask once"
      },
      "body": {
       "ru": "Просьба произносится один раз. Если ответа нет, вернуться к ней можно через несколько дней, но не через час. Сначала десять дыханий, потом разговор.",
-      "es": "La petición se dice una sola vez. Si no hay respuesta, puedes volver a ella pasados unos días, pero no una hora después. Primero diez respiraciones, luego la conversación."
+      "es": "La petición se dice una sola vez. Si no hay respuesta, puedes volver a ella pasados unos días, pero no una hora después. Primero diez respiraciones, luego la conversación.",
+      "en": "Make your request once. If you don’t get an answer, you can bring it up again in a few days, not in an hour. Ten breaths first, then talk."
      }
     }
    ]
@@ -1606,11 +1858,13 @@
    "group": "main",
    "title": {
     "ru": "Наблюдатель и вложенное",
-    "es": "El observador y lo invertido"
+    "es": "El observador y lo invertido",
+    "en": "The observer and what you invested"
    },
    "card": {
     "ru": "За годы отношений в них вкладывается многое: время, силы, чувства, планы, часть себя. Чем больше вложено, тем труднее отпускать: это закономерность, а не слабость. Сначала мы слушаем тело, потом смотрим на всё вложенное. Ничего не считаем и ничего не требуем. Подходит и после расставания, и в отношениях.",
-    "es": "A lo largo de la relación se invierte mucho en ella: tiempo, fuerzas, sentimientos, planes, una parte de uno mismo. Cuanto más se ha invertido, más cuesta soltar: es una regularidad, no una debilidad. Primero escuchamos el cuerpo, después miramos todo lo invertido. No contamos nada ni exigimos nada. Sirve tanto después de una ruptura como dentro de una relación."
+    "es": "A lo largo de la relación se invierte mucho en ella: tiempo, fuerzas, sentimientos, planes, una parte de uno mismo. Cuanto más se ha invertido, más cuesta soltar: es una regularidad, no una debilidad. Primero escuchamos el cuerpo, después miramos todo lo invertido. No contamos nada ni exigimos nada. Sirve tanto después de una ruptura como dentro de una relación.",
+    "en": "Over the years we pour a lot into a relationship: time, energy, feelings, plans, parts of ourselves. The more we’ve invested, the harder it is to let go. That’s how people are wired, not a weakness. First we listen to the body, then we look at everything that went in. No tallying, no demands. This works whether you’ve broken up or you’re still together."
    },
    "minutes": 13,
    "audio_doc_id": "program_return__invested",
@@ -1618,19 +1872,22 @@
    "task": {
     "title": {
      "ru": "Что лежало на столе",
-     "es": "Qué había sobre la mesa"
+     "es": "Qué había sobre la mesa",
+     "en": "What you put on the table"
     },
     "card_type": "invested_list",
     "intro": {
      "ru": "Запишите по одному слову на каждое. Не оценивайте.",
-     "es": "Anota una palabra para cada punto. No valores."
+     "es": "Anota una palabra para cada punto. No valores.",
+     "en": "One word for each. No judging."
     },
     "fields": [
      {
       "id": "time",
       "label": {
        "ru": "Время",
-       "es": "Tiempo"
+       "es": "Tiempo",
+       "en": "Time"
       },
       "type": "text"
      },
@@ -1638,7 +1895,8 @@
       "id": "effort",
       "label": {
        "ru": "Силы и забота",
-       "es": "Fuerzas y cuidados"
+       "es": "Fuerzas y cuidados",
+       "en": "Energy and care"
       },
       "type": "text"
      },
@@ -1646,7 +1904,8 @@
       "id": "feelings",
       "label": {
        "ru": "Чувства",
-       "es": "Sentimientos"
+       "es": "Sentimientos",
+       "en": "Feelings"
       },
       "type": "text"
      },
@@ -1654,7 +1913,8 @@
       "id": "plans",
       "label": {
        "ru": "Планы и ожидания",
-       "es": "Planes y expectativas"
+       "es": "Planes y expectativas",
+       "en": "Plans and expectations"
       },
       "type": "text"
      },
@@ -1662,7 +1922,8 @@
       "id": "self",
       "label": {
        "ru": "Часть меня, чем приходилось поступаться",
-       "es": "La parte de mí a la que tuve que renunciar"
+       "es": "La parte de mí a la que tuve que renunciar",
+       "en": "A part of me I had to give up"
       },
       "type": "text"
      }
@@ -1673,11 +1934,13 @@
      "id": "m1",
      "title": {
       "ru": "Почему трудно отпускать",
-      "es": "Por qué cuesta soltar"
+      "es": "Por qué cuesta soltar",
+      "en": "Why letting go is so hard"
      },
      "body": {
       "ru": "Чем больше в что-то вложено, тем труднее от этого отказаться, даже когда оно приносит боль. Это известный эффект: люди продолжают вкладываться из-за уже вложенного. В отношениях то же: сильнее всего удерживают годы, общие планы, отказ от своего. Это объясняет тягу, а не делает вас слабее.",
-      "es": "Cuanto más se ha invertido en algo, más cuesta renunciar a ello, incluso cuando duele. Es un efecto conocido: las personas siguen invirtiendo por lo que ya han invertido. En las relaciones pasa lo mismo: lo que más retiene son los años, los planes compartidos, lo propio a lo que se renunció. Esto explica el impulso y no te hace más débil."
+      "es": "Cuanto más se ha invertido en algo, más cuesta renunciar a ello, incluso cuando duele. Es un efecto conocido: las personas siguen invirtiendo por lo que ya han invertido. En las relaciones pasa lo mismo: lo que más retiene son los años, los planes compartidos, lo propio a lo que se renunció. Esto explica el impulso y no te hace más débil.",
+      "en": "The more we put into something, the harder it is to walk away, even when it hurts. It’s a well-known effect: we keep investing because of what we’ve already invested. Relationships work the same way. What holds us most are the years, the shared plans, the things we gave up. It explains the pull. It doesn’t mean you’re weak."
      },
      "required": true
     },
@@ -1685,17 +1948,20 @@
      "id": "m2",
      "title": {
       "ru": "Опись, а не счёт",
-      "es": "Un inventario, no una factura"
+      "es": "Un inventario, no una factura",
+      "en": "An inventory, not a bill"
      },
      "body": {
       "ru": "Опись нужна, чтобы увидеть всё вложенное и позже забрать своё. Это не счёт, который предъявляют другому. Если появляются мысли «он мне должен», это обида: ей посвящён урок «Прожить обиду».",
-      "es": "El inventario sirve para ver todo lo invertido y más adelante recuperar lo tuyo. No es una factura que se le presenta a la otra persona. Si aparecen pensamientos como «me lo debe», es resentimiento: a él está dedicada la lección «Vivir el resentimiento»."
+      "es": "El inventario sirve para ver todo lo invertido y más adelante recuperar lo tuyo. No es una factura que se le presenta a la otra persona. Si aparecen pensamientos como «me lo debe», es resentimiento: a él está dedicada la lección «Vivir el resentimiento».",
+      "en": "This inventory helps you see everything you put in, so that later you can take back what’s yours. It isn’t a bill to hand the other person. If “they owe me” starts coming up, that’s resentment, and “Working through resentment” is the place for it."
      }
     }
    ],
    "basis": {
     "ru": "Эффект невозвратных затрат и модель инвестиций в отношениях объясняют, почему вложенное мешает отпускать. Образная часть практики опирается на эмоционально-образную терапию и работу с телесными ощущениями; строгих испытаний именно этой техники нет.",
-    "es": "El efecto de los costes irrecuperables y el modelo de inversión en las relaciones explican por qué lo invertido dificulta soltar. La parte de imágenes de la práctica se apoya en la terapia emocional con imágenes y en el trabajo con las sensaciones del cuerpo; no hay ensayos rigurosos de esta técnica concreta."
+    "es": "El efecto de los costes irrecuperables y el modelo de inversión en las relaciones explican por qué lo invertido dificulta soltar. La parte de imágenes de la práctica se apoya en la terapia emocional con imágenes y en el trabajo con las sensaciones del cuerpo; no hay ensayos rigurosos de esta técnica concreta.",
+    "en": "The sunk cost effect and the investment model of relationships help explain why what we’ve put in makes it harder to leave. The imagery part draws on emotion-image therapy and work with body sensations; this particular technique hasn’t been rigorously tested."
    },
    "basis_refs": [
     "arkes1985",
@@ -1707,11 +1973,13 @@
    "group": "main",
    "title": {
     "ru": "Вернуть своё",
-    "es": "Recupera el tuyo"
+    "es": "Recupera el tuyo",
+    "en": "Reclaiming what’s yours"
    },
    "card": {
     "ru": "После разрыва. Образная практика для тех, кто уже расстался: вернуть себе то, что было вложено в отношения, и вернуть то, что принадлежит другому. Без борьбы и без давления. Если вы пока в отношениях, этот шаг можно пропустить и перейти к следующему.",
-    "es": "Después de la ruptura. Una práctica de imágenes para quien ya se ha separado: recuperar lo que se invirtió en la relación y devolver lo que pertenece a la otra persona. Sin lucha y sin presión. Si todavía estás en la relación, puedes saltarte este paso y pasar al siguiente."
+    "es": "Después de la ruptura. Una práctica de imágenes para quien ya se ha separado: recuperar lo que se invirtió en la relación y devolver lo que pertenece a la otra persona. Sin lucha y sin presión. Si todavía estás en la relación, puedes saltarte este paso y pasar al siguiente.",
+    "en": "After a breakup. An imagery practice for those who’ve already parted ways: take back what you poured into the relationship, and hand back what belongs to them. No fighting, no forcing. If you’re still together, skip ahead to the next step."
    },
    "minutes": 14,
    "audio_doc_id": "program_return__take_back",
@@ -1719,19 +1987,22 @@
    "task": {
     "title": {
      "ru": "Что вернулось ко мне",
-     "es": "Qué ha vuelto a mí"
+     "es": "Qué ha vuelto a mí",
+     "en": "What came back to me"
     },
     "card_type": "take_back_card",
     "intro": {
      "ru": "Если вернуть не получилось, запишите, что помешало, и вернитесь к записи позже.",
-     "es": "Si no ha salido, anota qué lo impidió y vuelve a la grabación más tarde."
+     "es": "Si no ha salido, anota qué lo impidió y vuelve a la grabación más tarde.",
+     "en": "If you couldn’t take it back, note what got in the way and return to the recording another time."
     },
     "fields": [
      {
       "id": "mine",
       "label": {
        "ru": "Что вернулось ко мне: образ или предмет",
-       "es": "Qué ha vuelto a mí: una imagen o un objeto"
+       "es": "Qué ha vuelto a mí: una imagen o un objeto",
+       "en": "What came back to me: an image or an object"
       },
       "type": "text"
      },
@@ -1739,21 +2010,25 @@
       "id": "where",
       "label": {
        "ru": "Куда это поместилось",
-       "es": "Dónde se colocó"
+       "es": "Dónde se colocó",
+       "en": "Where I put it"
       },
       "type": "text",
       "chips": [
        {
         "ru": "В тело",
-        "es": "En el cuerpo"
+        "es": "En el cuerpo",
+        "en": "Into my body"
        },
        {
         "ru": "В карман",
-        "es": "En el bolsillo"
+        "es": "En el bolsillo",
+        "en": "In my pocket"
        },
        {
         "ru": "Дома в надёжном месте",
-        "es": "En casa, en un lugar seguro"
+        "es": "En casa, en un lugar seguro",
+        "en": "At home, somewhere safe"
        }
       ]
      },
@@ -1761,7 +2036,8 @@
       "id": "theirs",
       "label": {
        "ru": "Что вернулось другому: ожидания, обвинения, образ",
-       "es": "Qué ha vuelto a la otra persona: expectativas, reproches, una imagen"
+       "es": "Qué ha vuelto a la otra persona: expectativas, reproches, una imagen",
+       "en": "What I handed back: expectations, blame, an image"
       },
       "type": "text"
      },
@@ -1769,17 +2045,20 @@
       "id": "end",
       "label": {
        "ru": "Что прозвучало в конце",
-       "es": "Qué sonó al final"
+       "es": "Qué sonó al final",
+       "en": "How it ended"
       },
       "type": "text",
       "chips": [
        {
         "ru": "«Прощай, желаю тебе счастья»",
-        "es": "«Adiós, te deseo que seas feliz»"
+        "es": "«Adiós, te deseo que seas feliz»",
+        "en": "“Goodbye, I wish you happiness”"
        },
        {
         "ru": "«Пока не могу так сказать, и это нормально»",
-        "es": "«Todavía no puedo decirlo, y está bien»"
+        "es": "«Todavía no puedo decirlo, y está bien»",
+        "en": "“I can’t say that yet, and that’s okay”"
        }
       ]
      }
@@ -1790,11 +2069,13 @@
      "id": "m1",
      "title": {
       "ru": "Прежде чем слушать",
-      "es": "Antes de escuchar"
+      "es": "Antes de escuchar",
+      "en": "Before you press play"
      },
      "body": {
       "ru": "• Слушайте после записи «Наблюдатель и вложенное», в спокойном месте, сидя, около 15 минут.\n• Не в момент острой волны: тогда выберите «Острую волну».\n• Если с этим человеком были насилие, угрозы или страх, практику лучше пропустить.\n• Если станет слишком, откройте глаза, назовите пять предметов, поставьте запись на паузу. Образ можно отодвинуть, уменьшить или оставить силуэтом.\n• Если вернуть или попрощаться не получается, это нормально. Можно вернуться к записи позже.",
-      "es": "• Escúchala después de la grabación «El observador y lo invertido», en un lugar tranquilo, sentado o sentada, unos 15 minutos.\n• No en el momento de una ola aguda: entonces elige la «Ola aguda».\n• Si con esa persona hubo violencia, amenazas o miedo, es mejor saltarse la práctica.\n• Si se hace demasiado, abre los ojos, nombra cinco objetos y pon la grabación en pausa. La imagen se puede alejar, hacer más pequeña o dejar como una silueta.\n• Si no consigues devolver o despedirte, es normal. Puedes volver a la grabación más tarde."
+      "es": "• Escúchala después de la grabación «El observador y lo invertido», en un lugar tranquilo, sentado o sentada, unos 15 minutos.\n• No en el momento de una ola aguda: entonces elige la «Ola aguda».\n• Si con esa persona hubo violencia, amenazas o miedo, es mejor saltarse la práctica.\n• Si se hace demasiado, abre los ojos, nombra cinco objetos y pon la grabación en pausa. La imagen se puede alejar, hacer más pequeña o dejar como una silueta.\n• Si no consigues devolver o despedirte, es normal. Puedes volver a la grabación más tarde.",
+      "en": "• Listen after “The observer and what you invested”, somewhere quiet, sitting down, with about 15 minutes to spare.\n• Not in the middle of a wave. Play “Sharp wave” instead.\n• If this person was violent, threatened you or made you afraid, it’s best to skip this practice.\n• If it gets to be too much, open your eyes, name five things you can see, and pause. You can move the image farther away, make it smaller, or leave it as an outline.\n• If you can’t take something back or say goodbye yet, that’s normal. You can return to it later."
      },
      "required": true
     },
@@ -1802,17 +2083,20 @@
      "id": "m2",
      "title": {
       "ru": "Прощание без давления",
-      "es": "Una despedida sin presión"
+      "es": "Una despedida sin presión",
+      "en": "No pressure to say goodbye"
      },
      "body": {
       "ru": "В конце записи прозвучит предложение сказать «прощай, желаю тебе счастья». Это только если получается. Вариант «пока не могу так сказать, и это нормально» тоже подходит. Прощать себя заставлять не нужно.",
-      "es": "Al final de la grabación se propone decir «adiós, te deseo que seas feliz». Solo si te sale. La opción «todavía no puedo decirlo, y está bien» también vale. No hace falta obligarte a perdonarte."
+      "es": "Al final de la grabación se propone decir «adiós, te deseo que seas feliz». Solo si te sale. La opción «todavía no puedo decirlo, y está bien» también vale. No hace falta obligarte a perdonarte.",
+      "en": "Near the end, you’ll be invited to say “Goodbye, I wish you happiness”. Only if it feels true. “I can’t say that yet, and that’s okay” works too. You don’t have to force forgiveness."
      }
     }
    ],
    "basis": {
     "ru": "Образная практика «возвращение эмоциональных инвестиций» взята из эмоционально-образной терапии; диалог в форме «пустого стула» изучался в терапии со специалистом. Самостоятельную аудиоформу никто не проверял.",
-    "es": "La práctica de imágenes de «devolver las inversiones emocionales» procede de la terapia emocional con imágenes; el diálogo en forma de «silla vacía» se ha estudiado en terapia con un profesional. Nadie ha comprobado esta práctica en formato de audio por sí sola."
+    "es": "La práctica de imágenes de «devolver las inversiones emocionales» procede de la terapia emocional con imágenes; el diálogo en forma de «silla vacía» se ha estudiado en terapia con un profesional. Nadie ha comprobado esta práctica en formato de audio por sí sola.",
+    "en": "The “taking back your emotional investment” imagery comes from emotion-image therapy; the “empty chair” dialogue has been studied in therapy with a professional. No one has tested this as a standalone audio practice."
    },
    "basis_refs": [
     "paivio1995"
@@ -1823,11 +2107,13 @@
    "group": "main",
    "title": {
     "ru": "Прощание с будущим",
-    "es": "Adiós al futuro"
+    "es": "Adiós al futuro",
+    "en": "Letting go of the future"
    },
    "card": {
     "ru": "После разрыва. Вместе с отношениями уходит и будущее, которое виделось: дом, поездки, обычные дни. Здесь мы прощаемся с ним, возвращаем себе свои ожидания от этого человека и забираем то ценное, что за ними стояло. Если вы пока в отношениях, этот шаг можно пропустить.",
-    "es": "Después de la ruptura. Con la relación se va también el futuro que se veía: la casa, los viajes, los días corrientes. Aquí nos despedimos de él, devolvemos nuestras expectativas sobre esa persona y nos llevamos lo valioso que había detrás. Si todavía estás en la relación, puedes saltarte este paso."
+    "es": "Después de la ruptura. Con la relación se va también el futuro que se veía: la casa, los viajes, los días corrientes. Aquí nos despedimos de él, devolvemos nuestras expectativas sobre esa persona y nos llevamos lo valioso que había detrás. Si todavía estás en la relación, puedes saltarte este paso.",
+    "en": "After a breakup. When a relationship ends, the future you pictured goes with it: a home, trips, ordinary days. Here we say goodbye to it, take back the hopes you placed in this person, and hold on to what mattered underneath. If you’re still together, you can skip this step."
    },
    "minutes": 8,
    "audio_doc_id": "program_return__future",
@@ -1835,49 +2121,59 @@
    "task": {
     "title": {
      "ru": "Ценность и маленький шаг",
-     "es": "El valor y un pequeño paso"
+     "es": "El valor y un pequeño paso",
+     "en": "A value and a small step"
     },
     "card_type": "future_card",
     "intro": {
      "ru": "Назовите, что было самым важным в той картине, и один маленький шаг, который можно сделать уже на этой неделе.",
-     "es": "Nombra qué era lo más importante en aquella imagen y un pequeño paso que puedes dar ya esta semana."
+     "es": "Nombra qué era lo más importante en aquella imagen y un pequeño paso que puedes dar ya esta semana.",
+     "en": "Name what mattered most in that picture, and one small step you could take this week."
     },
     "fields": [
      {
       "id": "value",
       "label": {
        "ru": "Что было самым важным в той картине",
-       "es": "Qué era lo más importante en aquella imagen"
+       "es": "Qué era lo más importante en aquella imagen",
+       "en": "What mattered most in that picture"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Тепло",
-        "es": "Calidez"
+        "es": "Calidez",
+        "en": "Warmth"
        },
        {
         "ru": "Опора",
-        "es": "Apoyo"
+        "es": "Apoyo",
+        "en": "Support"
        },
        {
         "ru": "Дом",
-        "es": "Hogar"
+        "es": "Hogar",
+        "en": "Home"
        },
        {
         "ru": "Приключение",
-        "es": "Aventura"
+        "es": "Aventura",
+        "en": "Adventure"
        },
        {
         "ru": "Уважение",
-        "es": "Respeto"
+        "es": "Respeto",
+        "en": "Respect"
        },
        {
         "ru": "Смех",
-        "es": "Risa"
+        "es": "Risa",
+        "en": "Laughter"
        },
        {
         "ru": "Близость",
-        "es": "Cercanía"
+        "es": "Cercanía",
+        "en": "Closeness"
        }
       ]
      },
@@ -1885,7 +2181,8 @@
       "id": "step",
       "label": {
        "ru": "Маленький шаг на этой неделе: встреча, место, занятие",
-       "es": "Un pequeño paso esta semana: un encuentro, un lugar, una actividad"
+       "es": "Un pequeño paso esta semana: un encuentro, un lugar, una actividad",
+       "en": "A small step this week: seeing someone, going somewhere, doing something"
       },
       "type": "text"
      },
@@ -1893,7 +2190,8 @@
       "id": "when",
       "label": {
        "ru": "Когда ты это сделаешь",
-       "es": "Cuándo lo harás"
+       "es": "Cuándo lo harás",
+       "en": "When you’ll do it"
       },
       "type": "text"
      }
@@ -1904,11 +2202,13 @@
      "id": "m1",
      "title": {
       "ru": "Перед записью",
-      "es": "Antes de la grabación"
+      "es": "Antes de la grabación",
+      "en": "Before you press play"
      },
      "body": {
       "ru": "Слушайте в спокойном месте, сидя. Не в острой волне. Если станет слишком, откройте глаза, назовите пять предметов, поставьте запись на паузу.",
-      "es": "Escúchala en un lugar tranquilo, sentado o sentada. No en una ola aguda. Si se hace demasiado, abre los ojos, nombra cinco objetos y pon la grabación en pausa."
+      "es": "Escúchala en un lugar tranquilo, sentado o sentada. No en una ola aguda. Si se hace demasiado, abre los ojos, nombra cinco objetos y pon la grabación en pausa.",
+      "en": "Listen somewhere quiet, sitting down, not in the middle of a wave. If it gets to be too much, open your eyes, name five things you can see, and pause."
      },
      "required": true
     },
@@ -1916,17 +2216,20 @@
      "id": "m2",
      "title": {
       "ru": "Ценность за планом",
-      "es": "El valor detrás del plan"
+      "es": "El valor detrás del plan",
+      "en": "The value behind the plan"
      },
      "body": {
       "ru": "За каждым планом стоит что-то важное: тепло, опора, приключение, дом, смех. Планы с этим человеком не сбудутся, но ценность можно строить по-другому и без него. В записи вы найдёте своё слово и один маленький шаг.",
-      "es": "Detrás de cada plan hay algo importante: calidez, apoyo, aventura, hogar, risa. Los planes con esa persona no se cumplirán, pero el valor se puede construir de otra manera y sin ella. En la grabación encontrarás tu palabra y un pequeño paso."
+      "es": "Detrás de cada plan hay algo importante: calidez, apoyo, aventura, hogar, risa. Los planes con esa persona no se cumplirán, pero el valor se puede construir de otra manera y sin ella. En la grabación encontrarás tu palabra y un pequeño paso.",
+      "en": "Behind every plan is something that matters: warmth, support, adventure, home, laughter. The plans you made with them won’t happen, but you can still build what they stood for, in another way and without them. In the recording you’ll find your word and one small step."
      }
     }
    ],
    "basis": {
     "ru": "Образная практика «вернуть ожидания» опирается на эмоционально-образную терапию; горевание о воображаемом будущем: теоретический перенос. Строгих испытаний именно этой техники нет.",
-    "es": "La práctica de imágenes de «devolver las expectativas» se apoya en la terapia emocional con imágenes; el duelo por el futuro imaginado es una aplicación teórica. No hay ensayos rigurosos de esta técnica concreta."
+    "es": "La práctica de imágenes de «devolver las expectativas» se apoya en la terapia emocional con imágenes; el duelo por el futuro imaginado es una aplicación teórica. No hay ensayos rigurosos de esta técnica concreta.",
+    "en": "The “taking back your expectations” imagery draws on emotion-image therapy; applying grief work to an imagined future is a theoretical extension. This particular technique hasn’t been rigorously tested."
    }
   },
   {
@@ -1934,11 +2237,13 @@
    "group": "main",
    "title": {
     "ru": "Мои желания",
-    "es": "Mis deseos"
+    "es": "Mis deseos",
+    "en": "My wishes"
    },
    "card": {
     "ru": "Когда долго живёшь как «мы», желания «я» теряются. Здесь мы слышим их снова: не большие мечты, а самые простые. И отдаём себе один освободившийся час.",
-    "es": "Cuando se vive mucho tiempo como un «nosotros», los deseos del «yo» se pierden. Aquí los escuchamos de nuevo: no grandes sueños, sino los más sencillos. Y nos damos una hora que ha quedado libre."
+    "es": "Cuando se vive mucho tiempo como un «nosotros», los deseos del «yo» se pierden. Aquí los escuchamos de nuevo: no grandes sueños, sino los más sencillos. Y nos damos una hora que ha quedado libre.",
+    "en": "After a long time as a “we”, it’s easy to lose track of what “I” want. Here we start listening again, not for big dreams, just the simplest wishes. And we give ourselves one of the hours that has opened up."
    },
    "minutes": 5,
    "audio_doc_id": "program_return__wishes",
@@ -1946,19 +2251,22 @@
    "task": {
     "title": {
      "ru": "Моё желание на сегодня",
-     "es": "Mi deseo de hoy"
+     "es": "Mi deseo de hoy",
+     "en": "My wish for today"
     },
     "card_type": "wish_card",
     "intro": {
      "ru": "Выберите одно простое желание, которое можно исполнить в ближайшие полчаса, и отметьте, что с ним.",
-     "es": "Elige un deseo sencillo que puedas cumplir en la próxima media hora y anota qué pasó con él."
+     "es": "Elige un deseo sencillo que puedas cumplir en la próxima media hora y anota qué pasó con él.",
+     "en": "Pick one simple wish you can make happen in the next half hour, and note how it goes."
     },
     "fields": [
      {
       "id": "wish",
       "label": {
        "ru": "Что я хочу сейчас: одна мелочь",
-       "es": "Qué quiero ahora: una pequeñez"
+       "es": "Qué quiero ahora: una pequeñez",
+       "en": "What I want right now, one small thing"
       },
       "type": "text"
      },
@@ -1966,17 +2274,20 @@
       "id": "status",
       "label": {
        "ru": "Что с этим",
-       "es": "Qué pasa con él"
+       "es": "Qué pasa con él",
+       "en": "How it went"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Исполнено",
-        "es": "Cumplido"
+        "es": "Cumplido",
+        "en": "Did it"
        },
        {
         "ru": "Запланировано на потом",
-        "es": "Planeado para más tarde"
+        "es": "Planeado para más tarde",
+        "en": "Saved for later"
        }
       ]
      },
@@ -1984,12 +2295,14 @@
       "id": "hour",
       "label": {
        "ru": "Час на этой неделе, который я отдаю себе",
-       "es": "La hora de esta semana que me regalo"
+       "es": "La hora de esta semana que me regalo",
+       "en": "One hour this week just for me"
       },
       "type": "text",
       "hint": {
        "ru": "Например: вечер, который раньше принадлежал отношениям",
-       "es": "Por ejemplo: la tarde que antes era de la relación"
+       "es": "Por ejemplo: la tarde que antes era de la relación",
+       "en": "For example: an evening that used to be “ours”"
       }
      }
     ]
@@ -1999,17 +2312,20 @@
      "id": "m1",
      "title": {
       "ru": "Если исполнить сейчас нельзя",
-      "es": "Si ahora no se puede cumplir"
+      "es": "Si ahora no se puede cumplir",
+      "en": "If you can’t do it right now"
      },
      "body": {
       "ru": "Если желание нельзя исполнить сегодня из-за денег или обстоятельств, не отказывайтесь от него. В разделе «Обретение» есть упражнение «Желания»: там можно сохранить желание и запланировать его на потом.",
-      "es": "Si el deseo no se puede cumplir hoy por dinero o por las circunstancias, no renuncies a él. En la sección «Obtención» hay un ejercicio «Deseos»: ahí puedes guardar el deseo y planearlo para más tarde."
+      "es": "Si el deseo no se puede cumplir hoy por dinero o por las circunstancias, no renuncies a él. En la sección «Obtención» hay un ejercicio «Deseos»: ahí puedes guardar el deseo y planearlo para más tarde.",
+      "en": "If money or circumstances get in the way today, don’t give up on the wish. In the “Growth” section, the “Desires” exercise lets you save it and plan it for later."
      }
     }
    ],
    "basis": {
     "ru": "Приём из поведенческой активации: маленькие приятные дела. Она изучалась в основном при депрессивных состояниях и с участием специалиста.",
-    "es": "Es un recurso de la activación conductual: pequeñas actividades agradables. Se ha estudiado sobre todo en los estados depresivos y con un profesional."
+    "es": "Es un recurso de la activación conductual: pequeñas actividades agradables. Se ha estudiado sobre todo en los estados depresivos y con un profesional.",
+    "en": "A technique from behavioral activation: small, enjoyable activities. It has mostly been studied in depression, with professional support."
    },
    "basis_refs": [
     "munoz2000",
@@ -2021,30 +2337,35 @@
    "group": "main",
    "title": {
     "ru": "Моя жизнь больше этих отношений",
-    "es": "Mi vida es más grande que esta relación"
+    "es": "Mi vida es más grande que esta relación",
+    "en": "My life is bigger than this relationship"
    },
    "card": {
     "ru": "Когда один человек занимает всё место, остальная жизнь сжимается. Находим то, по чему вы скучаете в своей жизни, и планируем один маленький шаг на ближайшие сутки.",
-    "es": "Cuando una persona ocupa todo el espacio, el resto de la vida se encoge. Encontramos lo que echas de menos de tu propia vida y planificamos un pequeño paso para las próximas veinticuatro horas."
+    "es": "Cuando una persona ocupa todo el espacio, el resto de la vida se encoge. Encontramos lo que echas de menos de tu propia vida y planificamos un pequeño paso para las próximas veinticuatro horas.",
+    "en": "When one person takes up all the room, the rest of life shrinks. Here we find something you miss in your own life and plan one small step in the next 24 hours."
    },
    "minutes": 9,
    "audio_doc_id": "program_return__life",
    "task": {
     "title": {
      "ru": "Мой шаг",
-     "es": "Mi paso"
+     "es": "Mi paso",
+     "en": "My step"
     },
     "card_type": "life_step",
     "intro": {
      "ru": "Запишите три строки: фразу о важном, шаг со временем и ответ на препятствие. Выполните шаг и отметьте это. На следующий день выберите новый.",
-     "es": "Escribe tres líneas: una frase sobre lo importante, un paso con su hora y la respuesta a un obstáculo. Da el paso y anótalo. Al día siguiente elige uno nuevo."
+     "es": "Escribe tres líneas: una frase sobre lo importante, un paso con su hora y la respuesta a un obstáculo. Da el paso y anótalo. Al día siguiente elige uno nuevo.",
+     "en": "Write three lines: what matters to you, a step with a time, and how you’ll handle an obstacle. Take the step and check it off. Tomorrow, pick a new one."
     },
     "fields": [
      {
       "id": "important",
       "label": {
        "ru": "Мне важно…",
-       "es": "Para mí es importante…"
+       "es": "Para mí es importante…",
+       "en": "What matters to me is…"
       },
       "type": "text"
      },
@@ -2052,24 +2373,28 @@
       "id": "step",
       "label": {
        "ru": "Завтра, после …, я …",
-       "es": "Mañana, después de …, yo …"
+       "es": "Mañana, después de …, yo …",
+       "en": "Tomorrow, after …, I’ll …"
       },
       "type": "text",
       "hint": {
        "ru": "Один маленький шаг со временем",
-       "es": "Un pequeño paso con su hora"
+       "es": "Un pequeño paso con su hora",
+       "en": "One small step, with a time"
       }
      },
      {
       "id": "obstacle",
       "label": {
        "ru": "Если …, я …",
-       "es": "Si …, yo …"
+       "es": "Si …, yo …",
+       "en": "If …, then I’ll …"
       },
       "type": "text",
       "hint": {
        "ru": "Ответ на препятствие",
-       "es": "La respuesta a un obstáculo"
+       "es": "La respuesta a un obstáculo",
+       "en": "If something gets in the way, I’ll…"
       }
      }
     ]
@@ -2081,59 +2406,69 @@
    "group": "main",
    "title": {
     "ru": "Когда видеться неизбежно",
-    "es": "Cuando verse es inevitable"
+    "es": "Cuando verse es inevitable",
+    "en": "When seeing them is inevitable"
    },
    "card": {
     "ru": "Общие дети, работа или одна компания: полностью прекратить контакт нельзя. Готовимся к встрече или переписке так, чтобы она оставалась деловой и не отбрасывала назад.",
-    "es": "Hijos en común, el trabajo o el mismo grupo de amistades: cortar el contacto del todo no es posible. Nos preparamos para el encuentro o la conversación de modo que siga siendo práctica y no te haga retroceder."
+    "es": "Hijos en común, el trabajo o el mismo grupo de amistades: cortar el contacto del todo no es posible. Nos preparamos para el encuentro o la conversación de modo que siga siendo práctica y no te haga retroceder.",
+    "en": "Kids, work or mutual friends can make cutting contact impossible. Here we prepare for seeing or messaging them so it stays businesslike and doesn’t set you back."
    },
    "minutes": 7,
    "audio_doc_id": "program_return__meeting",
    "task": {
     "title": {
      "ru": "Карточка встречи",
-     "es": "Tarjeta del encuentro"
+     "es": "Tarjeta del encuentro",
+     "en": "Meeting card"
     },
     "card_type": "meeting_card",
     "intro": {
      "ru": "Запишите три строки перед ближайшим контактом. После контакта отметьте в инструменте «Перед встречей и после», удалось ли удержаться в рамке, без оценки.",
-     "es": "Escribe tres líneas antes del próximo contacto. Después del contacto, marca en la herramienta «Antes y después del encuentro» si lograste mantenerte dentro del marco, sin valorarlo."
+     "es": "Escribe tres líneas antes del próximo contacto. Después del contacto, marca en la herramienta «Antes y después del encuentro» si lograste mantenerte dentro del marco, sin valorarlo.",
+     "en": "Before your next contact, write three lines. Afterward, use “Before and after seeing them” to note whether you kept it on track, without judging yourself."
     },
     "fields": [
      {
       "id": "goal",
       "label": {
        "ru": "Цель контакта одной фразой",
-       "es": "El objetivo del contacto en una frase"
+       "es": "El objetivo del contacto en una frase",
+       "en": "Why we’re in contact, in one sentence"
       },
       "type": "text",
       "hint": {
        "ru": "Передать ребёнка в субботу, согласовать отчёт…",
-       "es": "Entregar a mi hijo o hija el sábado, acordar el informe…"
+       "es": "Entregar a mi hijo o hija el sábado, acordar el informe…",
+       "en": "Dropping off the kids on Saturday, signing off on a report…"
       }
      },
      {
       "id": "exit",
       "label": {
        "ru": "Фраза-выход",
-       "es": "Frase de salida"
+       "es": "Frase de salida",
+       "en": "My exit line"
       },
       "type": "text",
       "hint": {
        "ru": "«Давай об этом не сейчас. Сегодня только про субботу»",
-       "es": "«Ahora no hablemos de eso. Hoy solo del sábado»"
+       "es": "«Ahora no hablemos de eso. Hoy solo del sábado»",
+       "en": "“Let’s not get into that right now. Let’s stick to Saturday.”"
       }
      },
      {
       "id": "after",
       "label": {
        "ru": "План на час после",
-       "es": "Plan para la hora siguiente"
+       "es": "Plan para la hora siguiente",
+       "en": "A plan for the hour after"
       },
       "type": "text",
       "hint": {
        "ru": "Звонок другу, прогулка, «Острая волна», дело руками",
-       "es": "Llamar a un amigo, pasear, «Ola aguda», algo con las manos"
+       "es": "Llamar a un amigo, pasear, «Ola aguda», algo con las manos",
+       "en": "Call a friend, take a walk, play “Sharp wave”, do something with my hands"
       }
      }
     ]
@@ -2143,11 +2478,13 @@
      "id": "m1",
      "title": {
       "ru": "Разбор не в тот же вечер",
-      "es": "El análisis, no la misma noche"
+      "es": "El análisis, no la misma noche",
+      "en": "No replaying it that night"
      },
      "body": {
       "ru": "Если хочется обдумать встречу, сделайте это на следующий день по двум вопросам: что прошло нормально и что в следующий раз можно сделать иначе.",
-      "es": "Si quieres darle vueltas al encuentro, hazlo al día siguiente con dos preguntas: qué salió bien y qué se puede hacer distinto la próxima vez."
+      "es": "Si quieres darle vueltas al encuentro, hazlo al día siguiente con dos preguntas: qué salió bien y qué se puede hacer distinto la próxima vez.",
+      "en": "If you want to think it over, do it the next day with two questions: What went okay? What could I do differently next time?"
      }
     }
    ]
@@ -2157,64 +2494,76 @@
    "group": "main",
    "title": {
     "ru": "Ревность и сравнение",
-    "es": "Celos y comparación"
+    "es": "Celos y comparación",
+    "en": "Jealousy and comparison"
    },
    "card": {
     "ru": "Новый партнёр бывшего, чужие фотографии, мысль «чем этот человек лучше меня». Учимся замечать сравнение, не идти за новой порцией информации и возвращать себе то, что в ваших руках.",
-    "es": "La nueva pareja de tu ex, las fotos de otras personas, el pensamiento «en qué es mejor esa persona que yo». Aprendemos a notar la comparación, a no ir a por otra dosis de información y a recuperar lo que está en tus manos."
+    "es": "La nueva pareja de tu ex, las fotos de otras personas, el pensamiento «en qué es mejor esa persona que yo». Aprendemos a notar la comparación, a no ir a por otra dosis de información y a recuperar lo que está en tus manos.",
+    "en": "Your ex’s new partner, other people’s photos, the thought “What do they have that I don’t?” Here we practice noticing comparison, not going back for more, and reclaiming what’s in your hands."
    },
    "minutes": 7,
    "audio_doc_id": "program_return__jealousy",
    "task": {
     "title": {
      "ru": "Источник, потребность, действие",
-     "es": "Fuente, necesidad, acción"
+     "es": "Fuente, necesidad, acción",
+     "en": "Source, need, action"
     },
     "card_type": "jealousy_card",
     "intro": {
      "ru": "Сегодня скройте или отключите один источник информации. Запишите одну потребность, которая стоит за ревностью, и одно действие для себя на этой неделе.",
-     "es": "Hoy oculta o desactiva una fuente de información. Escribe una necesidad que hay detrás de los celos y una acción para ti esta semana."
+     "es": "Hoy oculta o desactiva una fuente de información. Escribe una necesidad que hay detrás de los celos y una acción para ti esta semana.",
+     "en": "Today, hide or mute one source of information. Write down one need behind the jealousy and one thing you’ll do for yourself this week."
     },
     "fields": [
      {
       "id": "source",
       "label": {
        "ru": "Источник, который я скрою или отключу",
-       "es": "La fuente que ocultaré o desactivaré"
+       "es": "La fuente que ocultaré o desactivaré",
+       "en": "The source I’ll hide or mute"
       },
       "type": "text",
       "hint": {
        "ru": "Страница, чат, подписка, закладка",
-       "es": "Una página, un chat, una suscripción, un marcador"
+       "es": "Una página, un chat, una suscripción, un marcador",
+       "en": "A page, a chat, an account I follow, a bookmark"
       }
      },
      {
       "id": "need",
       "label": {
        "ru": "Потребность за ревностью",
-       "es": "La necesidad detrás de los celos"
+       "es": "La necesidad detrás de los celos",
+       "en": "The need underneath the jealousy"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Близость",
-        "es": "Cercanía"
+        "es": "Cercanía",
+        "en": "Closeness"
        },
        {
         "ru": "Уверенность",
-        "es": "Confianza"
+        "es": "Confianza",
+        "en": "Reassurance"
        },
        {
         "ru": "Внимание",
-        "es": "Atención"
+        "es": "Atención",
+        "en": "Attention"
        },
        {
         "ru": "Признание",
-        "es": "Reconocimiento"
+        "es": "Reconocimiento",
+        "en": "Acknowledgment"
        },
        {
         "ru": "Безопасность",
-        "es": "Seguridad"
+        "es": "Seguridad",
+        "en": "Safety"
        }
       ]
      },
@@ -2222,7 +2571,8 @@
       "id": "action",
       "label": {
        "ru": "Одно действие для себя на этой неделе",
-       "es": "Una acción para mí esta semana"
+       "es": "Una acción para mí esta semana",
+       "en": "One thing I’ll do for myself this week"
       },
       "type": "text"
      }
@@ -2235,72 +2585,85 @@
    "group": "main",
    "title": {
     "ru": "Новая близость",
-    "es": "Nueva intimidad"
+    "es": "Nueva intimidad",
+    "en": "New intimacy"
    },
    "card": {
     "ru": "Для тех, кто готов к новым знакомствам. Учимся отличать тревожную тягу от симпатии, не торопиться и замечать, рядом с кем спокойно.",
-    "es": "Para quien está listo para conocer a gente nueva. Aprendemos a distinguir el impulso ansioso de la simpatía, a no precipitarnos y a notar junto a quién estás tranquilo."
+    "es": "Para quien está listo para conocer a gente nueva. Aprendemos a distinguir el impulso ansioso de la simpatía, a no precipitarnos y a notar junto a quién estás tranquilo.",
+    "en": "For when you’re ready to meet someone new. Here we learn to tell anxious attraction apart from real liking, take our time, and notice who we feel at ease with."
    },
    "minutes": 7,
    "audio_doc_id": "program_return__intimacy",
    "task": {
     "title": {
      "ru": "Мои вопросы и темп",
-     "es": "Mis preguntas y mi ritmo"
+     "es": "Mis preguntas y mi ritmo",
+     "en": "My questions and my pace"
     },
     "card_type": "intimacy_card",
     "intro": {
      "ru": "Запишите два выбранных вопроса и одно правило медленного темпа. После каждого из первых свиданий отвечайте на эти два вопроса одной строкой.",
-     "es": "Escribe las dos preguntas elegidas y una regla de ritmo lento. Después de cada una de las primeras citas, responde a esas dos preguntas con una línea."
+     "es": "Escribe las dos preguntas elegidas y una regla de ritmo lento. Después de cada una de las primeras citas, responde a esas dos preguntas con una línea.",
+     "en": "Write down your two questions and one rule for taking things slowly. After each of the first few dates, answer both in a line."
     },
     "fields": [
      {
       "id": "q1",
       "label": {
        "ru": "Вопрос 1",
-       "es": "Pregunta 1"
+       "es": "Pregunta 1",
+       "en": "Question 1"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «Этот человек делает то, что говорит?»",
-       "es": "Por ejemplo: «¿Esta persona hace lo que dice?»"
+       "es": "Por ejemplo: «¿Esta persona hace lo que dice?»",
+       "en": "For example: “Do their actions match their words?”"
       }
      },
      {
       "id": "q2",
       "label": {
        "ru": "Вопрос 2",
-       "es": "Pregunta 2"
+       "es": "Pregunta 2",
+       "en": "Question 2"
       },
       "type": "text",
       "hint": {
        "ru": "Например: «После встречи во мне больше спокойствия или тревоги?»",
-       "es": "Por ejemplo: «Después del encuentro, ¿hay en mí más calma o más ansiedad?»"
+       "es": "Por ejemplo: «Después del encuentro, ¿hay en mí más calma o más ansiedad?»",
+       "en": "For example: “After seeing them, do I feel calmer or more anxious?”"
       }
      },
      {
       "id": "pace",
       "label": {
        "ru": "Правило медленного темпа",
-       "es": "Regla de ritmo lento"
+       "es": "Regla de ritmo lento",
+       "en": "My rule for taking it slow"
       },
       "type": "text",
       "chips": [
        {
         "ru": "Сохранить свои вечера с друзьями",
-        "es": "Conservar mis tardes con amistades"
+        "es": "Conservar mis tardes con amistades",
+        "en": "Keep my evenings with friends"
        },
        {
         "ru": "Не переписываться ночами",
-        "es": "No escribirnos por las noches"
+        "es": "No escribirnos por las noches",
+        "en": "No late-night texting"
        },
        {
         "ru": "Не отменять свои планы ради встречи",
-        "es": "No cancelar mis planes por una cita"
+        "es": "No cancelar mis planes por una cita",
+        "en": "Don’t cancel my own plans for a date"
        },
        {
         "ru": "Не рассказывать всё о себе в первые дни",
-        "es": "No contarlo todo de mí los primeros días"
+        "es": "No contarlo todo de mí los primeros días",
+        "en": "Don’t share my whole life story in the first few days"
        }
       ]
      }
@@ -2314,32 +2677,38 @@
    "id": "contact",
    "title": {
     "ru": "Хочется написать или проверить",
-    "es": "Quiero escribir o comprobar"
+    "es": "Quiero escribir o comprobar",
+    "en": "Urge to text or check"
    },
    "subtitle": {
     "ru": "Когда тянет написать, позвонить или зайти на страницу",
-    "es": "Cuando te entran ganas de escribir, llamar o entrar en su página"
+    "es": "Cuando te entran ganas de escribir, llamar o entrar en su página",
+    "en": "For when you want to text, call or look at their page"
    },
    "pages": [
     {
      "title": {
       "ru": "Стоп",
-      "es": "Para"
+      "es": "Para",
+      "en": "Stop"
      },
      "body": {
       "ru": "Поставьте ступни на пол, сделайте выдох чуть длиннее вдоха. Тяга это сильное чувство, и оно меняется. Ничего не нужно запрещать себе прямо сейчас.",
-      "es": "Pon los pies en el suelo y haz una exhalación algo más larga que la inhalación. El impulso es un sentimiento fuerte, y cambia. No hace falta prohibirte nada ahora mismo."
+      "es": "Pon los pies en el suelo y haz una exhalación algo más larga que la inhalación. El impulso es un sentimiento fuerte, y cambia. No hace falta prohibirte nada ahora mismo.",
+      "en": "Feet on the floor. Make your exhale a little longer than your inhale. An urge is a powerful feeling, and it changes. You don’t have to forbid yourself anything right now."
      },
      "scale": {
       "id": "before",
       "label": {
        "ru": "Сила тяги сейчас, от 0 до 10",
-       "es": "Intensidad del impulso ahora, de 0 a 10"
+       "es": "Intensidad del impulso ahora, de 0 a 10",
+       "en": "Strength of the urge now, 0 to 10"
       },
       "record": {
        "name": {
         "ru": "Тяга написать или проверить",
-        "es": "Impulso de escribir o comprobar"
+        "es": "Impulso de escribir o comprobar",
+        "en": "Urge to text or check"
        },
        "kind": "negative"
       }
@@ -2348,43 +2717,52 @@
     {
      "title": {
       "ru": "Назовите чувство",
-      "es": "Nombra el sentimiento"
+      "es": "Nombra el sentimiento",
+      "en": "Name the feeling"
      },
      "body": {
       "ru": "Что сейчас внутри: тревога, одиночество, обида, пустота? Назовите одним словом. Иногда этого достаточно, чтобы тяга стала чуть тише.",
-      "es": "¿Qué hay dentro ahora: ansiedad, soledad, resentimiento, vacío? Nómbralo con una palabra. A veces basta para que el impulso se calme un poco."
+      "es": "¿Qué hay dentro ahora: ansiedad, soledad, resentimiento, vacío? Nómbralo con una palabra. A veces basta para que el impulso se calme un poco.",
+      "en": "What’s going on inside: anxiety, loneliness, hurt, emptiness? Name it in one word. Sometimes that alone turns the urge down a notch."
      },
      "show_card": "urge_pause:word",
      "inline": {
       "field": "word",
       "label": {
        "ru": "Моё слово для чувства",
-       "es": "Mi palabra para el sentimiento"
+       "es": "Mi palabra para el sentimiento",
+       "en": "My word for the feeling"
       },
       "chips": [
        {
         "ru": "Тревога",
-        "es": "Ansiedad"
+        "es": "Ansiedad",
+        "en": "Anxiety"
        },
        {
         "ru": "Одиночество",
-        "es": "Soledad"
+        "es": "Soledad",
+        "en": "Feeling lonely"
        },
        {
         "ru": "Обида",
-        "es": "Resentimiento"
+        "es": "Resentimiento",
+        "en": "Hurt"
        },
        {
         "ru": "Пустота",
-        "es": "Vacío"
+        "es": "Vacío",
+        "en": "Emptiness"
        },
        {
         "ru": "Стыд",
-        "es": "Vergüenza"
+        "es": "Vergüenza",
+        "en": "Shame"
        },
        {
         "ru": "Тоска",
-        "es": "Añoranza"
+        "es": "Añoranza",
+        "en": "Longing"
        }
       ]
      }
@@ -2392,11 +2770,13 @@
     {
      "title": {
       "ru": "Десять длинных выдохов",
-      "es": "Diez exhalaciones largas"
+      "es": "Diez exhalaciones largas",
+      "en": "Ten long exhales"
      },
      "body": {
       "ru": "Вдох короче, выдох длиннее: следуйте за кругом. Десять дыханий занимают меньше двух минут. Если очень накрывает, можно включить «Острую волну» из блока «Первая опора».",
-      "es": "Inhalación más corta, exhalación más larga: sigue el círculo. Diez respiraciones llevan menos de dos minutos. Si te desborda mucho, puedes poner la «Ola aguda» del bloque «Primer apoyo»."
+      "es": "Inhalación más corta, exhalación más larga: sigue el círculo. Diez respiraciones llevan menos de dos minutos. Si te desborda mucho, puedes poner la «Ola aguda» del bloque «Primer apoyo».",
+      "en": "Breathe in short, breathe out long, following the circle. Ten breaths take under two minutes. If it’s really overwhelming, play “Sharp wave” in “Steady ground”."
      },
      "breath": {
       "in": 4,
@@ -2407,33 +2787,39 @@
     {
      "title": {
       "ru": "Подождать немного?",
-      "es": "¿Esperar un poco?"
+      "es": "¿Esperar un poco?",
+      "en": "Can it wait a little?"
      },
      "body": {
       "ru": "Если хочется, можно отложить решение на десять минут. Иногда написать бывает нормальным решением, но решение, принятое на пике, потом часто хочется отменить.",
-      "es": "Si quieres, puedes aplazar la decisión diez minutos. A veces escribir es una decisión normal, pero una decisión tomada en el pico suele dar ganas de deshacerla después."
+      "es": "Si quieres, puedes aplazar la decisión diez minutos. A veces escribir es una decisión normal, pero una decisión tomada en el pico suele dar ganas de deshacerla después.",
+      "en": "If you like, put the decision off for ten minutes. Reaching out can sometimes be a fine choice, but choices made at the peak are often ones we want to take back."
      },
      "timer_minutes": 10
     },
     {
      "title": {
       "ru": "Как вы сейчас?",
-      "es": "¿Cómo estás ahora?"
+      "es": "¿Cómo estás ahora?",
+      "en": "How are you doing now?"
      },
      "body": {
       "ru": "Иногда тяга слабеет, иногда нет. Оба варианта нормальны. Если вы всё-таки написали, это не катастрофа.",
-      "es": "A veces el impulso baja y a veces no. Las dos cosas son normales. Si al final has escrito, no es una catástrofe."
+      "es": "A veces el impulso baja y a veces no. Las dos cosas son normales. Si al final has escrito, no es una catástrofe.",
+      "en": "Sometimes the urge fades, sometimes it doesn’t. Both are normal. If you did text them, it’s not a disaster."
      },
      "scale": {
       "id": "after",
       "label": {
        "ru": "Сила тяги теперь, от 0 до 10",
-       "es": "Intensidad del impulso ahora, de 0 a 10"
+       "es": "Intensidad del impulso ahora, de 0 a 10",
+       "en": "How strong the urge is now, 0 to 10"
       },
       "record": {
        "name": {
         "ru": "Тяга написать или проверить",
-        "es": "Impulso de escribir o comprobar"
+        "es": "Impulso de escribir o comprobar",
+        "en": "Urge to text or check"
        },
        "kind": "negative"
       }
@@ -2442,14 +2828,16 @@
       {
        "label": {
         "ru": "Стало легче",
-        "es": "Me ha aliviado"
+        "es": "Me ha aliviado",
+        "en": "It eased"
        },
        "action": "close"
       },
       {
        "label": {
         "ru": "Я всё-таки написал(а)",
-        "es": "Al final he escrito"
+        "es": "Al final he escrito",
+        "en": "I texted them anyway"
        },
        "action": "tool:after_contact"
       }
@@ -2462,48 +2850,57 @@
    "id": "after_contact",
    "title": {
     "ru": "Я всё-таки написал(а)",
-    "es": "Al final he escrito"
+    "es": "Al final he escrito",
+    "en": "I texted them anyway"
    },
    "subtitle": {
     "ru": "Если сорвались и написали",
-    "es": "Si has recaído y has escrito"
+    "es": "Si has recaído y has escrito",
+    "en": "If you slipped and texted"
    },
    "pages": [
     {
      "title": {
       "ru": "Это информация, а не провал",
-      "es": "Es información, no un fracaso"
+      "es": "Es información, no un fracaso",
+      "en": "This is information, not failure"
      },
      "body": {
       "ru": "Сделайте медленный выдох. Тяга была сильной, и вы сделали то, что смогли сейчас. Одно сообщение не отменяет пройденного.",
-      "es": "Haz una exhalación lenta. El impulso era fuerte y has hecho lo que pudiste ahora. Un mensaje no anula lo recorrido."
+      "es": "Haz una exhalación lenta. El impulso era fuerte y has hecho lo que pudiste ahora. Un mensaje no anula lo recorrido.",
+      "en": "Breathe out slowly. The urge was strong, and you did what you could in that moment. One message doesn’t erase your progress."
      }
     },
     {
      "title": {
       "ru": "Звено раньше",
-      "es": "El eslabón de antes"
+      "es": "El eslabón de antes",
+      "en": "Earlier in the chain"
      },
      "body": {
       "ru": "Разбор можно оставить на потом. Когда будете готовы, откройте «После срыва» в блоке «На трудные часы»: там можно найти звено, где в следующий раз можно свернуть.",
-      "es": "El análisis puede esperar. Cuando te sientas preparado/a, abre «Después de una recaída» en el bloque «Para las horas difíciles»: ahí puedes encontrar el eslabón en el que la próxima vez se puede girar."
+      "es": "El análisis puede esperar. Cuando te sientas preparado/a, abre «Después de una recaída» en el bloque «Para las horas difíciles»: ahí puedes encontrar el eslabón en el que la próxima vez se puede girar.",
+      "en": "You can look into it later. When you’re ready, open “After a slip-up” in “For the hard hours” to find the point where you could turn off next time."
      }
     },
     {
      "title": {
       "ru": "Следующий небольшой шаг",
-      "es": "Un pequeño paso siguiente"
+      "es": "Un pequeño paso siguiente",
+      "en": "One small next step"
      },
      "body": {
       "ru": "Можно отложить телефон, поесть или выйти на воздух. Ожидание ответа это тоже волна: с ней не нужно ничего делать.",
-      "es": "Puedes dejar el teléfono, comer algo o salir a tomar el aire. Esperar la respuesta también es una ola: no hay que hacer nada con ella."
+      "es": "Puedes dejar el teléfono, comer algo o salir a tomar el aire. Esperar la respuesta también es una ola: no hay que hacer nada con ella.",
+      "en": "Put the phone down, eat something or step outside. Waiting for a reply is a wave too, and you don’t have to do anything with it."
      },
      "helpline": true,
      "buttons": [
       {
        "label": {
         "ru": "Готово",
-        "es": "Hecho"
+        "es": "Hecho",
+        "en": "Done"
        },
        "action": "close"
       }
@@ -2515,43 +2912,51 @@
    "id": "evening_plan",
    "title": {
     "ru": "Мой вечер",
-    "es": "Mi tarde"
+    "es": "Mi tarde",
+    "en": "My evening"
    },
    "subtitle": {
     "ru": "План на трудное время суток",
-    "es": "Plan para la hora del día más difícil"
+    "es": "Plan para la hora del día más difícil",
+    "en": "A plan for the hard part of the day"
    },
    "pages": [
     {
      "title": {
       "ru": "Мой план",
-      "es": "Mi plan"
+      "es": "Mi plan",
+      "en": "My plan"
      },
      "body": {
       "ru": "Вот ваш план на трудный вечер.",
-      "es": "Este es tu plan para la tarde difícil."
+      "es": "Este es tu plan para la tarde difícil.",
+      "en": "Here is your plan for a difficult evening."
      },
      "show_card": "evening_plan:hour,remove,doing,people,plan_b",
      "show_card_fallback": {
       "ru": "Составьте план в блоке «На трудные часы» → «Трудный вечер».",
-      "es": "Crea el plan en el bloque «Para las horas difíciles» → «Una tarde difícil»."
+      "es": "Crea el plan en el bloque «Para las horas difíciles» → «Una tarde difícil».",
+      "en": "Make your plan in “For the hard hours” → “A difficult evening”."
      }
     },
     {
      "title": {
       "ru": "Если тянет написать",
-      "es": "Si te entran ganas de escribir"
+      "es": "Si te entran ganas de escribir",
+      "en": "If you want to text them"
      },
      "body": {
       "ru": "Включите «Острую волну» и сделайте десять длинных выдохов. Если совсем тяжело, откройте страницу помощи.",
-      "es": "Pon la «Ola aguda» y haz diez exhalaciones largas. Si es muy duro, abre la página de ayuda."
+      "es": "Pon la «Ola aguda» y haz diez exhalaciones largas. Si es muy duro, abre la página de ayuda.",
+      "en": "Play “Sharp wave” and take ten long exhales. If it’s really hard, open the help page."
      },
      "helpline": true,
      "buttons": [
       {
        "label": {
         "ru": "Готово",
-        "es": "Hecho"
+        "es": "Hecho",
+        "en": "Done"
        },
        "action": "close"
       }
@@ -2563,71 +2968,84 @@
    "id": "meeting",
    "title": {
     "ru": "Перед встречей и после",
-    "es": "Antes y después del encuentro"
+    "es": "Antes y después del encuentro",
+    "en": "Before and after seeing them"
    },
    "subtitle": {
     "ru": "Когда видеться неизбежно",
-    "es": "Cuando verse es inevitable"
+    "es": "Cuando verse es inevitable",
+    "en": "When seeing them is inevitable"
    },
    "pages": [
     {
      "title": {
       "ru": "Цель и фраза-выход",
-      "es": "Objetivo y frase de salida"
+      "es": "Objetivo y frase de salida",
+      "en": "Purpose and exit line"
      },
      "body": {
       "ru": "Вспомните, зачем нужен этот контакт, и приготовьте фразу, с которой выйдете из разговора.",
-      "es": "Recuerda para qué hace falta este contacto y prepara la frase con la que saldrás de la conversación."
+      "es": "Recuerda para qué hace falta este contacto y prepara la frase con la que saldrás de la conversación.",
+      "en": "Remind yourself why you’re in contact, and have your exit line ready."
      },
      "show_card": "meeting_card:goal,exit",
      "show_card_fallback": {
       "ru": "Составьте карточку в упражнении «Когда видеться неизбежно».",
-      "es": "Crea la tarjeta en el ejercicio «Cuando verse es inevitable»."
+      "es": "Crea la tarjeta en el ejercicio «Cuando verse es inevitable».",
+      "en": "Make your card in “When seeing them is inevitable”."
      }
     },
     {
      "title": {
       "ru": "Час после",
-      "es": "La hora siguiente"
+      "es": "La hora siguiente",
+      "en": "The hour after"
      },
      "body": {
       "ru": "Самое уязвимое время: не сама встреча, а час после неё.",
-      "es": "El momento más vulnerable no es el encuentro en sí, sino la hora después."
+      "es": "El momento más vulnerable no es el encuentro en sí, sino la hora después.",
+      "en": "The hardest part often isn’t the meeting itself but the hour after."
      },
      "show_card": "meeting_card:after",
      "show_card_fallback": {
       "ru": "Решите заранее, что вы делаете сразу после встречи.",
-      "es": "Decide de antemano qué harás justo después del encuentro."
+      "es": "Decide de antemano qué harás justo después del encuentro.",
+      "en": "Decide ahead of time what you’ll do right after."
      }
     },
     {
      "title": {
       "ru": "После контакта",
-      "es": "Después del contacto"
+      "es": "Después del contacto",
+      "en": "After the contact"
      },
      "body": {
       "ru": "Удалось ли удержаться в рамке цели? Это не оценка, а наблюдение.",
-      "es": "¿Lograste mantenerte dentro del objetivo? No es una valoración, es una observación."
+      "es": "¿Lograste mantenerte dentro del objetivo? No es una valoración, es una observación.",
+      "en": "Did you stick to your purpose? This isn’t a grade, just something to notice."
      },
      "buttons": [
       {
        "label": {
         "ru": "Удалось",
-        "es": "Lo logré"
+        "es": "Lo logré",
+        "en": "Yes"
        },
        "action": "log:meeting_result:result=held"
       },
       {
        "label": {
         "ru": "Частично",
-        "es": "En parte"
+        "es": "En parte",
+        "en": "Partly"
        },
        "action": "log:meeting_result:result=partly"
       },
       {
        "label": {
         "ru": "Было трудно",
-        "es": "Fue difícil"
+        "es": "Fue difícil",
+        "en": "It was hard"
        },
        "action": "log:meeting_result:result=hard"
       }
@@ -2640,41 +3058,48 @@
    "id": "direct_result",
    "title": {
     "ru": "Как прошёл разговор",
-    "es": "Cómo fue la conversación"
+    "es": "Cómo fue la conversación",
+    "en": "How the conversation went"
    },
    "subtitle": {
     "ru": "После прямой просьбы",
-    "es": "Después de una petición directa"
+    "es": "Después de una petición directa",
+    "en": "After asking directly"
    },
    "pages": [
     {
      "title": {
       "ru": "Какой ответ прозвучал?",
-      "es": "¿Qué respuesta hubo?"
+      "es": "¿Qué respuesta hubo?",
+      "en": "What answer did you get?"
      },
      "body": {
       "ru": "Любой ответ это сведения. Здесь не нужно ставить оценку «хорошо» или «плохо».",
-      "es": "Cualquier respuesta es información. Aquí no hace falta valorarla como «buena» o «mala»."
+      "es": "Cualquier respuesta es información. Aquí no hace falta valorarla como «buena» o «mala».",
+      "en": "Every answer tells you something. No need to rate it “good” or “bad”."
      },
      "buttons": [
       {
        "label": {
         "ru": "Согласие",
-        "es": "Acuerdo"
+        "es": "Acuerdo",
+        "en": "Yes"
        },
        "action": "log:direct_answer:answer=agree"
       },
       {
        "label": {
         "ru": "Встречное предложение",
-        "es": "Contrapropuesta"
+        "es": "Contrapropuesta",
+        "en": "A counteroffer"
        },
        "action": "log:direct_answer:answer=counter"
       },
       {
        "label": {
         "ru": "Отказ или молчание",
-        "es": "Negativa o silencio"
+        "es": "Negativa o silencio",
+        "en": "No, or silence"
        },
        "action": "log:direct_answer:answer=no"
       }
@@ -2689,33 +3114,39 @@
    "icon": "route",
    "title": {
     "ru": "Как устроена программа",
-    "es": "Cómo está organizado el programa"
+    "es": "Cómo está organizado el programa",
+    "en": "How the program works"
    },
    "body": {
     "ru": "В программе три блока. «Первая опора» и «На трудные часы» открыты в любой момент: туда можно прийти, когда накрывает, не спится или сорвалось. «Вернуться к себе» это путь из восемнадцати упражнений, каждое опирается на предыдущее. Лучше идти по порядку.",
-    "es": "El programa tiene tres bloques. «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento: puedes ir cuando todo te desborda, cuando no duermes o cuando has recaído. «Volver a ti» es un camino de dieciocho ejercicios, cada uno apoyado en el anterior. Es mejor seguir el orden."
+    "es": "El programa tiene tres bloques. «Primer apoyo» y «Para las horas difíciles» están abiertos en todo momento: puedes ir cuando todo te desborda, cuando no duermes o cuando has recaído. «Volver a ti» es un camino de dieciocho ejercicios, cada uno apoyado en el anterior. Es mejor seguir el orden.",
+    "en": "There are three parts. “Steady ground” and “For the hard hours” are always open, for when it all hits, when you can’t sleep or when you’ve slipped. “Coming back to yourself” is a path of eighteen exercises, each building on the last, so it’s best to go in order."
    }
   },
   {
    "icon": "pace",
    "title": {
     "ru": "Не спешите",
-    "es": "Sin prisa"
+    "es": "Sin prisa",
+    "en": "Go at your own pace"
    },
    "body": {
     "ru": "Лучше одно новое упражнение раз в 2 или 3 дня и прослушать его не меньше двух раз. Здесь нет серий, подсчёта дней и «провалов»: пропуск это просто пауза. К любому упражнению можно вернуться.",
-    "es": "Mejor un ejercicio nuevo cada 2 o 3 días y escucharlo al menos dos veces. Aquí no hay rachas, ni cuenta de días, ni «fracasos»: saltarse un día es solo una pausa. Puedes volver a cualquier ejercicio."
+    "es": "Mejor un ejercicio nuevo cada 2 o 3 días y escucharlo al menos dos veces. Aquí no hay rachas, ni cuenta de días, ni «fracasos»: saltarse un día es solo una pausa. Puedes volver a cualquier ejercicio.",
+    "en": "A new exercise every 2 or 3 days works well, listening at least twice. There are no streaks, day counts or “fails” here. A missed day is just a pause, and you can return to any exercise."
    }
   },
   {
    "icon": "help",
    "title": {
     "ru": "Если тяжело прямо сейчас",
-    "es": "Si lo estás pasando mal ahora mismo"
+    "es": "Si lo estás pasando mal ahora mismo",
+    "en": "If it’s hard right now"
    },
    "body": {
     "ru": "Откройте «Острую волну»: это три минуты, которые помогают дожить до момента, когда решать станет легче. Или инструмент «Хочется написать или проверить». Кнопки «Срочная помощь» и «Мне небезопасно» есть на каждом экране.",
-    "es": "Abre la «Ola aguda»: son tres minutos que ayudan a llegar al momento en que decidir será más fácil. O la herramienta «Quiero escribir o comprobar». Los botones «Ayuda urgente» y «No me siento seguro/a» están en todas las pantallas."
+    "es": "Abre la «Ola aguda»: son tres minutos que ayudan a llegar al momento en que decidir será más fácil. O la herramienta «Quiero escribir o comprobar». Los botones «Ayuda urgente» y «No me siento seguro/a» están en todas las pantallas.",
+    "en": "Open “Sharp wave”: three minutes to help you get to where deciding feels possible. Or use “Urge to text or check”. The “Urgent help” and “I don’t feel safe” buttons are on every screen."
    }
   },
   {
@@ -2723,11 +3154,13 @@
    "android_only": true,
    "title": {
     "ru": "Быстрый доступ",
-    "es": "Acceso rápido"
+    "es": "Acceso rápido",
+    "en": "Quick access"
    },
    "body": {
     "ru": "Нажмите и удерживайте иконку приложения на экране телефона: появится пункт «Хочется написать». Он сразу откроет инструмент, который помогает в момент тяги, без поиска по приложению.",
-    "es": "Mantén pulsado el icono de la app en la pantalla del teléfono: aparecerá la opción «Quiero escribir». Abre al instante la herramienta que ayuda en el momento del impulso, sin buscar por la app."
+    "es": "Mantén pulsado el icono de la app en la pantalla del teléfono: aparecerá la opción «Quiero escribir». Abre al instante la herramienta que ayuda en el momento del impulso, sin buscar por la app.",
+    "en": "Press and hold the app icon on your phone’s home screen and choose “Urge to text”. It takes you straight to the tool for that moment, no searching needed."
    }
   }
  ]

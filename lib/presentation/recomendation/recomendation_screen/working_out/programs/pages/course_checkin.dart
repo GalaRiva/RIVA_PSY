@@ -55,6 +55,8 @@ class _CheckinSheetState extends State<_CheckinSheet> {
       verdict: a == 'better' ? PracticeVerdict.helped : (a == 'same' ? PracticeVerdict.some : PracticeVerdict.no),
       at: DateTime.now(),
       word: PersonalizationContext.word(),
+      hard: PersonalizationContext.hard(),
+      energy: PersonalizationContext.energy(),
     ));
     if (a == 'worse') {
       p.worseStreak += 1;

@@ -44,6 +44,12 @@ class OfflineTranslations {
     }
   }
 
+  /// Every language file, for matching a word saved in any of them.
+  static Future<List<Map<String, dynamic>>> loadAll() async => [
+        for (final tag in _supportedByLanguageCode.values)
+          jsonDecode(await rootBundle.loadString('assets/translations/$tag.json')) as Map<String, dynamic>
+      ];
+
   static String tr(Map<String, dynamic> translations, String key,
       [Map<String, String> namedArgs = const {}]) {
     var value = translations[key] as String? ?? key;

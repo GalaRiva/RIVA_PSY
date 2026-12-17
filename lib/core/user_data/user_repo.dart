@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riva_psy/core/db/firebase_firestore/data/repository.dart';
@@ -44,7 +45,7 @@ class UserRepo {
         // here means the caller's `if (userId().isNotEmpty)` guard skips
         // the sync entirely instead of running it against a bogus id.
         final result = email.isEmpty ? '' : '$email $authService'.trim();
-        print('[TARIFF-DIAG] userId(): email="${CurrentUser.user.email}" authService="$authService" -> "$result"');
+        if (kDebugMode) print('[TARIFF-DIAG] userId(): email="${CurrentUser.user.email}" authService="$authService" -> "$result"');
         return result;
       }
   var authService = '';
@@ -93,7 +94,7 @@ class UserRepo {
 
   // set
   Future _setLogin(String text) async {
-    print(userId());
+    if (kDebugMode) print(userId());
     if (prefs == null) prefs = await SharedPreferences.getInstance();
     await prefs!.setString('login', text);
     CurrentUser.user.login = text;

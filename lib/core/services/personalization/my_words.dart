@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'daily_set.dart';
+import 'for_you_store.dart';
+import 'practice_log.dart';
 import 'practice_marks.dart';
 
 /// «Мои слова»: the person names their own states ("туман", "буря", "ватные
@@ -127,6 +129,30 @@ class PersonalizationContext {
     _at = word == null ? null : (now ?? DateTime.now());
   }
 
+  static int? _hard;
+  static int? _energy;
+  static DateTime? _stateAt;
+
+  static void setState(int hard, int energy, {DateTime? now}) {
+    _hard = hard;
+    _energy = energy;
+    _stateAt = now ?? DateTime.now();
+  }
+
+  static bool _stateFresh(DateTime? now) {
+    final at = _stateAt;
+    return at != null && (now ?? DateTime.now()).difference(at) <= ttl;
+  }
+
+  static int? hard({DateTime? now}) => _stateFresh(now) ? _hard : null;
+  static int? energy({DateTime? now}) => _stateFresh(now) ? _energy : null;
+
+  static void forgetState() {
+    _hard = null;
+    _energy = null;
+    _stateAt = null;
+  }
+
   static String? word({DateTime? now}) {
     final w = _word;
     final at = _at;
@@ -143,6 +169,9 @@ class PersonalizationData {
     await DailySetStore.clear();
     await MyWords.clear();
     PersonalizationContext.setWord(null);
+    PersonalizationContext.forgetState();
+    await PracticeLog.clear();
+    await ForYouStore.clear();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('pers_set_use_diary');
   }

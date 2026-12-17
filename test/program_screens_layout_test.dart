@@ -148,7 +148,9 @@ void main() {
     ['eating_no_autopilot', 'es'],
     ['return_to_self', 'ru'],
     ['return_to_self', 'es'],
+    ['return_to_self', 'en'],
     ['depression_support', 'ru'],
+    ['depression_support', 'en'],
     ['depression_support', 'es'],
   ];
 
@@ -182,7 +184,7 @@ void main() {
       });
     }
 
-    for (final spec in const [['eating_no_autopilot', 'es'], ['return_to_self', 'es'], ['return_to_self', 'ru']]) {
+    for (final spec in const [['eating_no_autopilot', 'es'], ['return_to_self', 'es'], ['return_to_self', 'ru'], ['return_to_self', 'en'], ['depression_support', 'en']]) {
       testWidgets('safety questions: ${spec[0]}/${spec[1]} at x$scale do not overflow', (tester) async {
         final c = await prepared(tester, spec[0], spec[1], screened: false);
         await show(tester, (c) => ScreeningScreen(course: c), c, spec[1], scale);

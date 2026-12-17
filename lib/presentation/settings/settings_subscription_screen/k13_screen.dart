@@ -16,13 +16,16 @@ import '../../../core/services/google_play_billing_service.dart';
 import '../../../core/user_data/user.dart';
 import '../../../core/utils/release_flags.dart';
 import '../../../core/utils/subscription_links.dart';
-import '../../../widgets/account_required_sheet.dart';
 import '../../../widgets/custom_app_bar.dart';
 import '../../../widgets/custom_message_box.dart';
 import '../../../widgets/custom_pop_button.dart';
 import '../../../widgets/subscription_terms_disclosure.dart';
 import 'controller.dart';
 import '../../../theme/app_colors.dart';
+import '../../../core/services/subscription_purchase.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../../../core/services/apple_entitlement.dart';
+import '../../../widgets/account_offer_sheet.dart';
 // ignore_for_file: must_be_immutable
 
 // ignore_for_file: must_be_immutable
@@ -68,10 +71,10 @@ class K13Screen extends GetWidget {
                                             getPadding(left: 39, bottom: 1),
                                         child: Text(
                                             context.locale.languageCode == 'ru'
-                                                ? CurrentUser.user.currentTariff!.name
+                                                ? CurrentUser.effectiveTariff.name
                                                 : context.locale.languageCode == 'es'
-                                                    ? CurrentUser.user.currentTariff!.nameInEs
-                                                    : CurrentUser.user.currentTariff!.nameInEn,
+                                                    ? CurrentUser.effectiveTariff.nameInEs
+                                                    : CurrentUser.effectiveTariff.nameInEn,
                                             overflow: TextOverflow.ellipsis,
                                             textAlign: TextAlign.left,
                                             style: AppStyle
@@ -80,7 +83,7 @@ class K13Screen extends GetWidget {
                               Padding(
                                   padding: getPadding(top: 12),
                                   child: Text(
-                                      CurrentUser.user.currentTariff!.description.tr(),
+                                      CurrentUser.effectiveTariff.description.tr(),
                                       overflow: TextOverflow.ellipsis,
                                       textAlign: TextAlign.left,
                                       style: AppStyle
@@ -88,13 +91,39 @@ class K13Screen extends GetWidget {
                               Padding(
                                   padding: getPadding(top: 31),
                                   child: Visibility(
-                                    visible: CurrentUser.user.currentTariff!.name != 'Базовый',
-                                    child: Text("${'active_until'.tr()} ${CurrentUser.user.currentTariff!.endDate.day} ${CurrentUser.user.currentTariff!.endDate.month.monthInText().toLowerCase()} ${CurrentUser.user.currentTariff!.endDate.year}",
+                                    visible: CurrentUser.effectiveTariff.name != 'Базовый',
+                                    child: Text("${'active_until'.tr()} ${CurrentUser.effectiveTariff.endDate.day} ${CurrentUser.effectiveTariff.endDate.month.monthInText().toLowerCase()} ${CurrentUser.effectiveTariff.endDate.year}",
                                         overflow: TextOverflow.ellipsis,
                                         textAlign: TextAlign.left,
                                         style: AppStyle
                                             .txtSFProDisplayLight14Gray800),
                                   )),
+                              // Bought without an account: registering stays
+                              // optional and is offered here at any time.
+                              if (Platform.isIOS &&
+                                  AppleEntitlement.isActive &&
+                                  FirebaseAuth.instance.currentUser == null)
+                                Padding(
+                                  padding: getPadding(bottom: 12),
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () async {
+                                      final done =
+                                          await registerForOtherDevices(context);
+                                      // Rebuild so the link disappears.
+                                      if (done && context.mounted) {
+                                        Navigator.pushReplacementNamed(
+                                            context, AppRoutes.subscription);
+                                      }
+                                    },
+                                    child: Text('use_on_other_devices'.tr(),
+                                        style: AppStyle.txtSFProDisplayLight16
+                                            .copyWith(
+                                                color: ColorConstant.cyan700,
+                                                decoration:
+                                                    TextDecoration.underline)),
+                                  ),
+                                ),
                               // "Управление подпиской" (Stripe Customer
                               // Portal) button removed — subscriptions are
                               // now sold via Google Play Billing, so
@@ -148,7 +177,7 @@ class K13Screen extends GetWidget {
                                       } catch (e) {
                                         if (context.mounted) {
                                           ScaffoldMessenger.of(context).showSnackBar(
-                                              SnackBar(content: Text('purchase_start_failed'.tr(namedArgs: {'error': '$e'}))));
+                                              SnackBar(content: Text('purchase_start_failed'.tr())));
                                         }
                                       }
                                     },
@@ -293,9 +322,9 @@ class K13Screen extends GetWidget {
         builder: (BuildContext context) => CustomMessageBox(
           title: 'RIVA PSY',
           content: 'already_subscribed_until'.tr(args: [
-            '${CurrentUser.user.currentTariff!.endDate.day}',
-            CurrentUser.user.currentTariff!.endDate.month.monthInText(),
-            '${CurrentUser.user.currentTariff!.endDate.year}'
+            '${CurrentUser.effectiveTariff.endDate.day}',
+            CurrentUser.effectiveTariff.endDate.month.monthInText(),
+            '${CurrentUser.effectiveTariff.endDate.year}'
           ]),
         ),
       );
@@ -311,32 +340,32 @@ class K13Screen extends GetWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, fallbackText: 'subscribe_monthly'.tr().toUpperCase(), builder: (t) => CustomButton(
+            PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, builder: (t) => CustomButton(
               height: getVerticalSize(54),
               width: double.maxFinite,
               text: t,
               textIsFitted: true,
               onTap: () async {
                 Navigator.pop(context);
-                await _subscribeK13(context,
+                await purchaseSubscription(context,
                     productId: GooglePlayBillingService.monthlyProductId,
                     stripeUrl: monthlyPaymentLinkUrl);
               },
             )),
             SizedBox(height: getVerticalSize(12)),
-            PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, fallbackText: 'subscribe_yearly'.tr().toUpperCase(), builder: (t) => CustomButton(
+            PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, builder: (t) => CustomButton(
               height: getVerticalSize(54),
               width: double.maxFinite,
               text: t,
               textIsFitted: true,
               onTap: () async {
                 Navigator.pop(context);
-                await _subscribeK13(context,
+                await purchaseSubscription(context,
                     productId: GooglePlayBillingService.yearlyProductId,
                     stripeUrl: yearlyPaymentLinkUrl);
               },
             )),
-            const SubscriptionTermsDisclosure(),
+            const SubscriptionTermsDisclosure(showRestore: false),
           ],
         ),
       ),
@@ -351,8 +380,8 @@ class K13Screen extends GetWidget {
           CustomMessageBox(
             title: 'RIVA PSY',
             content:
-            'already_subscribed_until'.tr(args: ['${CurrentUser.user.currentTariff!.endDate.day}', CurrentUser.user.currentTariff!.endDate.month
-                .monthInText(), '${CurrentUser.user.currentTariff!.endDate.year}']),
+            'already_subscribed_until'.tr(args: ['${CurrentUser.effectiveTariff.endDate.day}', CurrentUser.effectiveTariff.endDate.month
+                .monthInText(), '${CurrentUser.effectiveTariff.endDate.year}']),
           ),);
     } else
     Navigator.pushNamed(context, AppRoutes.promo);
@@ -362,60 +391,5 @@ class K13Screen extends GetWidget {
     Navigator.pushNamed(context, AppRoutes.settings);
   }
 
-  // Fires the store-appropriate restorePurchases() call — the actual
-  // entitlement update (if anything is found) arrives asynchronously via
-  // the same purchaseStream _onPurchaseUpdate already listens to, so this
-  // can only confirm the *check* started, not that a subscription was
-  // actually found and restored.
-  onTapRestorePurchases(BuildContext context) async {
-    try {
-      if (Platform.isAndroid) {
-        await GooglePlayBillingService.restorePurchases();
-      } else {
-        await AppleBillingService.restorePurchases();
-      }
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('restore_purchases_started'.tr())),
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('restore_purchases_failed'.tr(namedArgs: {'error': '$e'}))),
-        );
-      }
-    }
-  }
-}
-
-// Same Android/iOS-vs-rest split as go_to_new_tariff_widget.dart's
-// _subscribe — see GooglePlayBillingService/AppleBillingService for why
-// Android/iOS go through native store billing instead of the Stripe
-// Payment Link now.
-Future<void> _subscribeK13(BuildContext context,
-    {required String productId, required String stripeUrl}) async {
-  final hasAccount = await AccountRequiredSheet.ensure(context,
-      reason: 'account_required_subscription_reason'.tr());
-  if (!hasAccount || !context.mounted) return;
-
-  if (Platform.isAndroid || Platform.isIOS) {
-    try {
-      if (Platform.isAndroid) {
-        await GooglePlayBillingService.buy(productId);
-      } else {
-        await AppleBillingService.buy(productId);
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('purchase_start_failed'.tr(namedArgs: {'error': '$e'}))),
-        );
-      }
-    }
-  } else {
-    await launchUrl(
-        Uri.parse(paymentLinkUrlForEmail(stripeUrl, CurrentUser.user.email)),
-        mode: LaunchMode.externalApplication);
-  }
+  onTapRestorePurchases(BuildContext context) => restoreSubscription(context);
 }

@@ -12,6 +12,7 @@ import '../../../widgets/custom_message_box.dart';
 import '../../../widgets/custom_pop_button.dart';
 import 'controller.dart';
 import '../../../theme/app_colors.dart';
+import '../../../core/services/support_email.dart';
 
 class K11Screen extends GetWidget {
   @override
@@ -70,6 +71,7 @@ class K11Screen extends GetWidget {
                                 ),
                               ),
                             ),
+                            if (!feedbackGoesByEmail)
                             Padding(
                                 padding: getPadding(top: 34, right: 45),
                                 child: Text(
@@ -77,6 +79,7 @@ class K11Screen extends GetWidget {
                                     maxLines: null,
                                     textAlign: TextAlign.left,
                                     style: AppStyle.txtSFProDisplayLight14)),
+                            if (!feedbackGoesByEmail)
                             Center(
                               child: GetBuilder(
                                 builder: (K11Controller _controller) =>
@@ -101,6 +104,11 @@ class K11Screen extends GetWidget {
                                   if(controller
                                       .model.value.controller.text.isEmpty) return null;
                                   else {
+                                    if (feedbackGoesByEmail) {
+                                      await sendSupportByEmail(context, 'RIVA PSY: ${'report_an_error'.tr()}',
+                                          controller.model.value.controller.text);
+                                      return null;
+                                    }
                                     try {
                                       await controller.createOffer().then((value) =>                                         showDialog(context: context, builder: (context) => CustomMessageBox(title: 'error_message_title'.tr(), content: 'suggestion_sent'.tr())));
                                     } catch(_) {

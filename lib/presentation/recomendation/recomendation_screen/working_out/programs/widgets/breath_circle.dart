@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/theme/app_colors.dart';
 
+import 'package:riva_psy/core/services/personalization/practice_log.dart';
 import 'package:riva_psy/core/services/personalization/practice_marks.dart';
 import 'package:riva_psy/widgets/practice_feedback.dart';
 
@@ -50,6 +51,13 @@ class _BreathCircleState extends State<BreathCircle> with SingleTickerProviderSt
             _running = false;
             _done = true;
           });
+          PracticeLog.add(PracticeEvent(
+            key: widget.feedbackKey ?? 'breath_${widget.inhale}_${widget.exhale}',
+            kind: PracticeKind.breath,
+            source: PracticeFeedback.inCourse > 0 ? PracticeSource.program : PracticeSource.take('breath'),
+            completed: true,
+            at: DateTime.now(),
+          ));
         } else {
           _c.forward(from: 0);
         }

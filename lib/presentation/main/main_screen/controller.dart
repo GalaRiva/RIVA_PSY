@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -13,7 +12,6 @@ import 'package:riva_psy/presentation/main/main_screen/widgets/try_irrational_di
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/utils/shared_prefs.dart';
-import '../../initial_setup/recomendation_buy_tariff_screen/k4_screen.dart';
 import '../../initial_setup/send_pushes_screen/send_pushe_screen.dart';
 
 class K20Controller extends GetxController {
@@ -99,11 +97,6 @@ class K20Controller extends GetxController {
     // popup removed by request — same reasoning as the pill-reminders popup
     // above (unprompted, no real value). The reminders feature itself is
     // untouched.
-
-    else if (false ?? Random().nextInt(100) > 50 && !CurrentUser.usedOreonTrials && !CurrentUser.tariffIsOrion()) {
-      showDialog(context: context, builder: (_) => K4Screen());
-    }
-
 
     else if(!(prefs.getBool('workingOutMessageSend') ?? false)) {
       showDialog(

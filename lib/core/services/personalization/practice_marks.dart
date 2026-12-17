@@ -60,7 +60,14 @@ class PracticeMark {
   /// built a set for one.
   final String? word;
 
+  /// How hard it was (1..3) and how much energy (1..4) when a set was built
+  /// shortly before, so what helped in one state is found again in it.
+  final int? hard;
+  final int? energy;
+
   const PracticeMark({
+    this.hard,
+    this.energy,
     required this.key,
     required this.kind,
     this.group = '',
@@ -80,6 +87,8 @@ class PracticeMark {
         'v': verdict,
         't': at.millisecondsSinceEpoch,
         if (word != null) 'w': word,
+        if (hard != null) 'h': hard,
+        if (energy != null) 'e': energy,
       };
 
   static PracticeMark? fromJson(dynamic j) {
@@ -95,6 +104,8 @@ class PracticeMark {
         verdict: v,
         at: DateTime.fromMillisecondsSinceEpoch((m['t'] as num).toInt()),
         word: m['w'] as String?,
+        hard: (m['h'] as num?)?.toInt(),
+        energy: (m['e'] as num?)?.toInt(),
       );
     } catch (_) {
       return null;

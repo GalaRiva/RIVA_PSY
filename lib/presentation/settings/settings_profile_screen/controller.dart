@@ -1,3 +1,4 @@
+import 'dart:io' show Platform;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -343,7 +344,10 @@ class K18Controller extends GetxController {
                       Padding(
                         padding: getPadding(left: 16, right: 16, top: 16),
                         child: Text(
-                          'delete_account_confirm_body'.tr(),
+                          (Platform.isIOS
+                              ? 'delete_account_confirm_body'
+                              : 'delete_account_confirm_body_android')
+                          .tr(),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.black,

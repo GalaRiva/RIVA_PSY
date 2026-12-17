@@ -13,7 +13,7 @@ import '../core/utils/subscription_links.dart';
 import 'custom_button.dart';
 import 'subscription_terms_disclosure.dart';
 import '../theme/app_icons.dart';
-import 'account_required_sheet.dart';
+import '../core/services/subscription_purchase.dart';
 
 class GoToNewTariffWidget extends StatelessWidget {
   final VoidCallback? onSecondButtonTap;
@@ -51,7 +51,7 @@ mainAxisAlignment: MainAxisAlignment.end,          children: [
               SizedBox(height: 20,),
               SvgPicture.asset(ImageConstant.tariffImage, width: 140,),
       SizedBox(height: 20,),
-      PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, fallbackText: 'subscribe_monthly'.tr().toUpperCase(), builder: (t) => CustomButton(
+      PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, builder: (t) => CustomButton(
                 height: getVerticalSize(
                   54,
                 ),
@@ -60,14 +60,14 @@ mainAxisAlignment: MainAxisAlignment.end,          children: [
                 ),
                 text: t,
                 textIsFitted: true,
-                onTap: () => _subscribe(context,
+                onTap: () => purchaseSubscription(context,
                     productId: GooglePlayBillingService.monthlyProductId,
                     stripeUrl: monthlyPaymentLinkUrl),
                 fontStyle: ButtonFontStyle.SFProDisplayRegular12Cyan700,
                 alignment: Alignment.center,
               )),
       SizedBox(height: 12,),
-      PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, fallbackText: 'subscribe_yearly'.tr().toUpperCase(), builder: (t) => CustomButton(
+      PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, builder: (t) => CustomButton(
                 height: getVerticalSize(
                   54,
                 ),
@@ -76,7 +76,7 @@ mainAxisAlignment: MainAxisAlignment.end,          children: [
                 ),
                 text: t,
                 textIsFitted: true,
-                onTap: () => _subscribe(context,
+                onTap: () => purchaseSubscription(context,
                     productId: GooglePlayBillingService.yearlyProductId,
                     stripeUrl: yearlyPaymentLinkUrl),
                 fontStyle: ButtonFontStyle.SFProDisplayRegular12Cyan700,
@@ -92,39 +92,5 @@ mainAxisAlignment: MainAxisAlignment.end,          children: [
   ),
 ),
     );
-  }
-}
-
-// Android buys through Google Play Billing (see GooglePlayBillingService for
-// why — Stripe's "alternative payment system" registration in Play Console
-// requires a registered company, which this account doesn't have yet).
-// iOS goes through AppleBillingService for the same reason. Non-Android/iOS
-// platforms keep the original Stripe Payment Link, which is still how the
-// future PWA/website checkout is meant to work.
-Future<void> _subscribe(BuildContext context,
-    {required String productId, required String stripeUrl}) async {
-  // No account yet (anonymous-first app): server verification of the
-  // purchase needs one, so ask for it first, like _subscribeK13 does.
-  final hasAccount = await AccountRequiredSheet.ensure(context,
-      reason: 'account_required_subscription_reason'.tr());
-  if (!hasAccount || !context.mounted) return;
-  if (Platform.isAndroid || Platform.isIOS) {
-    try {
-      if (Platform.isAndroid) {
-        await GooglePlayBillingService.buy(productId);
-      } else {
-        await AppleBillingService.buy(productId);
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('purchase_start_failed'.tr(namedArgs: {'error': '$e'}))),
-        );
-      }
-    }
-  } else {
-    await launchUrl(
-        Uri.parse(paymentLinkUrlForEmail(stripeUrl, CurrentUser.user.email)),
-        mode: LaunchMode.externalApplication);
   }
 }

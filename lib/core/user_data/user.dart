@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:riva_psy/core/db/firebase_firestore/data/repository.dart';
 import 'package:riva_psy/core/models/tariff_model.dart';
+import 'package:riva_psy/core/services/apple_entitlement.dart';
 import 'package:riva_psy/core/user_data/user_repo.dart';
 
 import '../models/user_model.dart';
@@ -77,7 +78,8 @@ class CurrentUser extends UserModel {
   // Debug builds only: opens everything that is paid, so new content can be
   // looked through on a test phone without a subscription. Release builds
   // (kDebugMode == false) are never affected. Set to false to test paywalls.
-  static const bool kDebugUnlockPaid = true;
+  static const bool kDebugUnlockPaid =
+      bool.fromEnvironment('UNLOCK_PAID', defaultValue: true);
 
   // Debug builds only: the "next step opens tomorrow" pace is skipped so every
   // week can be looked through on a test phone. Never active in release.
@@ -86,10 +88,25 @@ class CurrentUser extends UserModel {
 
   static bool get debugUnlockPaid => kDebugMode && kDebugUnlockPaid;
 
+  /// The one place that decides whether paid content is open: the account
+  /// tariff, or a subscription this Apple ID owns (no account needed).
   static bool tariffIsOrion() {
     if (kDebugMode && kDebugUnlockPaid) return true;
-    if (user.currentTariff!.name == TariffModel.ORION_TARIFF_YEAR.name)
-      return true;
-    return false;
+    if (AppleEntitlement.isActive) return true;
+    return user.currentTariff?.name == TariffModel.ORION_TARIFF_YEAR.name;
+  }
+
+  /// The tariff to show on the subscription screen.
+  static TariffModel get effectiveTariff {
+    final account = user.currentTariff ?? TariffModel.BASE_TARIFF;
+    if (!AppleEntitlement.isActive) return account;
+    final until = AppleEntitlement.activeUntil!;
+    final accountIsLonger =
+        account.name == TariffModel.ORION_TARIFF_YEAR.name &&
+            account.endDate.isAfter(until);
+    return accountIsLonger
+        ? account
+        : TariffModel.ORION_TARIFF_YEAR
+            .copyWith(endDate: until, description: '', cost: 0);
   }
 }

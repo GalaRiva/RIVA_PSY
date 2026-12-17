@@ -15,6 +15,10 @@ import 'fullscreen_audio_player_screen.dart';
 class MiniPlayerBar extends StatelessWidget {
   const MiniPlayerBar({Key? key}) : super(key: key);
 
+  // Set by a screen that already shows a full player of its own (the first
+  // practice of the onboarding), so the bar doesn't sit on top of its text.
+  static final ValueNotifier<bool> suppressed = ValueNotifier<bool>(false);
+
   // K70Controller's immersiveMode/activeTopLevelTab (full-screen exercises,
   // "Обретение") have no app-wide notifier of their own — this is a plain
   // snapshot read, not a subscription, but it's checked on every rebuild
@@ -85,6 +89,19 @@ class MiniPlayerBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Mounted beside the Navigator, so there is no Material above it: without
+    // this one every Text here gets Flutter's yellow "missing style" underline.
+    return Material(
+      type: MaterialType.transparency,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: suppressed,
+        builder: (context, hidden, _) =>
+            hidden ? const SizedBox.shrink() : _bar(context),
+      ),
+    );
+  }
+
+  Widget _bar(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: FullscreenAudioPlayerScreen.isOpen,
       builder: (context, fullscreenOpen, _) {

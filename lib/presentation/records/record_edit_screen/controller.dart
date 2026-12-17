@@ -1,9 +1,10 @@
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart' hide AudioSource;
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/models/body_parts_model.dart';
 import 'package:riva_psy/core/models/event_model.dart';
 import 'package:riva_psy/presentation/records/record_edit_screen/widgets/voice_button.dart';
@@ -18,7 +19,6 @@ import '../../../widgets/custom_message_box.dart';
 import 'widgets/body_parts_widget.dart';
 import 'widgets/bottom_sheet_widget.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class K52Controller extends GetxController {
   final DayEventModel dayEventModel;
@@ -292,12 +292,6 @@ class K52Controller extends GetxController {
   }
 
   final record = AudioRecorder();
-  void initRecorder() async {
-    await Permission.microphone.request();
-    await Permission.storage.request();
-    await Permission.manageExternalStorage.request();
-  }
-
   @override
   void dispose()  async {
     // TODO: implement dispose
@@ -306,7 +300,11 @@ class K52Controller extends GetxController {
   }
 
   void _startRecording(BuildContext context) async {
+    // hasPermission() is also what asks for the microphone, the first time
+    // someone taps record.
+    var started = false;
     if (await record.hasPermission()) {
+      try {
       final rec = await VoiceNoteStorage.newRecording();
       await record.start(
         RecordConfig(
@@ -314,6 +312,17 @@ class K52Controller extends GetxController {
           bitRate: 128000,),
         path: rec.fullPath,
       );
+        started = true;
+      } catch (_) {}
+    }
+    if (!started) {
+      currentState = ButtonState.BeforeRecording;
+      update();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('microphone_access_error'.tr())));
+      }
+      return;
     }
     _stopwatch.start();
     _timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) {

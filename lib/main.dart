@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'dart:io';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -19,11 +20,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/services/identity/local_identity_service.dart';
 import 'core/services/insights/insight_workmanager.dart';
 import 'core/services/notifications/awesome_notification_service.dart';
+import 'core/services/personalization/for_you_store.dart';
 import 'core/utils/color_constant.dart';
 import 'theme/app_theme.dart';
 import 'widgets/fullscreen_audio_player_screen.dart';
 import 'widgets/mini_player_bar.dart';
 import 'widgets/practice_feedback.dart';
+import 'widgets/practice_recorder.dart';
+import 'core/services/apple_billing_service.dart';
+import 'core/services/apple_entitlement.dart';
 
 void main() async {
     final _mainSw = Stopwatch()..start();
@@ -98,14 +103,20 @@ Future<void> bootstrapApp() async {
   await Firebase.initializeApp();
   print('[STARTUP-DIAG] after Firebase.initializeApp: ${_sw.elapsedMilliseconds}ms');
   FirebaseAuth.instance.authStateChanges().listen((user) {
-    print('[AUTHSTATE-DIAG] authStateChanges: uid=${user?.uid} email=${user?.email} at ${DateTime.now()}');
+    if (kDebugMode) print('[AUTHSTATE-DIAG] authStateChanges: uid=${user?.uid} email=${user?.email} at ${DateTime.now()}');
   });
-  print('[AUTHSTATE-DIAG] initial currentUser at app start: ${FirebaseAuth.instance.currentUser?.uid}');
+  if (kDebugMode) print('[AUTHSTATE-DIAG] initial currentUser at app start: ${FirebaseAuth.instance.currentUser?.uid}');
   try {
     HttpOverrides.global = MyHttpOverrides();
     SharedPrefs.setSharedPreferences = await SharedPreferences.getInstance();
+    await IntensityEra.since();
     await HiveDB.initDB();
     print('[STARTUP-DIAG] after HiveDB.initDB: ${_sw.elapsedMilliseconds}ms');
+    // iOS: open what this Apple ID has paid for, with or without an account.
+    // The cached date is instant; StoreKit is then asked in the background.
+    await AppleEntitlement.loadCached();
+    AppleEntitlement.refresh();
+    AppleBillingService.startListening();
     // Lock-screen/notification playback controls for AppAudioService's
     // shared player — must run before any AudioPlayer is created (it
     // isn't yet; that's lazy on first play()), and before runApp() per
@@ -204,6 +215,8 @@ class MyApp extends StatelessWidget {
               const MiniPlayerBar(),
               // "Did it help?" after a catalog audio ends (answers stay on the phone).
               const PracticeFeedbackHost(),
+              // Notes (on the phone) which practices were really done.
+              const PracticeRecorderHost(),
             ],
           ),
         ),

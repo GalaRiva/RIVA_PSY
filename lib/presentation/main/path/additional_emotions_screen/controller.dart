@@ -21,7 +21,10 @@ class K31Controller extends GetxController {
   late String title;
   late List<EventModel> emotions;
   late List<EventModel> additionalEmotions;
-  int emotionIntensity = 10;
+  /// Where the circle stands when the window opens, and what is saved when the
+  /// person does not move it.
+  static const defaultIntensity = 5;
+  int emotionIntensity = defaultIntensity;
 
 
   Future showEmotionIntensityDialog(
@@ -30,8 +33,10 @@ class K31Controller extends GetxController {
           String emotion,
           DayEventModel dayEventModel,
   {Function(DayEventModel dayEventModel)? onSave}
-      ) =>
-      showDialog<int>(
+      ) {
+      // The controller outlives the window: forget the previous entry's value.
+      emotionIntensity = defaultIntensity;
+      return showDialog<int>(
           context: context,
           builder: (BuildContext context) {
             return GetBuilder(
@@ -131,7 +136,7 @@ class K31Controller extends GetxController {
                                             trackWidth: 15)),
                                     min: 0,
                                     max: 10,
-                                    initialValue: 5,
+                                    initialValue: defaultIntensity.toDouble(),
                                   ),
                                 ),
                                 ClipRRect(
@@ -189,4 +194,5 @@ class K31Controller extends GetxController {
               ),
             );
           });
+  }
 }

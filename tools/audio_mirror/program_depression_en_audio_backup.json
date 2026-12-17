@@ -1,0 +1,187 @@
+{
+ "program_depression__small_step": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_depression__small_step",
+  "fields": {
+   "duration_ms": {
+    "integerValue": "207600"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName_es": {
+    "stringValue": "es/program_depression/Un_pequeno_paso"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_depression/odin_malenkiy_shag"
+   },
+   "name_es": {
+    "stringValue": "Un pequeño paso"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "name": {
+    "stringValue": "Один маленький шаг"
+   },
+   "duration_ms_es": {
+    "integerValue": "222792"
+   },
+   "tab": {
+    "stringValue": "program_depression"
+   }
+  },
+  "createTime": "2026-11-21T09:30:38.292547Z",
+  "updateTime": "2026-11-21T15:49:06.248958Z"
+ },
+ "program_depression__hard_days_plan": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_depression__hard_days_plan",
+  "fields": {
+   "name_es": {
+    "stringValue": "Plan para los días difíciles"
+   },
+   "duration_ms": {
+    "integerValue": "231440"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName_es": {
+    "stringValue": "es/program_depression/Plan_para_los_dias_dificiles"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName": {
+    "stringValue": "program_depression/plan_na_trudnye_dni"
+   },
+   "name": {
+    "stringValue": "План на трудные дни"
+   },
+   "duration_ms_es": {
+    "integerValue": "218832"
+   },
+   "tab": {
+    "stringValue": "program_depression"
+   }
+  },
+  "createTime": "2026-11-21T09:30:38.648562Z",
+  "updateTime": "2026-11-21T15:49:06.581215Z"
+ },
+ "program_depression__one_problem": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_depression__one_problem",
+  "fields": {
+   "tab": {
+    "stringValue": "program_depression"
+   },
+   "duration_ms_es": {
+    "integerValue": "208344"
+   },
+   "name": {
+    "stringValue": "Одна проблема за раз"
+   },
+   "duration_ms": {
+    "integerValue": "240440"
+   },
+   "name_es": {
+    "stringValue": "Un problema a la vez"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName_es": {
+    "stringValue": "es/program_depression/Un_problema_a_la_vez"
+   },
+   "fileName": {
+    "stringValue": "program_depression/odna_problema_za_raz"
+   }
+  },
+  "createTime": "2026-11-21T09:30:38.899258Z",
+  "updateTime": "2026-11-21T15:49:06.847136Z"
+ },
+ "program_depression__movement": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_depression__movement",
+  "fields": {
+   "tab": {
+    "stringValue": "program_depression"
+   },
+   "duration_ms_es": {
+    "integerValue": "277320"
+   },
+   "name": {
+    "stringValue": "Небольшое движение"
+   },
+   "name_es": {
+    "stringValue": "Un poco de movimiento"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "duration_ms": {
+    "integerValue": "157120"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName_es": {
+    "stringValue": "es/program_depression/Un_poco_de_movimiento"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "fileName": {
+    "stringValue": "program_depression/nebolshoe_dvizhenie"
+   }
+  },
+  "createTime": "2026-11-21T09:30:39.150793Z",
+  "updateTime": "2026-11-21T15:49:07.134620Z"
+ },
+ "program_depression__supporter": {
+  "name": "projects/rigel-psy-9361c/databases/(default)/documents/Audio/program_depression__supporter",
+  "fields": {
+   "name_es": {
+    "stringValue": "Cómo apoyar sin agotarte"
+   },
+   "tab": {
+    "stringValue": "program_depression"
+   },
+   "emotions": {
+    "stringValue": ""
+   },
+   "fileName_es": {
+    "stringValue": "es/program_depression/Como_apoyar_sin_agotarte"
+   },
+   "format": {
+    "stringValue": "mp3"
+   },
+   "fileName": {
+    "stringValue": "program_depression/kak_podderzhat_i_ne_vygoret"
+   },
+   "duration_ms": {
+    "integerValue": "214880"
+   },
+   "duration_ms_es": {
+    "integerValue": "193200"
+   },
+   "folder": {
+    "stringValue": "audio"
+   },
+   "name": {
+    "stringValue": "Как поддержать и не выгореть"
+   }
+  },
+  "createTime": "2026-11-21T09:30:39.410361Z",
+  "updateTime": "2026-11-21T15:49:07.425723Z"
+ }
+}

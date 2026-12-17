@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:riva_psy/core/models/day_event_model.dart';
 import 'package:riva_psy/core/models/insight_model.dart';
 import 'package:riva_psy/presentation/main/path/path_final_screen/repository.dart';
+import 'package:riva_psy/presentation/main/path/what_body_parts_screen/k32_model.dart';
 import 'package:riva_psy/presentation/settings/settings_pills/models/pill_model.dart';
 import 'package:riva_psy/presentation/settings/settings_pills/repository.dart';
 
@@ -131,24 +132,17 @@ class InsightEngine {
 
   bool _hasAnxiety(DayEventModel e) => (e.whatEmotion ?? []).any((em) => em.identity == 'anxiety');
 
-  bool _hasBodyTension(DayEventModel e) {
-    for (final part in (e.whatBodyParts ?? [])) {
-      final keys = part.bodyPartsModel.whatHurtsKeys;
-      if (keys != null && keys.any(_tensionSymptomKeys.contains)) return true;
-    }
-    return false;
-  }
+  /// All language files: an entry keeps the sensation word as it was shown.
+  List<Map<String, dynamic>> _words = const [];
+
+  Set<String?> _sensations(DayEventModel e) =>
+      {for (final part in e.whatBodyParts ?? const <K32Model>[]) part.sensation(_words)};
+
+  bool _hasBodyTension(DayEventModel e) => _sensations(e).any(_tensionSymptomKeys.contains);
 
   bool _hasDistress(DayEventModel e) => _hasAnxiety(e) || _hasBodyTension(e);
 
-  bool _hasBodySymptom(DayEventModel e, String symptomKey) {
-    for (final part in (e.whatBodyParts ?? [])) {
-      final keys = part.bodyPartsModel.whatHurtsKeys;
-      if (keys != null && keys.contains(symptomKey)) return true;
-    }
-    return false;
-  }
-
+  bool _hasBodySymptom(DayEventModel e, String symptomKey) => _sensations(e).contains(symptomKey);
 
   /// Runs the correlation checks and stores any newly generated insights.
   /// Returns exactly the insights created by this call (its "batch") — every
@@ -192,6 +186,7 @@ class InsightEngine {
     }
 
     final translations = await OfflineTranslations.load();
+    _words = await OfflineTranslations.loadAll();
 
     for (final pill in pills) {
       await _checkRegularity(pill, events, emit);

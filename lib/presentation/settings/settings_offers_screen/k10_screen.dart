@@ -11,6 +11,7 @@ import '../../../widgets/custom_message_box.dart';
 import '../../../widgets/custom_pop_button.dart';
 import 'controller.dart';
 import '../../../theme/app_colors.dart';
+import '../../../core/services/support_email.dart';
 
 // ignore_for_file: must_be_immutable
 class K10Screen extends GetWidget<K10Controller> {
@@ -78,6 +79,7 @@ class K10Screen extends GetWidget<K10Controller> {
                                 ),
                               ),
                             ),
+                            if (!feedbackGoesByEmail)
                             Padding(
                                 padding:
                                     getPadding(left: 15, top: 34, right: 13),
@@ -86,6 +88,7 @@ class K10Screen extends GetWidget<K10Controller> {
                                     maxLines: null,
                                     textAlign: TextAlign.left,
                                     style: AppStyle.txtSFProDisplayLight14)),
+                            if (!feedbackGoesByEmail)
                             GetBuilder(
                               builder: (K10Controller _controller) => Padding(
                                   padding: getPadding(top: 12),
@@ -112,6 +115,11 @@ class K10Screen extends GetWidget<K10Controller> {
                                   if(controller
                                           .model.value.controller.text.isEmpty) return null;
                                   else {
+                                    if (feedbackGoesByEmail) {
+                                      await sendSupportByEmail(context, 'RIVA PSY: ${'suggestion_title'.tr()}',
+                                          controller.model.value.controller.text);
+                                      return null;
+                                    }
                                     try {
                                       await controller.createOffer().then((value) => showDialog(context: context, builder: (context) => CustomMessageBox(title: 'suggestion_title'.tr(), content: 'suggestion_sent'.tr()))
                                       );

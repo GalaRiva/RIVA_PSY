@@ -129,7 +129,7 @@ class K6Screen extends GetWidget {
                               context,
                               onTap: () => Navigator.push(context,
                                   MaterialPageRoute(builder: (_) => const WhatHelpsScreen())),
-                              title: 'wh_title',
+                              title: 'fy_title',
                               svgIcon: ImageConstant.imgHeart,
                               controller: controller,
                               svgSize: 20,

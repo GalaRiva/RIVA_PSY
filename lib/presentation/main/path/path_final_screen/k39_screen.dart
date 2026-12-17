@@ -40,7 +40,6 @@ class K39Screen extends GetWidget {
 
     final controller = Get.put(K39Controller(dayEventModel));
     controller.currentState = ButtonState.BeforeRecording;
-    controller.initRecorder();
     return WillPopScope(
       onWillPop: () async{
         _stopExerciseAudio();

@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../../../core/db/firebase_firestore/data/repository.dart';
@@ -98,6 +101,12 @@ Future<void> _showPaywall(BuildContext context, {required StrengthTrait? leading
       quizLeadingTrait: leadingTrait?.name,
     );
     await FireStoreRepositoryImpl().completeOneTimeFlag(flagName: _quizOneTimeFlag);
+  }
+  // No subscription offer after the test on iOS: straight into the app. The
+  // subscription stays in Settings and on locked content.
+  if (!kIsWeb && Platform.isIOS) {
+    await _goToApp(context);
+    return;
   }
   Navigator.pushReplacement(
     context,

@@ -14,8 +14,8 @@ import '../../../core/services/google_play_billing_service.dart';
 import '../../../core/user_data/user.dart';
 import '../../../core/utils/subscription_links.dart';
 import '../../../theme/app_colors.dart';
-import '../../../widgets/account_required_sheet.dart';
 import '../../../widgets/subscription_terms_disclosure.dart';
+import '../../../core/services/subscription_purchase.dart';
 // ignore_for_file: must_be_immutable
 
 // ignore_for_file: must_be_immutable
@@ -128,27 +128,27 @@ class RecommendationBuyTariffScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, fallbackText: 'subscribe_monthly'.tr().toUpperCase(), builder: (t) => CustomButton(
+            PlanPriceBuilder(productId: GooglePlayBillingService.monthlyProductId, yearly: false, builder: (t) => CustomButton(
               height: getVerticalSize(54),
               width: double.maxFinite,
               text: t,
               textIsFitted: true,
               onTap: () async {
                 Navigator.pop(context);
-                await _subscribeBuyTariff(context,
+                await purchaseSubscription(context,
                     productId: GooglePlayBillingService.monthlyProductId,
                     stripeUrl: monthlyPaymentLinkUrl);
               },
             )),
             SizedBox(height: getVerticalSize(12)),
-            PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, fallbackText: 'subscribe_yearly'.tr().toUpperCase(), builder: (t) => CustomButton(
+            PlanPriceBuilder(productId: GooglePlayBillingService.yearlyProductId, yearly: true, builder: (t) => CustomButton(
               height: getVerticalSize(54),
               width: double.maxFinite,
               text: t,
               textIsFitted: true,
               onTap: () async {
                 Navigator.pop(context);
-                await _subscribeBuyTariff(context,
+                await purchaseSubscription(context,
                     productId: GooglePlayBillingService.yearlyProductId,
                     stripeUrl: yearlyPaymentLinkUrl);
               },
@@ -172,32 +172,5 @@ class RecommendationBuyTariffScreen extends StatelessWidget {
       }
       // PillRemindersScreen popup removed from this chain by request.
     }
-  }
-}
-
-Future<void> _subscribeBuyTariff(BuildContext context,
-    {required String productId, required String stripeUrl}) async {
-  final hasAccount = await AccountRequiredSheet.ensure(context,
-      reason: 'account_required_subscription_reason'.tr());
-  if (!hasAccount || !context.mounted) return;
-
-  if (Platform.isAndroid || Platform.isIOS) {
-    try {
-      if (Platform.isAndroid) {
-        await GooglePlayBillingService.buy(productId);
-      } else {
-        await AppleBillingService.buy(productId);
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('purchase_start_failed'.tr(namedArgs: {'error': '$e'}))),
-        );
-      }
-    }
-  } else {
-    await launchUrl(
-        Uri.parse(paymentLinkUrlForEmail(stripeUrl, CurrentUser.user.email)),
-        mode: LaunchMode.externalApplication);
   }
 }

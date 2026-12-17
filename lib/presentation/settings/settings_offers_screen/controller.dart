@@ -15,8 +15,10 @@ final model = Get.put(K10Model().obs);
 
 Future getImage () async {
   final XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
-  model.value.fileName = image?.name ?? 'image.png';
-  model.value.file = File(image!.path);
+  // Closing the gallery without choosing a picture is not an error.
+  if (image == null) return;
+  model.value.fileName = image.name;
+  model.value.file = File(image.path);
 
   this.update();
 }

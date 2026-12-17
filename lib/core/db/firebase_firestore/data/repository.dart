@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
@@ -192,7 +193,7 @@ class FireStoreRepositoryImpl extends FireStoreRepository {
       // without awaiting it) but now actually awaits the write and logs the
       // failure — getAndSetRemoteUserLocally passes onError to detect this
       // specific case and surface a real error instead of reporting success.
-      print('[USERS-WRITE] updateUser(userId: $userId, create: $create) failed: $e');
+      if (kDebugMode) print('[USERS-WRITE] updateUser(userId: $userId, create: $create) failed: $e');
       if (onError != null) onError();
     }
   }

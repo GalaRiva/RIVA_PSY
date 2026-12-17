@@ -1,3 +1,5 @@
+import 'package:riva_psy/core/services/personalization/for_you_engine.dart';
+import 'package:riva_psy/core/services/personalization/practice_log.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
@@ -141,6 +143,14 @@ class WorkingOutIrrationalCubit extends Cubit<WorkingOutIrrationalState> {
             index, justCompletedDayEvent.copyWith(workingOut: true));
         _repo.updateDayEventEvent(_dayEvents);
         _dontWorkingOutEvents.removeLast();
+        final groups = ForYouEngine.groupsOf(justCompletedDayEvent).toList()..sort();
+        PracticeLog.add(PracticeEvent(
+          key: 'workout',
+          kind: 'workout',
+          group: groups.isEmpty ? '' : groups.first,
+          completed: true,
+          at: DateTime.now(),
+        ));
       }
     }
     {

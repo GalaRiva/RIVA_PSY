@@ -1,6 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riva_psy/core/app_export.dart';
+import 'package:riva_psy/core/services/audio/app_audio_service.dart';
+import 'package:riva_psy/core/services/audio/app_audio_track.dart';
+import 'package:riva_psy/core/services/personalization/audio_catalog.dart';
+import 'package:riva_psy/core/services/personalization/practice_log.dart';
+import 'package:riva_psy/core/services/personalization/proven_practice.dart';
+import 'package:riva_psy/core/utils/audio_cover_map.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:riva_psy/theme/app_colors.dart';
 import 'package:riva_psy/widgets/helpline_link.dart';
 
@@ -9,11 +16,46 @@ import '../working_out/programs/pages/breathing_screen.dart';
 /// "Мне тяжело сейчас": two quick, calm ways in (breathing with an on-screen
 /// guide, or the audio and exercises for panic and affect) and the always
 /// visible 112 line. Nothing here is behind a subscription or an account.
-class SosScreen extends StatelessWidget {
+class SosScreen extends StatefulWidget {
   /// Opens the panic / affect tab of "Справиться с эмоцией" (supplied by the
   /// hub, which knows where that tab is).
   final VoidCallback onListen;
-  const SosScreen({Key? key, required this.onListen}) : super(key: key);
+
+  /// Replaced in tests.
+  final Future<List<CatalogAudio>> Function(String lang)? catalogLoader;
+  const SosScreen({Key? key, required this.onListen, this.catalogLoader}) : super(key: key);
+
+  @override
+  State<SosScreen> createState() => _SosScreenState();
+}
+
+class _SosScreenState extends State<SosScreen> {
+  /// What already helped this person, shown first.
+  ProvenPractice? _proven;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      final lang = (prefs.getString('locale') ?? context.locale.toString()).split('_').first;
+      final proven = await ProvenPractice.load(lang, catalogLoader: widget.catalogLoader);
+      if (mounted) setState(() => _proven = proven);
+    } catch (_) {
+      // Without it the screen is exactly what it was.
+    }
+  }
+
+  void _playProven(CatalogAudio a) {
+    PracticeSource.expect(a.url, PracticeSource.card);
+    AppAudioService.instance
+        .play(AppAudioTrack.forUrl(a.url, title: a.title, coverAsset: audioCoverAsset(a.ruTitle)));
+  }
 
   Widget _card(BuildContext context,
       {required String image,
@@ -87,6 +129,13 @@ class SosScreen extends StatelessWidget {
           Text('sos_sub'.tr(),
               style: AppStyle.txtSFProDisplayLight16.copyWith(color: AppColors.textSecondary, height: 1.5)),
           SizedBox(height: getVerticalSize(14)),
+          if (_proven != null)
+            _card(context,
+                image: 'assets/images/hub/star_08.jpg',
+                kicker: (_proven!.helped ? 'fy_why_helped' : 'fy_why_returns').tr(),
+                title: _proven!.audio.title,
+                sub: 'ds_min'.tr(namedArgs: {'n': '${_proven!.audio.minutes}'}),
+                onTap: () => _playProven(_proven!.audio)),
           _card(context,
               image: 'assets/images/hub/star_13.jpg',
               kicker: 'sos_minutes_1'.tr(),
@@ -98,7 +147,7 @@ class SosScreen extends StatelessWidget {
               kicker: 'sos_minutes_5'.tr(),
               title: 'sos_listen'.tr(),
               sub: 'sos_listen_sub'.tr(),
-              onTap: onListen),
+              onTap: widget.onListen),
           SizedBox(height: getVerticalSize(4)),
           const HelplineLink(),
         ],

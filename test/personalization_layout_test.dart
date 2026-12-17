@@ -124,22 +124,12 @@ void main() {
 
   for (final lang in ['ru', 'es', 'en']) {
     for (final scale in [1.0, 1.3]) {
-      testWidgets('what helps me: $lang at x$scale has no overflow, shows what the marks say', (tester) async {
-        final marks = [
-          for (var i = 0; i < 3; i++)
-            PracticeMark(key: 'breath_4_6', kind: PracticeKind.breath, verdict: 2, at: DateTime(2026, 12, 1, 20)),
-          for (var i = 0; i < 3; i++)
-            PracticeMark(key: 'panic/a', kind: PracticeKind.audio, group: 'panic', verdict: 0, at: DateTime(2026, 12, 1, 20)),
-          for (var i = 0; i < 4; i++)
-            PracticeMark(key: 'wrath/a', kind: PracticeKind.audio, group: 'wrath', verdict: 2, at: DateTime(2026, 12, 1, 9)),
-        ];
-        SharedPreferences.setMockInitialValues({
-          'pers_practice_marks_v1': jsonEncode(marks.map((m) => m.toJson()).toList()),
-        });
+      testWidgets('for you settings: $lang at x$scale has no overflow and only controls', (tester) async {
+        SharedPreferences.setMockInitialValues({});
         await show(tester, const WhatHelpsScreen(), lang, scale);
         expect(tester.takeException(), isNull);
-        expect(find.byType(SwitchListTile), findsOneWidget);
-        expect(find.textContaining('10'), findsWidgets); // the marks count
+        expect(find.byType(SwitchListTile), findsNWidgets(2));
+        expect(find.text('fy_title'.tr()), findsOneWidget);
       });
 
       testWidgets('my words: $lang at x$scale lists words and opens the add sheet without overflow', (tester) async {

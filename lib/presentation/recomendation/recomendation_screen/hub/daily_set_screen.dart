@@ -10,7 +10,9 @@ import 'package:riva_psy/core/services/personalization/audio_catalog.dart';
 import 'package:riva_psy/core/services/personalization/daily_set.dart';
 import 'package:riva_psy/core/services/personalization/diary_signal.dart';
 import 'package:riva_psy/core/services/personalization/my_words.dart';
+import 'package:riva_psy/core/services/personalization/practice_log.dart';
 import 'package:riva_psy/core/services/personalization/practice_marks.dart';
+import 'package:riva_psy/core/services/personalization/practice_signals.dart';
 import 'package:riva_psy/core/utils/audio_cover_map.dart';
 import 'package:riva_psy/core/user_data/user.dart';
 import 'package:riva_psy/presentation/main/path/path_final_screen/repository.dart';
@@ -79,14 +81,14 @@ class _DailySetScreenState extends State<DailySetScreen> {
   bool _catalogFailed = false;
   List<CatalogAudio> _catalog = [];
   List<PracticeMark> _marks = [];
+  List<PracticeEvent> _log = [];
   Map<String, int> _recent = {};
   Map<String, double> _diary = {};
   int _variant = 0;
 
   bool get _free {
     try {
-      return !CurrentUser.debugUnlockPaid &&
-          CurrentUser.user.currentTariff?.name == 'Базовый';
+      return !CurrentUser.tariffIsOrion();
     } catch (_) {
       return false;
     }
@@ -106,6 +108,7 @@ class _DailySetScreenState extends State<DailySetScreen> {
         .first;
     final catalog = await (widget.catalogLoader ?? AudioCatalog.load)(lang);
     final marks = await PracticeMarks.all();
+    final log = await PracticeLog.all();
     final recent = await DailySetStore.recent();
     final words = await MyWords.all();
     var events = <DayEventModel>[];
@@ -126,6 +129,7 @@ class _DailySetScreenState extends State<DailySetScreen> {
       _catalog = catalog;
       _catalogFailed = catalog.isEmpty;
       _marks = marks;
+      _log = log;
       _recent = recent;
       _diary = DiarySignal.recentGroups(events, DateTime.now());
       _loading = false;
@@ -164,10 +168,14 @@ class _DailySetScreenState extends State<DailySetScreen> {
     DailySetStore.saveLast(_input);
     // The marks given in the next hours remember which word this was for.
     PersonalizationContext.setWord(_word?.word);
+    PersonalizationContext.setState(_hard, _energy);
+    PracticeLog.add(PracticeEvent(
+        key: 'set', kind: 'set', source: PracticeSource.set, completed: true, at: DateTime.now(), hard: _hard));
     final session = _SetSession(
       input: _input,
       catalog: _catalog,
       marks: _marks,
+      signals: PracticeSignals.from(_marks, _log, DateTime.now(), word: _word?.word),
       recent: _recent,
       diary: _useDiary ? _diary : const {},
       free: _free,
@@ -357,11 +365,23 @@ class _DailySetScreenState extends State<DailySetScreen> {
                         ])),
                     _row(
                         'ds_q_energy',
-                        Row(children: [
-                          for (var i = 1; i <= 3; i++)
-                            _segment('ds_energy_$i'.tr(), _energy == i,
-                                () => setState(() => _energy = i)),
-                        ])),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(children: [
+                              for (var i = 1; i <= 3; i++)
+                                _segment('ds_energy_$i'.tr(), _energy == i,
+                                    () => setState(() => _energy = i)),
+                            ]),
+                            // "A lot of energy" can also mean "cannot stop":
+                            // then only calm things are offered.
+                            SizedBox(height: getVerticalSize(8)),
+                            Row(children: [
+                              _segment('ds_energy_4'.tr(), _energy == 4,
+                                  () => setState(() => _energy = 4)),
+                            ]),
+                          ],
+                        )),
                     _row(
                         'ds_q_minutes',
                         Row(children: [
@@ -472,6 +492,7 @@ class _SetSession extends ChangeNotifier {
   final SetInput input;
   final List<CatalogAudio> catalog;
   final List<PracticeMark> marks;
+  final PracticeSignals signals;
   final Map<String, int> recent;
   final Map<String, double> diary;
   final bool free;
@@ -488,6 +509,7 @@ class _SetSession extends ChangeNotifier {
     required this.input,
     required this.catalog,
     required this.marks,
+    required this.signals,
     required this.recent,
     required this.diary,
     required this.free,
@@ -504,6 +526,7 @@ class _SetSession extends ChangeNotifier {
       free: free,
       variant: _variant,
       writing: true,
+      signals: signals,
     );
     AppAudioService.instance.state.addListener(_onAudio);
     _doneSub = AppAudioService.instance.onCompleted.listen(_onCompleted);
@@ -566,6 +589,7 @@ class _SetSession extends ChangeNotifier {
       exclude: shown,
       free: free,
       variant: ++_variant,
+      signals: signals,
     );
     if (repl == null) return;
     final items = List<SetItem>.from(set.items);
@@ -621,6 +645,7 @@ class _SetResultScreenState extends State<_SetResultScreen> {
   String _groupName(String g) => wordGroupName(g);
 
   Future<void> _startBreath() async {
+    PracticeSource.expect('breath', PracticeSource.set);
     await Navigator.push(
         context, MaterialPageRoute(builder: (_) => const BreathingScreen()));
     if (mounted) s.markDone('breath');
@@ -679,6 +704,7 @@ class _SetResultScreenState extends State<_SetResultScreen> {
     if (item.type == SetItem.breath) {
       _startBreath();
     } else {
+      PracticeSource.expect(item.audioItem!.url, PracticeSource.set);
       AppAudioService.instance.play(s.trackOf(item.audioItem!));
     }
   }

@@ -30,34 +30,13 @@ void main() {
     expect(PracticeKeys.fromAudioUrl('https://x.r2.dev/other/file.mp3'), isNull);
   });
 
-  test('nothing is said before enough marks, and never from a thin sample', () {
-    final marks = [m('breath', 2, 20), m('breath', 2, 20), m('audio', 0, 20), m('audio', 0, 20)];
-    expect(PracticeInsights.build(marks), isEmpty); // 2 marks each: too few
+  test('a small sample stays near the middle and old marks weigh less', () {
     expect(PracticeInsights.smoothed([m('breath', 2, 20)]), lessThan(0.8)); // one mark does not look like a trend
-  });
-
-  test('evening: breathing helps clearly more than audio', () {
-    final marks = [
-      for (var i = 0; i < 3; i++) m('breath', 2, 20),
-      m('audio', 0, 20), m('audio', 1, 20), m('audio', 0, 20),
-      // a morning with no clear difference
-      for (var i = 0; i < 3; i++) m('breath', 1, 8),
-      for (var i = 0; i < 3; i++) m('audio', 1, 8),
-    ];
-    final r = PracticeInsights.build(marks);
-    expect(r.where((i) => i.type == 'kind_in_part').length, 1);
-    final i = r.firstWhere((i) => i.type == 'kind_in_part');
-    expect(i.part, PartOfDay.evening);
-    expect(i.what, PracticeKind.breath);
-  });
-
-  test('a group that keeps helping is named, one that does not is not', () {
-    final marks = [
-      for (var i = 0; i < 4; i++) m('audio', 2, 12, group: 'panic'),
-      for (var i = 0; i < 4; i++) m('audio', 0, 12, group: 'wrath'),
-    ];
-    final r = PracticeInsights.build(marks).where((i) => i.type == 'group_overall').toList();
-    expect(r.map((i) => i.what), ['panic']);
+    final fresh = [for (var i = 0; i < 3; i++) m('breath', 2, 20)];
+    final today = DateTime(2026, 12, 2, 21);
+    final later = DateTime(2027, 3, 2);
+    expect(PracticeInsights.smoothed(fresh, now: later), lessThan(PracticeInsights.smoothed(fresh, now: today)));
+    expect(PracticeInsights.smoothed(fresh, now: later), greaterThan(0.5));
   });
 
   test('marks are stored on the phone, capped, and can be erased', () async {
@@ -79,23 +58,11 @@ void main() {
     expect(await PracticeMarks.askEnabled(), isFalse);
   });
 
-  test('what helps when it is one of the person\'s own words', () {
-    PracticeMark w(String kind, int v, String word, {String group = ''}) => PracticeMark(
-        key: 'k', kind: kind, group: group, verdict: v, at: DateTime(2026, 12, 2, 20), word: word);
-    final marks = [
-      for (var i = 0; i < 3; i++) w('audio', 2, 'туман', group: 'lostness'),
-      w('audio', 0, 'буря', group: 'wrath'), // too little for «буря»
-      for (var i = 0; i < 3; i++) w('breath', 2, 'ватные ноги'),
-      for (var i = 0; i < 3; i++) w('audio', 0, 'ватные ноги', group: 'panic'),
-    ];
-    final r = PracticeInsights.build(marks);
-    final g = r.firstWhere((i) => i.type == 'word_group');
-    expect([g.word, g.what], ['туман', 'lostness']);
-    final k = r.firstWhere((i) => i.type == 'word_kind');
-    expect([k.word, k.what], ['ватные ноги', PracticeKind.breath]);
-    expect(r.where((i) => i.word == 'буря'), isEmpty);
-    // the word survives storage
-    expect(PracticeMark.fromJson(marks.first.toJson())!.word, 'туман');
+  test('the word and the state survive storage', () {
+    final mark = PracticeMark(
+        key: 'k', kind: PracticeKind.audio, verdict: 2, at: DateTime(2026, 12, 2, 20), word: 'туман', hard: 3, energy: 4);
+    final back = PracticeMark.fromJson(mark.toJson())!;
+    expect([back.word, back.hard, back.energy], ['туман', 3, 4]);
   });
 
   test('my words: saved on the phone, no duplicates, limits, erase all', () async {

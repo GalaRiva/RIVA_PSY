@@ -173,7 +173,7 @@ class _TabWidgetState extends State<TabWidget> {
             // Locked (free tier): nothing under the teaser may be played or
             // scrolled into view.
             IgnorePointer(
-              ignoring: CurrentUser.user.currentTariff!.name == 'Базовый' && isStandardCheck == true && !CurrentUser.debugUnlockPaid,
+              ignoring: !CurrentUser.tariffIsOrion() && isStandardCheck == true,
               child: Padding(
                   padding: getPadding(top: 16),
                   child: SingleChildScrollView(
@@ -298,7 +298,7 @@ class _TabWidgetState extends State<TabWidget> {
                 ),
                 // The teaser covers the whole area (not just a fixed height),
                 // so no track below it is left exposed.
-                if (CurrentUser.user.currentTariff!.name == 'Базовый' && isStandardCheck == true && !CurrentUser.debugUnlockPaid)
+                if (!CurrentUser.tariffIsOrion() && isStandardCheck == true)
                   Positioned.fill(
                     child: GoToNewTariffWidget(onSecondButtonTap: () {
                       controller.tabController!.animateTo(0);

@@ -10,15 +10,10 @@ import '../../../core/utils/shared_prefs.dart';
 import '../../recomendation/recomendation_screen/working_out/programs/widgets/course_ui.dart';
 import '../../../theme/app_colors.dart';
 
-/// "Allow notifications?": a large calm card with the logo breathing in the
-/// middle and the two answers at the bottom, within reach of the thumb.
+/// A large calm card explaining the notification permission, with the logo
+/// breathing in the middle and the button at the bottom, within thumb reach.
 class SendPushesScreen extends StatelessWidget {
   const SendPushesScreen({Key? key}) : super(key: key);
-
-  void _no(BuildContext context) {
-    SharedPrefs.sharedPreferences.setBool('send_pushes', true);
-    Navigator.pop(context);
-  }
 
   Future<void> _yes(BuildContext context) async {
     AwesomeNotifications().isNotificationAllowed().then((isAllowed) {
@@ -115,13 +110,12 @@ class SendPushesScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Row(children: [
-                      Expanded(
-                          child: CapsuleButton(
-                              outlined: true, label: 'no'.tr().toUpperCase(), onTap: () => _no(context))),
-                      const SizedBox(width: 10),
-                      Expanded(child: CapsuleButton(label: 'yes'.tr().toUpperCase(), onTap: () => _yes(context))),
-                    ]),
+                    // One button only, and it always leads to the system
+                    // question: App Review rejects a screen of our own that
+                    // lets the person turn it down first (5.1.1(iv)).
+                    CapsuleButton(
+                        label: 'continue'.tr().toUpperCase(),
+                        onTap: () => _yes(context)),
                   ],
                 ),
               ),

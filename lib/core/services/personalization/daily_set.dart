@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'audio_catalog.dart';
 import 'practice_insights.dart';
 import 'practice_marks.dart';
+import 'practice_signals.dart';
 
 // «Мой набор на сегодня»: the person marks, in about ten seconds, how hard it
 // is, how much energy there is and how many minutes there are; the app puts
@@ -17,7 +18,7 @@ class SetInput {
   /// 1 bearable, 2 hard, 3 very hard.
   final int hard;
 
-  /// 1 little, 2 some, 3 plenty.
+  /// 1 little, 2 some, 3 plenty, 4 a lot and cannot calm down.
   final int energy;
 
   /// 3, 7, 15 or 25.
@@ -35,7 +36,7 @@ class SetInput {
       final m = Map<String, dynamic>.from(j as Map);
       return SetInput(
           hard: (m['h'] as num).toInt().clamp(1, 3),
-          energy: (m['e'] as num).toInt().clamp(1, 3),
+          energy: (m['e'] as num).toInt().clamp(1, 4),
           minutes: (m['m'] as num).toInt(),
           emotion: m['g'] as String?);
     } catch (_) {
@@ -55,7 +56,8 @@ class SetItem {
   final CatalogAudio? audioItem;
   final int minutes;
 
-  /// Why it is in the set: `chosen`, `helps`, `diary`, `calm`, `short` or '' (no line).
+  /// Why it is in the set: `helped`, `returns`, `chosen`, `helps`, `diary`,
+  /// `calm`, `short` or '' (no line).
   final String reason;
 
   /// For `write`: `journal` (then [topic] is a «Хлебные крошки» topic id),
@@ -103,10 +105,22 @@ class DailySetBuilder {
     'lostness': 'relationship_patterns',
   };
 
+  /// The emotion group a «Хлебные крошки» topic belongs to, '' when none.
+  static String groupOfTopic(String topic) {
+    for (final e in journalTopics.entries) {
+      if (e.value == topic) return e.key;
+    }
+    return '';
+  }
+
+  /// Very hard, or full of energy that does not let them calm down: only calm,
+  /// short things.
+  static bool needsCalm(SetInput input) => input.hard == 3 || input.energy == 4;
+
   /// The writing practice for this set, or null: only with 15 minutes or more,
-  /// some energy, not "very hard", and never in a panic.
+  /// some energy, not "very hard" or restless, and never in a panic.
   static SetItem? writingFor(SetInput input, DateTime now) {
-    if (input.minutes < 15 || input.energy < 2 || input.hard == 3 || input.emotion == 'panic') return null;
+    if (input.minutes < 15 || input.energy < 2 || needsCalm(input) || input.emotion == 'panic') return null;
     final topic = journalTopics[input.emotion];
     if (topic != null) return SetItem(SetItem.write, writeMinutes, writeKind: 'journal', topic: topic);
     // No topic of its own: «Желания» and «Счастье в фокусе» take turns by day.
@@ -125,7 +139,7 @@ class DailySetBuilder {
     }
     // Nothing named: the last days of the diary (on this phone) tilt the order.
     final fromDiary = 0.4 * (diary[group] ?? 0.0);
-    if (input.hard == 3) return (_veryHardGroups[group] ?? 0.0) + fromDiary;
+    if (needsCalm(input)) return (_veryHardGroups[group] ?? 0.0) + fromDiary;
     if (group == 'meditation') return 0.6 + fromDiary;
     if (input.hard == 1 && (group == 'laziness' || group == 'uncertainty')) return 0.6 + fromDiary;
     return 0.5 + fromDiary;
@@ -143,11 +157,25 @@ class DailySetBuilder {
   }
 
   static double _score(CatalogAudio a, SetInput input, List<PracticeMark> marks, Map<String, int> recent,
-      Map<String, double> diary, DateTime now, int variant) {
+      Map<String, double> diary, DateTime now, int variant, PracticeSignals signals) {
     var s = _affinity(input, a.group, diary);
+    // This very practice: a mark weighs more than coming back to it.
+    final key = _keyOf(a);
+    if (signals.helped.contains(key)) {
+      s += 0.4;
+      // Found again in the state it helped in.
+      if (marks.any((m) =>
+          m.key == key && m.verdict == PracticeVerdict.helped && m.hard == input.hard && m.energy == input.energy)) {
+        s += 0.2;
+      }
+    } else if (signals.returns.contains(key)) {
+      s += 0.25;
+    }
+    // «Мои слова»: what helped last time it was called this.
+    if (signals.helpedForWord.contains(key)) s += 0.2;
     final inGroup = marks.where((m) => m.kind == PracticeKind.audio && m.group == a.group).toList();
     if (inGroup.length >= PracticeInsights.minMarks) {
-      s += 0.8 * (PracticeInsights.smoothed(inGroup) - 0.5);
+      s += 0.8 * (PracticeInsights.smoothed(inGroup, now: now) - 0.5);
     }
     if (input.energy == 1) {
       s += a.minutes <= 4 ? 0.3 : (a.minutes <= 6 ? 0.1 : -0.3);
@@ -159,13 +187,19 @@ class DailySetBuilder {
     return s + _jitter(a.docId, now, variant);
   }
 
+  static String _keyOf(CatalogAudio a) => PracticeKeys.fromAudioUrl(a.url)?.key ?? a.docId;
+
   /// Why an audio is in the set (a short reason, or '').
-  static String _reason(CatalogAudio a, SetInput input, List<PracticeMark> marks, Map<String, double> diary) {
+  static String _reason(CatalogAudio a, SetInput input, List<PracticeMark> marks, Map<String, double> diary,
+      PracticeSignals signals) {
+    final key = _keyOf(a);
+    if (signals.helped.contains(key)) return 'helped';
+    if (signals.returns.contains(key)) return 'returns';
     final inGroup = marks.where((m) => m.kind == PracticeKind.audio && m.group == a.group).toList();
     if (inGroup.length >= PracticeInsights.minMarks && PracticeInsights.smoothed(inGroup) >= 0.65) return 'helps';
     if (input.emotion != null && a.group == input.emotion) return 'chosen';
     if (input.emotion == null && (diary[a.group] ?? 0) >= 0.5) return 'diary';
-    if (input.hard == 3) return 'calm';
+    if (needsCalm(input)) return 'calm';
     if (input.energy == 1 && a.minutes <= 4) return 'short';
     return '';
   }
@@ -179,12 +213,16 @@ class DailySetBuilder {
     SetInput input,
     List<CatalogAudio> catalog, {
     required bool free,
+    PracticeSignals signals = PracticeSignals.none,
   }) {
     final allowed = <String>{...pool};
     if (input.emotion == 'depression') allowed.add('depression');
     var groups = allowed;
     if (free) groups = allowed.where(freeGroups.contains).toSet();
-    return catalog.where((a) => groups.contains(a.group)).toList();
+    final all = catalog.where((a) => groups.contains(a.group)).toList();
+    // After a «Нет» the practice is not offered (unless nothing else is left).
+    final liked = all.where((a) => !signals.rejected.contains(_keyOf(a))).toList();
+    return liked.isEmpty ? all : liked;
   }
 
   /// Another audio for one slot of a set ("something else"): the best
@@ -201,22 +239,23 @@ class DailySetBuilder {
     Map<String, double> diary = const {},
     bool free = false,
     int variant = 1,
+    PracticeSignals signals = PracticeSignals.none,
   }) {
-    final maxLen = (input.hard == 3 || input.energy == 1) ? 6 : 999;
-    final cands = candidates(input, catalog, free: free)
+    final maxLen = (needsCalm(input) || input.energy == 1) ? 6 : 999;
+    final cands = candidates(input, catalog, free: free, signals: signals)
         .where((a) => !exclude.contains(a.docId) && a.minutes <= maxLen && a.minutes <= maxMinutes + 1)
         .toList();
     if (cands.isEmpty) return null;
     CatalogAudio? best;
     var bestScore = -1e9;
     for (final a in cands) {
-      final sc = _score(a, input, marks, recent, diary, now, variant);
+      final sc = _score(a, input, marks, recent, diary, now, variant, signals);
       if (sc > bestScore) {
         bestScore = sc;
         best = a;
       }
     }
-    return SetItem(SetItem.audio, best!.minutes, audioItem: best, reason: _reason(best, input, marks, diary));
+    return SetItem(SetItem.audio, best!.minutes, audioItem: best, reason: _reason(best, input, marks, diary, signals));
   }
 
   /// Builds the set. [exclude] keeps already shown audios out (the "another
@@ -232,9 +271,10 @@ class DailySetBuilder {
     Set<String> exclude = const {},
     int variant = 0,
     bool writing = false,
+    PracticeSignals signals = PracticeSignals.none,
   }) {
-    final cands = candidates(input, catalog, free: free).where((a) => !exclude.contains(a.docId)).toList();
-    final scored = {for (final a in cands) a.docId: _score(a, input, marks, recent, diary, now, variant)};
+    final cands = candidates(input, catalog, free: free, signals: signals).where((a) => !exclude.contains(a.docId)).toList();
+    final scored = {for (final a in cands) a.docId: _score(a, input, marks, recent, diary, now, variant, signals)};
     cands.sort((a, b) => scored[b.docId]!.compareTo(scored[a.docId]!));
 
     // The writing practice opens only with a subscription, so never on free.
@@ -244,15 +284,15 @@ class DailySetBuilder {
     final items = <SetItem>[];
     var used = 0;
 
-    final withBreath = input.hard >= 2 || minutes <= 3 || (_breathHelps(marks) && minutes >= 7);
+    final withBreath = input.hard >= 2 || input.energy == 4 || minutes <= 3 || (_breathHelps(marks) && minutes >= 7);
     if (withBreath) {
       items.add(const SetItem(SetItem.breath, breathMinutes, reason: ''));
       used += breathMinutes;
     }
 
     // Very hard or little energy: at most two audios, none long.
-    final maxAudios = (input.hard == 3 || input.energy == 1) ? 2 : (minutes >= 25 ? 3 : (minutes >= 15 ? 2 : 1));
-    final maxLen = input.hard == 3 ? 6 : (input.energy == 1 ? 6 : 999);
+    final maxAudios = (needsCalm(input) || input.energy == 1) ? 2 : (minutes >= 25 ? 3 : (minutes >= 15 ? 2 : 1));
+    final maxLen = (needsCalm(input) || input.energy == 1) ? 6 : 999;
     final picked = <CatalogAudio>[];
     // For 3 minutes: breathing alone when it is hard; one short audio when it is bearable.
     final audioBudget = (minutes <= 3 && withBreath) ? 0 : maxAudios;
@@ -277,7 +317,7 @@ class DailySetBuilder {
     // A closing calm audio (meditation) goes last.
     picked.sort((a, b) => (a.group == 'meditation' ? 1 : 0).compareTo(b.group == 'meditation' ? 1 : 0));
     for (final a in picked) {
-      items.add(SetItem(SetItem.audio, a.minutes, audioItem: a, reason: _reason(a, input, marks, diary)));
+      items.add(SetItem(SetItem.audio, a.minutes, audioItem: a, reason: _reason(a, input, marks, diary, signals)));
     }
     if (items.isEmpty) items.add(const SetItem(SetItem.breath, breathMinutes));
     if (write != null) items.add(write);

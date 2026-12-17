@@ -63,6 +63,8 @@ class K7Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = K7Controller(context.locale.languageCode);
+    final args = ModalRoute.of(context)?.settings.arguments;
+    final open = args is Map ? args['open'] as String? : null;
     return Scaffold(
         backgroundColor: AppColors.background,
         resizeToAvoidBottomInset: false,
@@ -115,12 +117,27 @@ class K7Screen extends StatelessWidget {
                             Padding(
                                 padding: getPadding(left: 4, top: 16),
                                 child: const MedicalDisclaimer()),
-                            Padding(
-                                padding: getPadding(left: 4, top: 40),
-                                child: DropTextWidget(model: controller.termsOfUse,)),
-                            Padding(
-                                padding: getPadding(left: 4, top: 96),
-                                child: DropTextWidget(model: controller.privacyPolicy,)),
+                            // The section a purchase-screen link asked for comes
+                            // first and already unfolded.
+                            for (final section in [
+                              if (open == 'privacy') ...[
+                                controller.privacyPolicy,
+                                controller.termsOfUse
+                              ] else ...[
+                                controller.termsOfUse,
+                                controller.privacyPolicy
+                              ]
+                            ])
+                              Padding(
+                                  padding: getPadding(left: 4, top: 40),
+                                  child: DropTextWidget(
+                                      model: section,
+                                      initiallyExpanded: open != null &&
+                                          identical(
+                                              section,
+                                              open == 'privacy'
+                                                  ? controller.privacyPolicy
+                                                  : controller.termsOfUse))),
                             // Dev-only diagnostics (build hash, tariff/session
                             // state, live Firestore snapshot, notification
                             // scheduling) — useful for reading runtime state

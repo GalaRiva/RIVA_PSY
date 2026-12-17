@@ -366,11 +366,12 @@ class K3Screen extends GetWidget<K3Controller> {
     }
 
     if (continu) {
-      // Always continues to the OS notification-permission ask next, even
-      // if "Не уведомлять" was picked here — that permission also covers
-      // insight nudges, pill reminders, etc., not just diary reminders, so
-      // skipping it here would risk losing it for those too.
-      //
+      // "Don't notify me" is an answer: no permission question after it.
+      // Pill reminders ask for the permission themselves when set up.
+      if (quantity == 0) {
+        SharedPrefs.sharedPreferences.setBool('send_pushes', true);
+      }
+
       // Must run AFTER the pop/redirect above, not before: when isDialog is
       // true, showDialog() here would have pushed SendPushesScreen on TOP
       // of this screen's own dialog route, and the Navigator.pop(context)

@@ -4,6 +4,8 @@ import '../../../../../../core/services/exercise_notice.dart';
 import '../data/guided_journal_answers_store.dart';
 import '../data/guided_journals_repository.dart';
 import '../models/guided_journal_topic.dart';
+import '../../../../../../core/services/personalization/daily_set.dart';
+import '../../../../../../core/services/personalization/practice_log.dart';
 import 'guided_journals_state.dart';
 
 class GuidedJournalsCubit extends Cubit<GuidedJournalsState> {
@@ -46,6 +48,13 @@ class GuidedJournalsCubit extends Cubit<GuidedJournalsState> {
     }
 
     await GuidedJournalAnswersStore.save(topic.id, answers);
+    PracticeLog.add(PracticeEvent(
+      key: 'journal/${topic.id}',
+      kind: 'journal',
+      group: DailySetBuilder.groupOfTopic(topic.id),
+      completed: true,
+      at: DateTime.now(),
+    ));
     emit(state.copyWith(answers: answers, stage: GuidedJournalStage.insight, resolvingAudio: true));
     final audioUrl = await _repo.resolveAudioUrl(topic);
     // The user may have already navigated back to the library while this

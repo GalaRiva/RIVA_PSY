@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:riva_psy/core/models/tariff_model.dart';
@@ -398,10 +399,10 @@ class SignInDataRepository extends SignInDomainRepository {
     // Базовый" investigation. Kept deliberately verbose so a single
     // logcat capture is enough to tell which branch actually ran,
     // instead of needing another round of "add more logs".
-    print('[TARIFF-DIAG] getAndSetRemoteUserLocally: userId="$userId" login="$login" email="$email"');
+    if (kDebugMode) print('[TARIFF-DIAG] getAndSetRemoteUserLocally: userId="$userId" login="$login" email="$email"');
     try {
       if(userId.isEmpty) {
-        print('[TARIFF-DIAG] userId is empty, aborting');
+        if (kDebugMode) print('[TARIFF-DIAG] userId is empty, aborting');
         return FirebaseDataResult(
             firebaseResultStatus: FirebaseResultStatus.Error,
             exceptionMessage: 'error_saving_data_try_again'.tr());
@@ -414,11 +415,11 @@ class SignInDataRepository extends SignInDomainRepository {
     final userData = await _getUsersDocWithRetry(userId);
     late final UserModel user;
     if (userData.exists) {
-      print('[TARIFF-DIAG] doc "$userId" exists, raw fields: ${userData.data()}');
+      if (kDebugMode) print('[TARIFF-DIAG] doc "$userId" exists, raw fields: ${userData.data()}');
       user = UserModel.userFromFirebase(userData.data() ?? {});
       print('[TARIFF-DIAG] parsed tariff: name="${user.currentTariff?.name}" endDate="${user.currentTariff?.endDate}"');
     } else {
-      print('[TARIFF-DIAG] doc "$userId" does NOT exist — creating fresh BASE_TARIFF user under this id');
+      if (kDebugMode) print('[TARIFF-DIAG] doc "$userId" does NOT exist — creating fresh BASE_TARIFF user under this id');
       user = UserModel(
         registrationDate: DateTime.now(),
         login: login!,
@@ -453,7 +454,7 @@ class SignInDataRepository extends SignInDomainRepository {
         } on FirebaseException catch (e) {
           final isPermissionDenied = e.code == 'permission-denied';
           if (!isPermissionDenied || attempt == maxAttempts) {
-            print('[TARIFF-DIAG] Users/"$userId" create write failed after $attempt attempt(s): $e');
+            if (kDebugMode) print('[TARIFF-DIAG] Users/"$userId" create write failed after $attempt attempt(s): $e');
             return FirebaseDataResult(
                 firebaseResultStatus: FirebaseResultStatus.Error,
                 exceptionMessage: 'error_saving_data_try_again'.tr());
@@ -474,7 +475,7 @@ class SignInDataRepository extends SignInDomainRepository {
     return FirebaseDataResult(
         firebaseResultStatus: FirebaseResultStatus.Success);
     } catch (e, st) {
-      print('[TARIFF-DIAG] EXCEPTION in getAndSetRemoteUserLocally("$userId"): $e\n$st');
+      if (kDebugMode) print('[TARIFF-DIAG] EXCEPTION in getAndSetRemoteUserLocally("$userId"): $e\n$st');
       return FirebaseDataResult(
           firebaseResultStatus: FirebaseResultStatus.Error,
           exceptionMessage: 'error_saving_data_try_again'.tr() + '\n[diag] $e');

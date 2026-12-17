@@ -56,6 +56,8 @@ class _PracticeFeedbackRowState extends State<PracticeFeedbackRow> {
       verdict: verdict,
       at: DateTime.now(),
       word: PersonalizationContext.word(),
+      hard: PersonalizationContext.hard(),
+      energy: PersonalizationContext.energy(),
     ));
     widget.onAnswered?.call();
   }

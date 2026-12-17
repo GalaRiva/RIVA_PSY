@@ -9,9 +9,11 @@ import 'package:riva_psy/core/app_export.dart';
 
 import '../../../core/services/apple_billing_service.dart';
 import '../../../core/services/google_play_billing_service.dart';
-import '../../../widgets/account_required_sheet.dart';
 import '../../../widgets/custom_button.dart';
 import '../../../widgets/subscription_terms_disclosure.dart';
+import '../../../core/services/subscription_purchase.dart';
+import '../../../widgets/plan_price_builder.dart';
+import '../../../core/utils/subscription_links.dart';
 
 class _Bullet {
   final IconData icon;
@@ -119,11 +121,20 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
     super.initState();
     _tick();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-    final priceQuery = Platform.isIOS
-        ? AppleBillingService.queryProduct(AppleBillingService.yearlyProductId)
-        : GooglePlayBillingService.queryProduct(GooglePlayBillingService.yearlyProductId);
-    priceQuery.then((p) {
-      if (mounted) setState(() => _product = p);
+    _loadPrice();
+  }
+
+  bool _priceFailed = false;
+
+  Future<void> _loadPrice() async {
+    if (_priceFailed) setState(() => _priceFailed = false);
+    final product = await loadStoreProduct(Platform.isIOS
+        ? AppleBillingService.yearlyProductId
+        : GooglePlayBillingService.yearlyProductId);
+    if (!mounted) return;
+    setState(() {
+      _product = product;
+      _priceFailed = product == null;
     });
   }
 
@@ -148,46 +159,17 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
   }
 
   Future<void> _onBuy(BuildContext context) async {
-    // The app starts without an account (anonymous-first), and this paywall
-    // is shown right after the quiz, so there may be no signed-in user yet.
-    // Server verification of the purchase (verifyApplePurchase /
-    // verifyAndroidPurchase) requires one, so without this a user could pay
-    // and never receive the subscription. Same gate as the subscription
-    // screen's _subscribeK13.
-    final hasAccount = await AccountRequiredSheet.ensure(context,
-        reason: 'account_required_subscription_reason'.tr());
-    if (!hasAccount || !context.mounted) return;
     setState(() => _purchasing = true);
-    try {
-      if (Platform.isIOS) {
-        await AppleBillingService.buy(
-          AppleBillingService.yearlyProductId,
-          useWelcomeOffer: _offerActive,
-        );
-      } else {
-        await GooglePlayBillingService.buy(
-          GooglePlayBillingService.yearlyProductId,
-          useWelcomeOffer: _offerActive,
-        );
-      }
-      // Was an unconditional widget.onDone(context) here regardless of
-      // outcome — buy() only *starts* the purchase (the native StoreKit/
-      // Play sheet, and the actual result, both arrive asynchronously
-      // afterward via the purchase stream), so navigating away immediately
-      // raced that sheet's presentation and could dismiss/prevent it
-      // before it ever appeared on screen. Only leave this screen here on
-      // a genuine failure (nothing to wait for); a successful start leaves
-      // the user on the paywall so the native sheet can actually show.
-    } catch (e) {
-      // Also no longer navigates away here — the SnackBar below would
-      // have been dismissed before it was ever visible otherwise. The
-      // user can retry, or leave via the existing "Skip" action.
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
-      }
-    } finally {
-      if (mounted) setState(() => _purchasing = false);
-    }
+    await purchaseSubscription(
+      context,
+      productId: Platform.isIOS
+          ? AppleBillingService.yearlyProductId
+          : GooglePlayBillingService.yearlyProductId,
+      stripeUrl: yearlyPaymentLinkUrl,
+      useWelcomeOffer: _offerActive,
+      onSuccess: (successContext) => widget.onDone(successContext),
+    );
+    if (mounted) setState(() => _purchasing = false);
   }
 
   @override
@@ -292,6 +274,17 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
                             SizedBox(height: getVerticalSize(22)),
                             Container(height: 1, color: Colors.white.withOpacity(0.12)),
                             SizedBox(height: getVerticalSize(20)),
+                            if (_product == null)
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _priceFailed ? _loadPrice : null,
+                                child: Text(
+                                  (_priceFailed ? 'price_retry' : 'price_loading').tr(),
+                                  textAlign: TextAlign.center,
+                                  style: AppStyle.txtSFProDisplayRegular14
+                                      .copyWith(color: Colors.white.withOpacity(0.75)),
+                                ),
+                              ),
                             if (_product != null)
                               _offerActive
                                   ? Row(
@@ -471,7 +464,8 @@ class _QuizPaywallScreenState extends State<QuizPaywallScreen> with SingleTicker
                                 text: (_purchasing ? '…' : (Platform.isIOS ? 'quiz_paywall_cta_plain' : 'quiz_paywall_cta').tr()).toUpperCase(),
                                 variant: ButtonVariant.Cyan,
                                 fontStyle: ButtonFontStyle.White16,
-                                onTap: _purchasing ? null : () => _onBuy(context),
+                                // No purchase before the price is on screen (3.1.2).
+                                onTap: _purchasing || _product == null ? null : () => _onBuy(context),
                               ),
                             ),
                             if (_offerActive) ...[
