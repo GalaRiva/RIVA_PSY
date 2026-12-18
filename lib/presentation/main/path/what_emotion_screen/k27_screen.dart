@@ -1,435 +1,203 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
 import 'package:riva_psy/core/app_export.dart';
-import 'widgets/negative_positive_tab.dart';
-import 'package:riva_psy/widgets/custom_bottom_bar.dart';
-import 'package:riva_psy/widgets/custom_button.dart';
-import 'package:riva_psy/widgets/custom_search_view.dart';
-import '../../../../../core/utils/size_utils.dart';
+import 'package:riva_psy/widgets/family_picker.dart';
+import 'package:riva_psy/widgets/path_sphere_page.dart';
 
 import '../../../../core/models/day_event_model.dart';
 import '../../../../core/models/event_model.dart';
-import '../../../../widgets/event_card.dart';
-import 'controller.dart';
-import 'widgets/neutral_tab.dart';
 import '../../../../theme/app_colors.dart';
-import '../../../../theme/app_icons.dart';
+import 'controller.dart';
+import 'emotion_spheres.dart';
 
+/// Which emotion was felt: first the palette (negative / positive / neutral,
+/// never mixed), then, inside it, the colour families as pages of capsules.
 class K27Screen extends GetWidget {
   final DayEventModel? dayEvent;
   final List<EmotionInDayEvent>? emotionsTypes;
   final Function(DayEventModel dayEvent, List<EventModel> events, EmotionInDayEvent emotionCategory)? onSave;
 
-  // Tab(text:) alone let "Негативные"/"Позитивные"/"Нейтральные" overflow
-  // their third-of-the-bar width and clip (no ellipsis, just cut) inside the
-  // TabBar's fixed height — a plain Text there doesn't shrink on its own.
-  // FittedBox scales the label down just enough to fit, keeping it on one
-  // line instead of wrapping (wrapping a tab label to 2 lines reads oddly).
-  Widget _tabLabel(String text) => Tab(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(text, textAlign: TextAlign.center),
-        ),
-      );
+  K27Screen({this.emotionsTypes, this.dayEvent, this.onSave});
 
-  List<Widget> _tabs (){
-    final List<Widget> tabs = [];
-    if(emotionsTypes != null) {
-      for (var item in emotionsTypes!) {
-        late final String text;
-        switch (item) {
-          case EmotionInDayEvent.NEGATIVE:
-            text = 'negative'.tr();
-            break;
-          case EmotionInDayEvent.POSITIVE:
-            text = 'positive'.tr();
-            break;
-          default:
-            text = 'neutral'.tr();
-            break;
-        }
-        tabs.add(_tabLabel(text));
-      }
-    } else {
-      return [
-        _tabLabel('negative'.tr()),
-        _tabLabel('positive'.tr()),
-        _tabLabel('neutral'.tr()),
-      ];
-    }
-    return tabs;
+  static int _numberOf(EmotionInDayEvent t) =>
+      t == EmotionInDayEvent.NEGATIVE ? 1 : (t == EmotionInDayEvent.POSITIVE ? 2 : 3);
+
+  /// The palettes on offer, as tab numbers (1 negative, 2 positive, 3 neutral).
+  List<int> get _numbers => emotionsTypes == null ? const [1, 2, 3] : emotionsTypes!.map(_numberOf).toList();
+
+  String _label(int number) => (number == 1 ? 'negative' : number == 2 ? 'positive' : 'neutral').tr();
+
+  List<EventModel> _listFor(K27Controller c, int number) {
+    final list = c.getCurrentListByNumber(number);
+    // Where only the positive side of neutral is wanted.
+    if (number == 3 && emotionsTypes != null) return list.where((e) => e.isNeutralPositive).toList();
+    return list;
   }
 
-  K27Screen({ this.emotionsTypes,  this.dayEvent,  this.onSave});
+  Future<void> _addOwn(BuildContext context, K27Controller c) async {
+    final tab = c.currentTab;
+    final result = await Navigator.pushNamed(context, AppRoutes.addEmotion,
+        arguments: {'initialValue': '', 'title': 'add_emotion'.tr()});
+    if (result is! EventModel) return;
+    await c.updateCurrentEventList(result, tab);
+    await c.changeCurrentEventList('');
+    if (tab != 3) {
+      c.emotion = c.getCurrentListByNumber(tab).firstWhereOrNull((e) => e.identity == result.identity);
+    }
+    c.update();
+  }
+
+  Future<void> _continue(BuildContext context, K27Controller c, DayEventModel dayEventModel) async {
+    if (c.emotion == null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('choose_emotion_or_create_new'.tr())));
+      return;
+    }
+    final list = await c.initCurrentEventList(c.currentTab);
+    list.removeWhere((e) => e.identity == c.emotion!.identity);
+    final category = c.currentTab == 1
+        ? EmotionInDayEvent.NEGATIVE
+        : c.currentTab == 2
+            ? EmotionInDayEvent.POSITIVE
+            : EmotionInDayEvent.NEUTRAL;
+    final saved = dayEventModel.copyWith(whatEmotion: [c.emotion!], date: DateTime.now(), emotionInDayEvent: category);
+    if (onSave != null) {
+      onSave!(saved, list, category);
+    } else {
+      Navigator.pushNamed(context, AppRoutes.additionalEmotions,
+          arguments: {'emotionCategory': category, 'dayEventModel': saved, 'someEmotions': list});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    DayEventModel? dayEventModel =
-       dayEvent ?? (ModalRoute.of(context)?.settings.arguments ?? DayEventModel())
+    DayEventModel? dayEventModel = dayEvent ??
+        (ModalRoute.of(context)?.settings.arguments ?? DayEventModel())
             as DayEventModel;
 
     final controller = Get.put(K27Controller());
-    controller.initTabController(emotionsTypes == null ? 3 : emotionsTypes!.length);
-    if(controller.currentEventListOne != controller.currentEventListOneAfterInit)
-      controller.initCurrentEventList(1).then((value) {
-      controller.currentEventListOne = value;
-      controller.currentEventListOneAfterInit = value;
-      controller.update();
-    });
-    if(controller.currentEventListTwo != controller.currentEventListTwoAfterInit)
-    controller.initCurrentEventList(2).then((value) {
-      controller.currentEventListTwo = value;
-      controller.currentEventListTwoAfterInit = value;
+    if (!_numbers.contains(controller.currentTab)) controller.currentTab = _numbers.first;
+    for (final n in const [1, 2, 3]) {
+      final shown = n == 1 ? controller.currentEventListOne : n == 2 ? controller.currentEventListTwo : controller.currentEventListThree;
+      final done = n == 1 ? controller.currentEventListOneAfterInit : n == 2 ? controller.currentEventListTwoAfterInit : controller.currentEventListThreeAfterInit;
+      if (shown != done) {
+        controller.initCurrentEventList(n).then((value) {
+          if (n == 1) {
+            controller.currentEventListOne = value;
+            controller.currentEventListOneAfterInit = value;
+          } else if (n == 2) {
+            controller.currentEventListTwo = value;
+            controller.currentEventListTwoAfterInit = value;
+          } else {
+            controller.currentEventListThree = value;
+            controller.currentEventListThreeAfterInit = value;
+          }
+          controller.update();
+        });
+      }
+    }
 
-      controller.update();
-    });
-    if(controller.currentEventListThree != controller.currentEventListThreeAfterInit)
-      controller.initCurrentEventList(3).then((value) {
-      controller.currentEventListThree = value;
-      controller.currentEventListThreeAfterInit = value;
+    return GetBuilder(
+      builder: (K27Controller c) {
+        final number = c.currentTab;
+        return PathSpherePage(
+          // A new palette starts again from its first family.
+          key: ValueKey('palette_$number'),
+          titleKey: 'which_emotion_felt',
+          body: FamilyPicker(
+            groups: emotionSpheres(_listFor(c, number), number),
+            selectedId: c.emotion?.identity,
+            colorOf: (e) => emotionCapsuleColor(e, number),
+            onSelect: (e) {
+              c.emotion = e;
+              c.update();
+            },
+            onAdd: () => _addOwn(context, c),
+            searchHint: 'find_emotion'.tr(),
+            addLabel: 'sph_add_own'.tr(),
+            emptyText: 'emotion_not_found_add_your_own'.tr(),
+          ),
+          top: _numbers.length > 1
+              ? _PaletteSwitch(
+                  numbers: _numbers,
+                  current: number,
+                  label: _label,
+                  onPick: (n) {
+                    if (n == c.currentTab) return;
+                    c.currentTab = n;
+                    // A choice from the other palette must not follow along.
+                    c.emotion = null;
+                    c.focusGroup = null;
+                    c.update();
+                  },
+                )
+              : null,
+          onContinue: () => _continue(context, c, dayEventModel),
+        );
+      },
+    );
+  }
+}
 
-      controller.update();
-    });
-    final _focus2 = FocusNode();
-    final _focus = FocusNode();
+/// «Негативные / Позитивные / Нейтральные»: a quiet pill with the chosen part
+/// lifted, one tap to change the palette.
+class _PaletteSwitch extends StatelessWidget {
+  final List<int> numbers;
+  final int current;
+  final String Function(int) label;
+  final ValueChanged<int> onPick;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        // Every other Path screen wraps its Stack in a SizedBox with an
-        // explicit height/width — this one didn't, and it's the only one
-        // whose scrollable content is a NestedScrollView rather than a
-        // plain SingleChildScrollView. Without a definite height handed
-        // down explicitly, NestedScrollView sizes itself oddly inside a
-        // Stack instead of filling the viewport, which threw off where the
-        // floating button row actually ended up anchoring.
-        child: SizedBox(
-          height: size.height,
-          width: size.width,
-          child: Stack(
-          alignment: Alignment.bottomCenter,
+  const _PaletteSwitch({required this.numbers, required this.current, required this.label, required this.onPick});
 
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.of(context).disableAnimations;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+      child: Container(
+        height: 42,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(color: const Color(0xFFEDEFEF), borderRadius: BorderRadius.circular(21)),
+        child: Row(
           children: [
-            Padding(
-              padding: getPadding(
-                left: 16,
-                right: 4,
-                bottom: 40,
-              ),
-              // NestedScrollView so the header (current_emotion/title/search
-              // fields) scrolls away together with the tab content, matching
-              // every other Path screen, instead of staying pinned while
-              // only the tab body scrolls underneath it.
-              child: NestedScrollView(
-                  headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                    SliverToBoxAdapter(
-                      child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: getPadding(
-                        top: 20,
+            for (final n in numbers)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: n == current,
+                  child: GestureDetector(
+                    key: Key('pal_$n'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onPick(n),
+                    child: AnimatedContainer(
+                      duration: still ? Duration.zero : const Duration(milliseconds: 200),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      decoration: BoxDecoration(
+                        color: n == current ? Colors.white : Colors.transparent,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: n == current
+                            ? [BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 6, offset: const Offset(0, 2))]
+                            : const [],
                       ),
-                      child: Text(
-                        'current_emotion'.tr(),
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.left,
-                        style: AppStyle.txtSFProDisplayLight10Gray800,
-                      ),
-                    ),
-                    Padding(
-                      padding: getPadding(
-                        top: 8,
-                      ),
-                      child: Divider(
-                        height: getVerticalSize(
-                          1,
-                        ),
-                        thickness: getVerticalSize(
-                          1,
-                        ),
-                        color: ColorConstant.gray50,
-                      ),
-                    ),
-                    Container(height: 14,),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          behavior: HitTestBehavior.opaque,
-                          child: Padding(
-                            padding: getPadding(right: 4),
-                            child: Icon(Icons.chevron_left_rounded,
-                                size: getSize(32), color: ColorConstant.gray800),
-                          ),
-                        ),
-                        Expanded(
-                          child: Text(
-                            'which_emotion_felt'.tr(),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.left,
-                            style: AppStyle.txtH1.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width - 32,
-                      child: CustomSearchView(
-                        focusNode: _focus,
-                        onChange: (text)async {
-                          await controller.changeCurrentEventList(text);
-                          controller.update();
-                        },
-                        onSubmit: (text) => _focus.unfocus(),
-                        controller: controller.searchController,
-                        hintText: 'find_emotion'.tr(),
-                        variant: SearchViewVariant.FillGray200,
-                        margin: getMargin(
-                          top: 16,
-                          right: 16,
-                        ),
-                        suffix: Container(
-                          margin: getMargin(
-                            left: 30,
-                            top: 1,
-                            right: 10,
-                            bottom: 9,
-                          ),
-                          child: CustomImageView(
-                            svgPath: ImageConstant.imgSearch,
-                          ),
-                        ),
-                        suffixConstraints: BoxConstraints(
-                          maxHeight: getVerticalSize(
-                            26,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label(n),
+                          maxLines: 1,
+                          style: AppStyle.txtSFProDisplayLight16.copyWith(
+                            fontSize: 14.5,
+                            fontWeight: n == current ? FontWeight.w600 : FontWeight.w400,
+                            color: n == current ? AppColors.primary : AppColors.textSecondary,
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: MediaQuery.of(context).size.width - 32,
-                      child: CustomSearchView(
-                        focusNode: _focus2,
-                        controller: controller.addEventController,
-                        hintText: 'add_emotion'.tr(),
-                        variant: SearchViewVariant.FillGray200,
-                        margin: getMargin(
-                          top: 14,
-                          right: 16,
-                        ),
-                        onSubmit:(text) async{
-                          _focus2.unfocus();
-                          var result = (await Navigator.pushNamed(
-                              context, AppRoutes.addEmotion,
-                              arguments: {
-                                'initialValue':
-                                controller.addEventController.text,
-                                'title': 'add_emotion'.tr()
-                              }))
-                          as EventModel;
-                          if (result != null) {
-                            await controller
-                                .updateCurrentEventList(
-                                result, controller.currentTab);
-                            controller.currentEventList= await controller.changeCurrentEventList(
-                                controller.searchController.text);
-                            controller.update();
-                          }
-                        },
-                        suffix: Container(
-                            margin: getMargin(
-                              left: 30,
-                              top: 1,
-                              right: 10,
-                              bottom: 9,
-                            ),
-                            child: SizedBox(
-                              width: getHorizontalSize(26),
-                              height: getVerticalSize(26),
-                              child: GestureDetector(
-                                behavior: HitTestBehavior.opaque,
-                                child: Icon(
-                                  AppIcons.plus,
-                                  size: getSize(18),
-                                ),
-                                onTap: () async {
-                                  var result = (await Navigator.pushNamed(
-                                          context, AppRoutes.addEmotion,
-                                          arguments: {
-                                            'initialValue':
-                                            controller.addEventController.text,
-                                            'title': 'add_emotion'.tr()
-                                          }))
-                                      as EventModel;
-                                  if (result != null) {
-                                     await controller
-                                        .updateCurrentEventList(
-                                            result, controller.currentTab);
-                                     controller.currentEventList= await controller.changeCurrentEventList(
-                                         controller.searchController.text);
-                                    controller.update();
-                                  }
-                                },
-                              ),
-                            )),
-                        suffixConstraints: BoxConstraints(
-                          maxHeight: getVerticalSize(
-                            26,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                      ),
-                    ),
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: getPadding(top: 40),
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            height: 50,
-                            width: MediaQuery.of(context).size.width - 32,
-                            child: TabBar(
-                              controller: controller.tabController,
-                              indicatorColor: ColorConstant.fromHex('#1499A1'),
-                              unselectedLabelColor: ColorConstant.gray800A0,
-                              labelStyle: TextStyle(
-                                color: ColorConstant.gray800A0,
-                                fontSize: getFontSize(
-                                  14,
-                                ),
-                                fontFamily: 'Manrope',
-                                fontWeight: FontWeight.w300,
-                                height: getVerticalSize(
-                                  1.21,
-                                ),
-                              ),
-                              labelColor: ColorConstant.cyan700,
-                              tabs:  _tabs()
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                  body: GetBuilder(
-                    builder: (K27Controller _c) => TabBarView(
-                      controller: controller.tabController,
-                      children: emotionsTypes != null ? List.generate(emotionsTypes!.length, (index) => emotionsTypes![index] == EmotionInDayEvent.NEGATIVE ? NegativePositiveTab(
-                        dayEventModel: dayEventModel,
-                        number: 1,
-                        list: controller.currentEventListOne, controller: controller,
-                      ) : emotionsTypes![index] == EmotionInDayEvent.POSITIVE ? NegativePositiveTab(
-                        dayEventModel: dayEventModel,
-                        number: 2,
-                        controller: controller, list: controller.currentEventListTwo,
-                      ) : NegativePositiveTab(
-                        dayEventModel: dayEventModel,
-                        number: 3,
-                        controller: controller, list: controller.currentEventListThree.where((element) => element.isNeutralPositive).toList(),
-                      )) : [
-                        NegativePositiveTab(
-                          dayEventModel: dayEventModel,
-                          number: 1,
-                          list: controller.currentEventListOne, controller: controller,
-                        ),
-                        NegativePositiveTab(
-                          dayEventModel: dayEventModel,
-                          number: 2,
-                          controller: controller, list: controller.currentEventListTwo,
-                        ),
-                        NeutralTab(
-                          dayEventModel: dayEventModel,
-                          number: 3,
-                          controller: controller, list: controller.currentEventListThree,
-                        )
-                      ],
                     ),
                   ),
                 ),
               ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: getPadding(left: 16, top: 14, bottom: 10, right: 16),
-                child: GetBuilder(
-                  builder: (K27Controller _c) => GetBuilder(
-                          builder: (K27Controller _c) => CustomButton(
-                            height: getVerticalSize(40),
-                            width: MediaQuery.of(context).size.width - 32,
-        bgColor: ColorConstant.cyan700,
-        showBorder: false,
-        borderRadius: 14,
-        glossy: true,
-        showShadow: false,
-                            textStyle: AppStyle.txtSFProDisplayLight16.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
-                            onTap: controller.getCurrentListByNumber(controller.currentTab).isNotEmpty
-                                ? () async {
-                              if(controller.emotion == null) {
-                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('choose_emotion_or_create_new'.tr())));
-                              } else {
-                                List<EventModel> list = [];
-                                if(controller.currentTab == 1) list = await controller.initCurrentEventList(1);
-                                else if(controller.currentTab == 2) list = await controller.initCurrentEventList(2);
-                                else if(controller.currentTab == 3) list = await controller.initCurrentEventList(3);
-                                for (int i = 0; i < list.length; i++) {
-                                  if (controller.emotion!.identity == list[i].identity) {
-                                    list.removeAt(i);
-                                    break;
-                                  }
-                                }
-                                final EmotionInDayEvent category = emotionsTypes != null ? emotionsTypes![(controller.currentTab - 2).abs()] : (controller.currentTab == 1 ? EmotionInDayEvent.NEGATIVE : controller.currentTab == 2 ? EmotionInDayEvent.POSITIVE : EmotionInDayEvent.NEUTRAL);
-                                if(onSave != null)
-                                  onSave!(dayEventModel.copyWith(whatEmotion: [controller.emotion!], date: DateTime.now(),
-                                      emotionInDayEvent: category), list, category);
-                                  else {
-                                    debugPrint(category.toString());
-                                          Navigator.pushNamed(context,
-                                              AppRoutes.additionalEmotions,
-                                              arguments: {
-                                                'emotionCategory': category,
-                                                'dayEventModel': dayEventModel
-                                                    .copyWith(
-                                                        whatEmotion: [
-                                                      controller.emotion!
-                                                    ],
-                                                        date: DateTime.now(),
-                                                        emotionInDayEvent: category),
-                                                'someEmotions': list
-                                              });
-                                        }
-                                      }
-                              // Navigator.pushNamed(context, AppRoutes.k26Screen, arguments: dayEventModel..whereHappened = controller.whereHappened);
-                            }
-                                : () async{
-                              controller.searchController.text = '';
-                              controller.currentEventList= await controller.changeCurrentEventList(
-                                  controller.searchController.text);
-                              controller.update();
-                            },
-                            text: controller.getCurrentListByNumber(controller.currentTab).isNotEmpty
-                                ? 'continue'.tr().toUpperCase() : 'cancel'.tr().toUpperCase(),
-                            margin: getMargin(
-                              bottom: 10,
-                            ),
-                          ),
-                        ),
-                ),
-              ),
-            ),
           ],
         ),
-        ),
-      ),
-      bottomNavigationBar: CustomBottomBar(
-        onChanged: (BottomBarEnum type) {},
       ),
     );
   }

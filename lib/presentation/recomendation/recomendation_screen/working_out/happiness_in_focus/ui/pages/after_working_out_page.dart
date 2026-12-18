@@ -1,116 +1,96 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:riva_psy/core/app_export.dart';
+import 'package:riva_psy/theme/app_colors.dart';
+import 'package:riva_psy/widgets/calm_ui.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/bloc/happiness_in_focus_bloc.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/bloc/happiness_in_focus_state.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/ui/widgets/super_quest_message.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/widgets/course_ui.dart';
 
-import '../../../../../../../core/utils/color_constant.dart';
-import '../../../../../../../widgets/custom_button.dart';
+import '../../../../../../../core/utils/image_constant.dart';
 
+/// The word of thanks after a moment is saved. Opens as a calm card over the
+/// exercise: continue, continue later, or the super quest.
 class HappinessInFocusAfterWorkingOutPage extends StatelessWidget {
   final HappinessInFocusCubit cubit;
-  const HappinessInFocusAfterWorkingOutPage({Key? key, required this.cubit});
+  const HappinessInFocusAfterWorkingOutPage({Key? key, required this.cubit}) : super(key: key);
 
-  Widget _title (int progress) {
-    late final String text;
+  String _title(int progress) {
     switch (progress) {
       case 1:
-        text = 'very_well'.tr();
-        break;
+        return 'very_well'.tr();
       case 2:
-        text = 'you_have_right_feel'.tr();
-        break;
+        return 'you_have_right_feel'.tr();
       case 3:
-        text = 'you_have_right_on_thoughts'.tr();
-        break;
+        return 'you_have_right_on_thoughts'.tr();
       case 4:
-        text = 'university_today'.tr();
-        break;
+        return 'university_today'.tr();
       default:
-        text = 'thank_you_for_being_there'.tr();
-        break;
+        return 'thank_you_for_being_there'.tr();
     }
-    return Text(text.toUpperCase(), style: AppStyle.txtSFProDisplayLight16Gray.copyWith(color: ColorConstant.gray8008c), textAlign: TextAlign.center,);
   }
 
-  Widget _image (int progress) {
+  String _image(int progress) {
     final images = [
       ImageConstant.happinessInFocusAfter1,
       ImageConstant.happinessInFocusAfter2,
       ImageConstant.happinessInFocusAfter3,
       ImageConstant.happinessInFocusAfter4,
       ImageConstant.happinessInFocusAfter5,
-
     ];
-    final String image = images[progress > 4 ? 5 : progress];
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(3),
-      child: AspectRatio(aspectRatio: 230/190,
-        child: Image.asset(image, fit: BoxFit.cover,),
-      ),
-    );
+    return images[progress > 4 ? 4 : progress];
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-        padding: const EdgeInsets.all(15),
-        child: Material(
-          child: Container(
-              padding: EdgeInsets.all(12),
-              decoration:
-              BoxDecoration(
-                  color: ColorConstant.gray200,
-                  border: Border.all(color: Colors.white, width: 1)),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20),
-                      child: Center(child: _title(cubit.todayWorkingOut > 4 ? 5 : cubit.todayWorkingOut)),
-                    ),
-                    _image(cubit.todayWorkingOut),
-                    CustomButton(
-                      text: 'continue'.tr().toUpperCase(),
-                      variant: ButtonVariant.Cyan,
-                      fontStyle: ButtonFontStyle.White16,
-                      onTap: (){
-                        Navigator.pop(context);
-                        cubit.goToNextState(HappinessInFocusStage.StartHappinessInFocusState);
-                      },
-                    ),
-                    CustomButton(
-                      text: 'continue_later'.tr().toUpperCase(),
-                      variant: ButtonVariant.Cyan,
-                      fontStyle: ButtonFontStyle.White16,
-                      onTap: (){
-                        Navigator.pop(context);
-                        cubit.goToNextState(HappinessInFocusStage.InitialHappinessInFocusState);
-                      },
-                    ),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(3),
-                      child: AspectRatio(
-                        aspectRatio: 230/190,
-                        child: Image.asset(ImageConstant.happinessInFocusSuperQuest, fit: BoxFit.cover,),
-                      ),
-                    ),
-                    CustomButton(
-                      text: 'super_quest'.tr().toUpperCase(),
-                      variant: ButtonVariant.Cyan,
-                      fontStyle: ButtonFontStyle.White16,
-                      onTap: (){
-                        showDialog(context: context, builder: (_) => Center(child: SuperQuestMessage(positiveRecords: cubit.positiveDayEventModels))).then((value) {
-                          cubit.goToNextState(HappinessInFocusStage.StartHappinessInFocusState);
-                        });
-                      },
-                    ),
-                  ].map((e) => Padding(padding: EdgeInsets.only(bottom: 15), child: e,)).toList(),
+    final done = cubit.todayWorkingOut;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.88),
+          child: Material(
+            color: AppColors.background,
+            borderRadius: BorderRadius.circular(28),
+            clipBehavior: Clip.antiAlias,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(_title(done > 4 ? 5 : done).trim().replaceAll(RegExp(r'\s*\n\s*'), ' '),
+                    style: deTitle().copyWith(fontSize: 23), textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                DesireHero(asset: _image(done), aspect: 230 / 190, maxHeight: 300),
+                const SizedBox(height: 20),
+                CapsuleButton(
+                  label: 'continue'.tr().toUpperCase(),
+                  onTap: () {
+                    Navigator.pop(context);
+                    cubit.goToNextState(HappinessInFocusStage.StartHappinessInFocusState);
+                  },
                 ),
-              )),
-        ));
+                const SizedBox(height: 10),
+                CapsuleButton(
+                  label: 'continue_later'.tr().toUpperCase(),
+                  outlined: true,
+                  onTap: () {
+                    Navigator.pop(context);
+                    cubit.goToNextState(HappinessInFocusStage.InitialHappinessInFocusState);
+                  },
+                ),
+                const SizedBox(height: 22),
+                // The super quest: its picture stays, the button opens it.
+                const DesireHero(asset: ImageConstant.happinessInFocusSuperQuest, aspect: 230 / 190, maxHeight: 200),
+                const SizedBox(height: 12),
+                CapsuleButton(
+                  label: 'super_quest'.tr().toUpperCase(),
+                  outlined: true,
+                  onTap: () => openSuperQuest(context, cubit),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

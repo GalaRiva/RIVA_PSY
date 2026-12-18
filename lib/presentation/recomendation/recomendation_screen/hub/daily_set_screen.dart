@@ -7,6 +7,7 @@ import 'package:riva_psy/core/models/day_event_model.dart';
 import 'package:riva_psy/core/services/audio/app_audio_service.dart';
 import 'package:riva_psy/core/services/audio/app_audio_track.dart';
 import 'package:riva_psy/core/services/personalization/audio_catalog.dart';
+import 'package:riva_psy/core/services/personalization/care_steps.dart';
 import 'package:riva_psy/core/services/personalization/daily_set.dart';
 import 'package:riva_psy/core/services/personalization/diary_signal.dart';
 import 'package:riva_psy/core/services/personalization/my_words.dart';
@@ -17,13 +18,19 @@ import 'package:riva_psy/core/utils/audio_cover_map.dart';
 import 'package:riva_psy/core/user_data/user.dart';
 import 'package:riva_psy/presentation/main/path/path_final_screen/repository.dart';
 import 'package:riva_psy/theme/app_colors.dart';
+import 'package:riva_psy/widgets/care_step_card.dart';
 import 'package:riva_psy/widgets/helpline_link.dart';
 import 'package:riva_psy/widgets/soft_audio_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../settings/my_words_screen/my_words_screen.dart';
 import '../working_out/guided_journals/guided_journal_topic_screen.dart';
+import '../working_out/programs/data/course_flow.dart';
+import '../working_out/programs/data/course_progress_store.dart';
+import '../working_out/programs/data/course_repository.dart';
+import '../working_out/programs/models/course.dart';
 import '../working_out/programs/pages/breathing_screen.dart';
+import '../working_out/programs/pages/course_step_screen.dart';
 import '../working_out/programs/widgets/course_ui.dart';
 
 /// «Мой набор на сегодня»: three quick marks (how hard, how much energy, how
@@ -36,13 +43,23 @@ class DailySetScreen extends StatefulWidget {
   final Future<List<CatalogAudio>> Function(String lang)? catalogLoader;
   final Future<List<DayEventModel>> Function()? eventsLoader;
 
+  /// The programs and how far the person has got in each (tests replace them).
+  final Future<List<Course>> Function()? coursesLoader;
+  final Future<CourseProgress> Function(String courseId)? progressLoader;
+
   /// Open «Желания» / «Счастье в фокусе»: given by the practices page, which
   /// owns what those screens need.
   final VoidCallback? onOpenDesires;
   final VoidCallback? onOpenHappiness;
 
   const DailySetScreen(
-      {Key? key, this.catalogLoader, this.eventsLoader, this.onOpenDesires, this.onOpenHappiness})
+      {Key? key,
+      this.catalogLoader,
+      this.eventsLoader,
+      this.coursesLoader,
+      this.progressLoader,
+      this.onOpenDesires,
+      this.onOpenHappiness})
       : super(key: key);
 
   @override
@@ -86,6 +103,50 @@ class _DailySetScreenState extends State<DailySetScreen> {
   Map<String, double> _diary = {};
   int _variant = 0;
 
+  /// The set from an earlier day, offered again.
+  SavedSet? _saved;
+
+  /// The programs and the person's progress in them: the next step of one of
+  /// them may close a longer set. Empty when there is none or it cannot be read.
+  List<Course> _courses = [];
+  Map<String, CourseProgress> _progress = {};
+
+  ProgramStepOffer? get _programOffer => programStepForSet(_courses, _progress);
+
+  SetProgramStep? _resolveProgram(String courseId, String stepId) {
+    final o = _programOffer;
+    if (o == null || o.course.id != courseId || o.step.id != stepId) return null;
+    return o.toSetStep();
+  }
+
+  /// Reads the programs in the background: the screen does not wait for them,
+  /// and without them the set is exactly what it was.
+  Future<void> _loadPrograms() async {
+    var courses = <Course>[];
+    final progress = <String, CourseProgress>{};
+    try {
+      courses = await (widget.coursesLoader ?? () => CourseRepository().loadAll())();
+      for (final c in courses) {
+        progress[c.id] = await (widget.progressLoader ?? CourseProgressStore.load)(c.id);
+      }
+    } catch (_) {
+      courses = [];
+      progress.clear();
+    }
+    if (!mounted) return;
+    final saved = await DailySetStore.lastSet(_catalog, free: _free, programStep: (c, st) {
+      // the same lookup as _resolveProgram, but on what has just been read
+      final o = programStepForSet(courses, progress);
+      return (o != null && o.course.id == c && o.step.id == st) ? o.toSetStep() : null;
+    });
+    if (!mounted) return;
+    setState(() {
+      _courses = courses;
+      _progress = progress;
+      _saved = saved;
+    });
+  }
+
   bool get _free {
     try {
       return !CurrentUser.tariffIsOrion();
@@ -111,6 +172,7 @@ class _DailySetScreenState extends State<DailySetScreen> {
     final log = await PracticeLog.all();
     final recent = await DailySetStore.recent();
     final words = await MyWords.all();
+    final saved = await DailySetStore.lastSet(catalog, free: _free);
     var events = <DayEventModel>[];
     try {
       events = await (widget.eventsLoader ?? () => K39Repo().getEvent())();
@@ -126,6 +188,7 @@ class _DailySetScreenState extends State<DailySetScreen> {
       _useDiary = prefs.getBool(_useDiaryKey) ?? true;
       _words = words;
       if (words.isNotEmpty) _moreOpen = true;
+      _saved = saved;
       _catalog = catalog;
       _catalogFailed = catalog.isEmpty;
       _marks = marks;
@@ -134,6 +197,7 @@ class _DailySetScreenState extends State<DailySetScreen> {
       _diary = DiarySignal.recentGroups(events, DateTime.now());
       _loading = false;
     });
+    _loadPrograms();
   }
 
   Future<void> _reloadWords() async {
@@ -163,8 +227,21 @@ class _DailySetScreenState extends State<DailySetScreen> {
   SetInput get _input => SetInput(
       hard: _hard, energy: _energy, minutes: _minutes, emotion: _emotion);
 
-  Future<void> _openResult() async {
+  /// [repeat]: the set from an earlier day, shown as it was (nothing is built).
+  /// The small care step for today's set, or null (see [CareSteps.pick]).
+  Future<String?> _careFor() async => CareSteps.pick(
+      input: _input, marks: _marks, last: await CareStepStore.last(), now: DateTime.now());
+
+  Future<void> _openResult({SavedSet? repeat}) async {
     if (_catalog.isEmpty) return;
+    if (repeat != null) {
+      setState(() {
+        _hard = repeat.input.hard;
+        _energy = repeat.input.energy;
+        _minutes = _minuteOptions.contains(repeat.input.minutes) ? repeat.input.minutes : _minutes;
+        _emotion = repeat.input.emotion;
+      });
+    }
     DailySetStore.saveLast(_input);
     // The marks given in the next hours remember which word this was for.
     PersonalizationContext.setWord(_word?.word);
@@ -181,6 +258,10 @@ class _DailySetScreenState extends State<DailySetScreen> {
       free: _free,
       word: _word?.word,
       variant: _variant++,
+      preset: repeat?.set,
+      program: _programOffer?.toSetStep(),
+      courses: _courses,
+      careStep: repeat == null ? await _careFor() : null,
     );
     await Navigator.of(context).push(PageRouteBuilder(
       opaque: true,
@@ -197,7 +278,15 @@ class _DailySetScreenState extends State<DailySetScreen> {
     session.dispose();
     // What was started is remembered, so refresh it for the next build.
     final recent = await DailySetStore.recent();
-    if (mounted) setState(() => _recent = recent);
+    final saved = await DailySetStore.lastSet(_catalog, free: _free, programStep: _resolveProgram);
+    if (mounted) {
+      setState(() {
+        _recent = recent;
+        _saved = saved;
+      });
+      // The step may have been done meanwhile: read the programs again.
+      _loadPrograms();
+    }
   }
 
   // ---- pieces -------------------------------------------------------------
@@ -317,9 +406,22 @@ class _DailySetScreenState extends State<DailySetScreen> {
           : SafeArea(
               child: Padding(
                 padding: getPadding(left: 20, right: 20, top: 8, bottom: 10),
-                child: CapsuleButton(
-                  label: 'ds_build'.tr(),
-                  onTap: _catalogFailed ? null : _openResult,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_saved != null && !_catalogFailed) ...[
+                      CapsuleButton(
+                        label: (_saved!.daysAgo(DateTime.now()) == 1 ? 'ds_repeat_yesterday' : 'ds_repeat_last').tr(),
+                        outlined: true,
+                        onTap: () => _openResult(repeat: _saved),
+                      ),
+                      SizedBox(height: getVerticalSize(8)),
+                    ],
+                    CapsuleButton(
+                      label: 'ds_build'.tr(),
+                      onTap: _catalogFailed ? null : _openResult,
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -497,6 +599,10 @@ class _SetSession extends ChangeNotifier {
   final Map<String, double> diary;
   final bool free;
   final String? word;
+  final List<Course> courses;
+
+  /// The small care step picked for today (or null); kept when the set is built again.
+  final String? careStep;
   int _variant;
 
   late DailySet set;
@@ -515,8 +621,12 @@ class _SetSession extends ChangeNotifier {
     required this.free,
     required this.word,
     required int variant,
+    DailySet? preset,
+    SetProgramStep? program,
+    this.courses = const [],
+    this.careStep,
   }) : _variant = variant {
-    set = DailySetBuilder.build(
+    set = preset ?? DailySetBuilder.build(
       input: input,
       catalog: catalog,
       marks: marks,
@@ -526,8 +636,13 @@ class _SetSession extends ChangeNotifier {
       free: free,
       variant: _variant,
       writing: true,
+      program: program,
+      careStep: careStep,
       signals: signals,
     );
+    DailySetStore.saveLastSet(set, input);
+    final shown = set.items.where((i) => i.type == SetItem.care);
+    if (shown.isNotEmpty && preset == null) CareStepStore.remember(shown.first.careId!, DateTime.now());
     AppAudioService.instance.state.addListener(_onAudio);
     _doneSub = AppAudioService.instance.onCompleted.listen(_onCompleted);
   }
@@ -537,7 +652,8 @@ class _SetSession extends ChangeNotifier {
     for (var i = 0; i < set.items.length; i++) {
       // The writing practice is optional: it has its own button and does not
       // hold the set open.
-      if (set.items[i].type == SetItem.write) continue;
+      final t = set.items[i].type;
+      if (t == SetItem.write || t == SetItem.program || t == SetItem.care) continue;
       if (!done.contains(set.items[i].key)) return i;
     }
     return null;
@@ -596,6 +712,7 @@ class _SetSession extends ChangeNotifier {
     done.remove(items[index].key);
     items[index] = repl;
     set = DailySet(items, freeOnly: set.freeOnly);
+    DailySetStore.saveLastSet(set, input);
     notifyListeners();
   }
 
@@ -660,6 +777,59 @@ class _SetResultScreenState extends State<_SetResultScreen> {
       open?.call();
     }
     if (mounted) s.markDone(item.key);
+  }
+
+  Future<void> _startProgram(SetItem item) async {
+    final ref = item.programStep!;
+    Course? course;
+    for (final c in s.courses) {
+      if (c.id == ref.courseId) course = c;
+    }
+    if (course == null) return;
+    final index = course.steps.indexWhere((st) => st.id == ref.stepId);
+    if (index < 0) return;
+    await Navigator.push(context,
+        MaterialPageRoute(builder: (_) => CourseStepScreen(course: course!, step: course.steps[index], index: index)));
+    if (mounted) s.markDone(item.key);
+  }
+
+  Widget _programCard(SetItem item) {
+    final ref = item.programStep!;
+    return InkWell(
+      borderRadius: BorderRadius.circular(22),
+      onTap: () => _startProgram(item),
+      child: Container(
+        padding: getPadding(left: 14, top: 14, right: 12, bottom: 14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: AppColors.divider),
+        ),
+        child: Row(children: [
+          Container(
+            width: getSize(56),
+            height: getSize(56),
+            decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(16)),
+            child: Icon(Icons.auto_stories_rounded, color: AppColors.primary, size: getSize(28)),
+          ),
+          SizedBox(width: getHorizontalSize(12)),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('ds_program_kicker'.tr(),
+                  style: courseCaption().copyWith(color: AppColors.textSecondary, height: 1.35)),
+              SizedBox(height: getVerticalSize(2)),
+              Text(ref.title,
+                  style: AppStyle.txtSFProDisplayLight16
+                      .copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600, height: 1.25)),
+              SizedBox(height: getVerticalSize(2)),
+              Text('${ref.courseTitle} · ${'ds_min'.tr(namedArgs: {'n': '${ref.minutes}'})}',
+                  style: courseCaption().copyWith(color: AppColors.textSecondary, height: 1.35)),
+            ]),
+          ),
+          Icon(Icons.chevron_right_rounded, color: AppColors.primary),
+        ]),
+      ),
+    );
   }
 
   String _writeTitle(SetItem item) {
@@ -784,6 +954,12 @@ class _SetResultScreenState extends State<_SetResultScreen> {
     Widget body;
     if (item.type == SetItem.write) {
       body = _writeCard(item);
+    } else if (item.type == SetItem.program) {
+      body = _programCard(item);
+    } else if (item.type == SetItem.care) {
+      body = isDone
+          ? const SizedBox.shrink()
+          : CareStepCard(id: item.careId!, onFinished: () => s.markDone(item.key));
     } else if (item.type == SetItem.breath) {
       body = Container(
         padding: getPadding(left: 14, top: 14, right: 8, bottom: 14),

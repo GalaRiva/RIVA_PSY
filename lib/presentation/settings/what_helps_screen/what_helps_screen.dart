@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/core/services/personalization/for_you_store.dart';
+import 'package:riva_psy/core/services/personalization/helpful_time.dart';
 import 'package:riva_psy/core/services/personalization/my_words.dart';
 import 'package:riva_psy/core/services/personalization/practice_marks.dart';
 import 'package:riva_psy/theme/app_colors.dart';
@@ -27,6 +28,11 @@ class _WhatHelpsScreenState extends State<WhatHelpsScreen> {
   bool _ask = true;
   bool _loaded = false;
 
+  /// The reminder the person switched on (if any) and the time of day their own
+  /// marks point to (null until they say something).
+  HelpfulReminder _reminder = const HelpfulReminder();
+  HelpfulTime? _suggested;
+
   @override
   void initState() {
     super.initState();
@@ -36,12 +42,38 @@ class _WhatHelpsScreenState extends State<WhatHelpsScreen> {
   Future<void> _load() async {
     final questions = await ForYouStore.questionsOn();
     final ask = await PracticeMarks.askEnabled();
+    final reminder = await HelpfulReminder.load();
+    final suggested = HelpfulTime.find(await PracticeMarks.all(), now: DateTime.now());
     if (!mounted) return;
     setState(() {
       _questions = questions;
       _ask = ask;
+      _reminder = reminder;
+      _suggested = suggested;
       _loaded = true;
     });
+  }
+
+  static String _time(int h, int m) => '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
+
+  Future<bool> _enableReminder(int hour, int minute, String part) async {
+    final ok = await HelpfulReminder.enable(
+        hour: hour, minute: minute, part: part, title: 'RIVA PSY', body: 'ht_notif_body'.tr());
+    if (!mounted) return ok;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('ht_denied'.tr())));
+      return false;
+    }
+    _reminder = await HelpfulReminder.load();
+    if (mounted) setState(() {});
+    return true;
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+        context: context, initialTime: TimeOfDay(hour: _reminder.hour, minute: _reminder.minute));
+    if (picked == null) return;
+    await _enableReminder(picked.hour, picked.minute, _reminder.part);
   }
 
   Future<void> _confirmClear() async {
@@ -124,6 +156,28 @@ class _WhatHelpsScreenState extends State<WhatHelpsScreen> {
                       await PracticeMarks.setAskEnabled(v);
                       setState(() => _ask = v);
                     }),
+                    // Only when the person's own marks point to a time of day, or
+                    // when they have already switched it on.
+                    if (_reminder.on || _suggested != null) ...[
+                      toggle(
+                          'ht_title'.tr(),
+                          _reminder.on
+                              ? 'ht_on_sub'.tr(namedArgs: {'time': _time(_reminder.hour, _reminder.minute)})
+                              : 'ht_suggest_${_suggested!.part}'.tr() +
+                                  ' ' +
+                                  'ht_ask'.tr(namedArgs: {'time': _time(_suggested!.hour, _suggested!.minute)}),
+                          _reminder.on, (v) async {
+                        if (v) {
+                          final t = _suggested!;
+                          await _enableReminder(t.hour, t.minute, t.part);
+                        } else {
+                          await HelpfulReminder.disable();
+                          _reminder = const HelpfulReminder();
+                          if (mounted) setState(() {});
+                        }
+                      }),
+                      if (_reminder.on) link('ht_change'.tr(), _pickTime),
+                    ],
                     SizedBox(height: getVerticalSize(6)),
                     link('mw_title'.tr(),
                         () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MyWordsScreen()))),

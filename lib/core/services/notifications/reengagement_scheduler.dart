@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../presentation/initial_setup/onboarding/onboarding_concern.dart';
 import '../insights/offline_translations.dart';
+import '../personalization/helpful_time.dart';
 
 // Local "come back" touches, with no server and no analytics: every time the
 // app becomes active the two pending touches are cancelled and re-planned
@@ -48,6 +49,8 @@ class ReengagementScheduler {
       // have no regular reminders at all.
       final dailyReminders = prefs.getStringList('reminderTimeInStr') ?? const <String>[];
       if (dailyReminders.isNotEmpty) return;
+      // The same for the one reminder the person chose from their own marks.
+      if (HelpfulReminder.isOnIn(prefs)) return;
 
       final t = await OfflineTranslations.load();
       final topic = prefs.getString(topicTitlePrefsKey);

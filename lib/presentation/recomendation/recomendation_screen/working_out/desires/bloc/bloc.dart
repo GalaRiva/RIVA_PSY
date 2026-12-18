@@ -4,7 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/desires/widgets/wishes_detail_dialog.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/desires/widgets/wishes_tips_sheet.dart';
 
 import '../../../../../../core/db/hive_db.dart';
 import '../../../../../../core/models/desire/desire.dart';
@@ -16,7 +16,11 @@ part 'state.dart';
 part 'bloc.freezed.dart';
 
 class DesiresBloc extends Bloc<DesiresEvent, DesiresState> {
-  DesiresBloc() : super(const DesiresState.initial()) {
+  /// [loader] and [saver] are the Hive store in the app; tests pass their own.
+  DesiresBloc({Future<List<Desire>> Function()? loader, Future<void> Function(List<Desire>)? saver})
+      : _loader = loader,
+        _saver = saver,
+        super(const DesiresState.initial()) {
     _getDesires().then((value) {
       if (value.isNotEmpty) {
         _desires = value;
@@ -35,6 +39,9 @@ class DesiresBloc extends Bloc<DesiresEvent, DesiresState> {
           goToReport: _goToReport);
     });
   }
+
+  final Future<List<Desire>> Function()? _loader;
+  final Future<void> Function(List<Desire>)? _saver;
 
   final _desiresController = TextEditingController();
   final _desiresDetailController = TextEditingController();
@@ -65,25 +72,9 @@ class DesiresBloc extends Bloc<DesiresEvent, DesiresState> {
   }
 
   List<Desire> _desires = [];
-  int _detailIndex = 0;
 
   _getDetails(_GetDetails value) {
-    showDialog(
-        context: value.context,
-        builder: (context) {
-          return WishesDetailDialog(
-            index: _detailIndex,
-            onNext: () {
-              Navigator.pop(context);
-              add(DesiresEvent.getDetails(value.context));
-            },
-            onStart: () {
-              add(DesiresEvent.start());
-              Navigator.pop(context);
-            },
-          );
-        });
-    _detailIndex = _detailIndex > 3 ? 0 : _detailIndex + 1;
+    showWishesTips(value.context, onStart: () => add(DesiresEvent.start()));
   }
 
   _saveDesiresText(_SaveDesiresText value) {
@@ -123,6 +114,7 @@ class DesiresBloc extends Bloc<DesiresEvent, DesiresState> {
   }
 
   Future<List<Desire>> _getDesires() async {
+    if (_loader != null) return _loader!();
     var listToReturn = (await HiveDB.getBox(HiveDBTags.desires))
         .map((e) => Desire.fromJson(jsonDecode(e)))
         .toList();
@@ -133,6 +125,7 @@ class DesiresBloc extends Bloc<DesiresEvent, DesiresState> {
   }
 
   Future<void> _updateDesires(List<Desire> events) async {
+    if (_saver != null) return _saver!(events);
     // TODO: implement updateTasks
     await HiveDB.openBox(HiveDBTags.desires);
     await HiveDB.deleteBox(HiveDBTags.desires);

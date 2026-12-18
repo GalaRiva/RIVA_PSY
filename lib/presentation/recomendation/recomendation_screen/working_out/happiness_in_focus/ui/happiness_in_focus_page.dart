@@ -8,7 +8,7 @@ import 'package:riva_psy/presentation/recomendation/recomendation_screen/working
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/ui/pages/thoughts_page.dart';
 
 import '../../../../../../core/user_data/user.dart';
-import '../../../../../../core/utils/color_constant.dart';
+import '../../../../../../theme/app_colors.dart';
 import '../../../../../../widgets/go_to_new_tariff_widget.dart';
 
 class HappinessInFocusPage extends StatelessWidget {
@@ -20,28 +20,26 @@ class HappinessInFocusPage extends StatelessWidget {
       context.read<HappinessInFocusCubit>().goToPrevState(context);
       return false;
     },
-    child:Container(
-      color: ColorConstant.gray200,
-      child:   SingleChildScrollView(
-        child: BlocBuilder<HappinessInFocusCubit, HappinessInFocusState >(
-            builder: (context,state) {
-              if (!CurrentUser.tariffIsOrion()) {
-                return GoToNewTariffWidget(
-                  goToFreeRecommendation: false,
-                );
-              }
-              if(state.stage == HappinessInFocusStage.StartHappinessInFocusState)
-                return HappinessInFocusStartPage();
-              if(state.stage == HappinessInFocusStage.ThoughtsHappinessInFocusState)
-                return HappinessInFocusThoughtsPage();
-              if(state.stage == HappinessInFocusStage.AfterWorkingOutHappinessInFocusState)
-                return HappinessInFocusAfterWorkingOutPage(cubit: context.read<HappinessInFocusCubit>());
-              return HappinessInFocusInitialPage();
-
-            },
-          ),
+    child: Container(
+      color: AppColors.background,
+      child: BlocBuilder<HappinessInFocusCubit, HappinessInFocusState>(
+        builder: (context, state) {
+          if (!CurrentUser.tariffIsOrion()) {
+            return SingleChildScrollView(child: GoToNewTariffWidget(goToFreeRecommendation: false));
+          }
+          switch (state.stage) {
+            case HappinessInFocusStage.StartHappinessInFocusState:
+              return const HappinessInFocusStartPage();
+            case HappinessInFocusStage.ThoughtsHappinessInFocusState:
+              return const HappinessInFocusThoughtsPage();
+            case HappinessInFocusStage.AfterWorkingOutHappinessInFocusState:
+              return SingleChildScrollView(child: HappinessInFocusAfterWorkingOutPage(cubit: context.read<HappinessInFocusCubit>()));
+            default:
+              return const HappinessInFocusInitialPage();
+          }
+        },
       ),
-      ),
+    ),
     );
   }
 }

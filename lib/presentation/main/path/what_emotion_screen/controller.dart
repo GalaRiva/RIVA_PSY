@@ -17,6 +17,15 @@ import 'repository.dart';
 
 class K27Controller extends GetxController with GetSingleTickerProviderStateMixin {
 
+  /// Where the lists come from (1 negative, 2 positive, 3 neutral); replaced
+  /// in tests, the box needs Hive.
+  final Future<List<EventModel>> Function(int number)? loader;
+
+  K27Controller({this.loader});
+
+  /// Colour family the picker should slide to (after the person adds their own).
+  String? focusGroup;
+
   final _repo = K27Repo();
 
   TabController? tabController;
@@ -98,14 +107,16 @@ class K27Controller extends GetxController with GetSingleTickerProviderStateMixi
   Future<List<EventModel>> updateCurrentEventList (EventModel model, int numberList) async {
     final listToUpdate = numberList == 1 ? await initCurrentEventList(1) :  numberList == 2 ? await initCurrentEventList(2) : await initCurrentEventList(3);
     if(currentTab == 3) {
-      listToUpdate.add(model..name += ' +');
-      listToUpdate.add(model..name += ' -');
+      // One own neutral emotion becomes a pair, like the standard ones.
+      listToUpdate.add(EventModel('${model.name} +', model.svgPath));
+      listToUpdate.add(EventModel('${model.name} -', model.svgPath));
     }else listToUpdate.add(model);
         await _repo.updateEvent(listToUpdate, _repo.getTag(numberList));
     return listToUpdate;
   }
 
   Future<List<EventModel>> initCurrentEventList (int numberList) async {
+        if (loader != null) return loader!(numberList);
         return _repo.getEvent(_repo.getTag(numberList));
   }
 

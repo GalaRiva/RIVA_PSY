@@ -9,7 +9,9 @@ import '../../../../core/models/day_event_model.dart';
 
 class ReportModel {
   List<String> _columnTags = ['date', 'situation', 'emotions', 'body', 'actions', 'thoughts'];
-  List<double> _columnWeight = [79, 130, 130, 130, 130, 130];
+  // Shares of the table width: the date is narrow, "what I did" and the
+  // thoughts, which carry the long texts, get the most.
+  List<double> _columnWeight = [66, 112, 118, 118, 170, 190];
   final String? text = null;
 
   String _getTextFromEvent (int index, DayEventModel event){
@@ -41,16 +43,35 @@ class ReportModel {
     }
   }
 
-  final _headerStyle = TextStyle(
-    color: PdfColor.fromHex('#3B3B4A'),
-    fontSize: getFontSize(
-      12,
-    ),
-  );
+  // The report is printed and handed over, so the table text has a fixed size
+  // in points (it used to follow the phone's screen, 14-16 pt, which left room
+  // for only a few lines per cell). 9 pt prints well and holds about twice the
+  // text; very long entries retry a little smaller before giving up.
+  static const List<double> _tableFontSizes = [9, 7.5, 6.5];
+
+  TextStyle _tableStyle(double fontSize) => TextStyle(
+        color: PdfColor.fromHex('#3B3B4A'),
+        fontSize: fontSize,
+        lineSpacing: 1,
+      );
 
 
 final _borderColor = PdfColor.fromInt(0xFFD7E1E1);
   Future<Uint8List> makePdf(List<DayEventModel> events) async {
+    Object? failure;
+    for (final fontSize in _tableFontSizes) {
+      try {
+        return await _build(events, fontSize);
+      } catch (e) {
+        // A single row taller than a page cannot be placed: try a smaller size.
+        failure = e;
+      }
+    }
+    throw failure!;
+  }
+
+  Future<Uint8List> _build(List<DayEventModel> events, double tableFontSize) async {
+    final _headerStyle = _tableStyle(tableFontSize);
     final imageLogo = MemoryImage(
         (await rootBundle.load(ImageConstant.pdfLogo)).buffer.asUint8List());
     final imageQr = MemoryImage(
@@ -155,14 +176,19 @@ final _borderColor = PdfColor.fromInt(0xFFD7E1E1);
           children: List<Widget>.generate(
             6,
             (index) => Container(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(4),
               child: Text(_getTextFromEvent(index, event), style: _headerStyle),
             ),
           ),
         );
 
     pdf.addPage(MultiPage(
-      pageFormat: PdfPageFormat.a4.landscape,
+      // Narrower margins than the 2 cm default: more width for the text.
+      pageFormat: PdfPageFormat.a4.landscape.copyWith(
+          marginLeft: 1.2 * PdfPageFormat.cm,
+          marginRight: 1.2 * PdfPageFormat.cm,
+          marginTop: 1.2 * PdfPageFormat.cm,
+          marginBottom: 1.2 * PdfPageFormat.cm),
       header: (context) =>
           context.pageNumber == 1 ? brandingHeader() : SizedBox(height: getVerticalSize(20)),
       build: (context) => [
@@ -170,7 +196,7 @@ final _borderColor = PdfColor.fromInt(0xFFD7E1E1);
         Table(
           border: TableBorder.all(color: _borderColor, width: 1),
           columnWidths: {
-            for (var i = 0; i < _columnWeight.length; i++) i: FixedColumnWidth(_columnWeight[i]),
+            for (var i = 0; i < _columnWeight.length; i++) i: FlexColumnWidth(_columnWeight[i]),
           },
           children: [
             columnHeaderRow(),

@@ -4,8 +4,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'care_steps.dart';
 import 'daily_set.dart';
 import 'for_you_store.dart';
+import 'helpful_time.dart';
 import 'practice_log.dart';
 import 'practice_marks.dart';
 
@@ -172,6 +174,8 @@ class PersonalizationData {
     PersonalizationContext.forgetState();
     await PracticeLog.clear();
     await ForYouStore.clear();
+    await HelpfulReminder.disable();
+    await CareStepStore.clear();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('pers_set_use_diary');
   }

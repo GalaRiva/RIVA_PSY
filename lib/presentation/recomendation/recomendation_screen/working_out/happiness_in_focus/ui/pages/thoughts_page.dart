@@ -13,10 +13,11 @@ import 'package:riva_psy/presentation/main/path/what_i_do_screen/k37_screen.dart
 import 'package:riva_psy/presentation/main/path/with_who_happened_screen/k26_screen.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/bloc/happiness_in_focus_state.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/happiness_in_focus/ui/pages/after_working_out_page.dart';
+import 'package:riva_psy/core/utils/image_constant.dart';
 
 import '../../../../../../../main.dart';
-import '../../../../../../../theme/app_style.dart';
-import '../../../../../../../widgets/custom_button.dart';
+import 'package:riva_psy/widgets/calm_ui.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/widgets/course_ui.dart';
 import '../../../../../../charts/charts_screen/controller.dart';
 import '../../../../../../main/path/add_emotion_screen/controller.dart';
 import '../../../../../../main/path/additional_emotions_screen/controller.dart';
@@ -31,149 +32,130 @@ import '../../../../../../records/records_screen/controller.dart';
 import '../../bloc/happiness_in_focus_bloc.dart';
 
 class HappinessInFocusThoughtsPage extends StatelessWidget {
+  const HappinessInFocusThoughtsPage({Key? key}) : super(key: key);
+
+  /// "Continue": the whole path of the moment (what, where, with whom, emotion,
+  /// body, what I did), then back to this exercise.
+  void _startPath(BuildContext context, HappinessInFocusCubit cubit) {
+    // The exercise page itself is the way back. Its route has no name, so the
+    // old "pop until the same name" matched the top screen at once, nothing
+    // was closed, and the last step of the path stayed on the screen for good.
+    final home = ModalRoute.of(context);
+    final navigator = Navigator.of(context);
+    cubit.setDayEventModel = DayEventModel.defaultModel
+        .copyWith(howDoYouFeel: 10, showInCharts: true, firstThoughts: cubit.thoughtController.text);
+    navigator.push(MaterialPageRoute(
+        builder: (_) => K22Screen(
+            dayEvent: cubit.dayEventModel,
+            onSave: (event) {
+              navigator.push(MaterialPageRoute(
+                  builder: (_) => K25Screen(
+                      dayEvent: event,
+                      onSave: (event) {
+                        navigator.push(MaterialPageRoute(
+                            builder: (_) => K26Screen(
+                                dayEvent: event,
+                                onSave: (event) {
+                                  navigator.push(MaterialPageRoute(
+                                      builder: (_) => K27Screen(
+                                          dayEvent: event.copyWith(date: DateTime.now()),
+                                          emotionsTypes: [EmotionInDayEvent.POSITIVE, EmotionInDayEvent.NEUTRAL],
+                                          onSave: (event, emotions, category) {
+                                            navigator.push(MaterialPageRoute(
+                                                builder: (_) => K31Screen(
+                                                    dayEvent: event,
+                                                    category: category,
+                                                    someEmotions: emotions,
+                                                    onSave: (event) {
+                                                      navigator.push(MaterialPageRoute(
+                                                          builder: (_) => K32Screen(
+                                                              dayEvent: event,
+                                                              onSave: (event) {
+                                                                navigator.push(MaterialPageRoute(
+                                                                    builder: (_) => K37Screen(
+                                                                        dayEvent: event,
+                                                                        onSave: (event) {
+                                                                          finishPath(navigator, home, cubit, event);
+                                                                        })));
+                                                              })));
+                                                    })));
+                                          })));
+                                })));
+                      })));
+            })));
+  }
+
+  /// The end of the path: close every step down to the exercise page, save the
+  /// moment, and show the thanks.
+  @visibleForTesting
+  static void finishPath(NavigatorState navigator, Route? home, HappinessInFocusCubit cubit, DayEventModel event) {
+    navigator.popUntil((route) => route == home);
+    cubit.setDayEventModel = event;
+    cubit.thoughtController.text = '';
+    cubit.saveDayEventModel(whenSave: () {
+      showDialog(
+          context: MyApp.navigatorKey.currentContext!,
+          builder: (_) => HappinessInFocusAfterWorkingOutPage(cubit: cubit));
+    });
+    cubit.goToNextState(HappinessInFocusStage.StartHappinessInFocusState);
+    Get.delete<K22Controller>();
+    Get.delete<K24Controller>();
+    Get.delete<K25Controller>();
+    Get.delete<K26Controller>();
+    Get.delete<K27Controller>();
+    Get.delete<K31Controller>();
+    Get.delete<K32Controller>();
+    Get.delete<K38Controller>();
+    Get.delete<K49Controller>();
+    Get.delete<K61Controller>();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<HappinessInFocusCubit>();
-
-    return  SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('happiness_in_focus'.tr(), style: AppStyle.txtSFProDisplayLight16,),
-                Text(DateFormat('dd.MM.yy').format(DateTime.now()), style: AppStyle.txtSFProDisplayLight16Gray.copyWith(color: ColorConstant.gray8008c),)
-              ],
-            ),
-            SizedBox(height: 5,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  height: 1,
-                  width: 26,
-                  color: Colors.white,
-                ),
-                Container(
-                  height: 1,
-                  width: 26,
-                  color: Colors.white,
-                ),
-              ],
-            ),
-            SizedBox(height: 25,),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(3),
-              child: AspectRatio(
-                aspectRatio: 230/190,
-                child: Image.asset(ImageConstant.happinessInFocusThoughts, fit: BoxFit.cover,),
-              ),
-            ),
-            Text('write_what_today_gave_pleasant_emotions'.tr(), style: AppStyle.txtSFProDisplayLight16Gray.copyWith(color: ColorConstant.gray8008c),),
-      SizedBox(height: 20,),
-            Text('for_example'.tr(), style: AppStyle.txtSFProDisplayLight16Gray.copyWith(color: ColorConstant.gray8008c),),
-
-            Padding(padding: EdgeInsets.symmetric(vertical: 15),
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width - 60,
-                child: TextFormField(
-                  controller: cubit.thoughtController,
-                  onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                  maxLines: 10,
-                  minLines: 4,
-                  decoration: InputDecoration(
-                      contentPadding: EdgeInsets.fromLTRB(4, 8, 4, 8),
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.zero,
-                          borderSide: BorderSide.none),
-                      fillColor: ColorConstant.grayLight,
-                      filled: true,
-                      hintText: '',
-                      hintStyle: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontWeight: FontWeight.w300,
-                        fontSize: 14,
-                        color: ColorConstant.fromHex('#3B3B4A'),
-                      )),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 20, left: 10, right: 10),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-
-                    CustomButton(
-                      bgColor: Colors.white.withOpacity(0.6),
-
-                      text: 'back'.tr().toUpperCase(),
-                      width: (size.width - 60 )/ 2,
-                      onTap: () => cubit.goToPrevState(context),
-                    ),
-                    CustomButton(
-                      bgColor: Colors.white.withOpacity(0.6),
-                      text: 'continue'.tr().toUpperCase(),
-                      width: (size.width - 60 )/ 2,
-                      //variant: ButtonVariant.Almost,
-                      onTap: () {
-                        cubit.setDayEventModel = DayEventModel.defaultModel.copyWith( howDoYouFeel: 10, showInCharts: true, firstThoughts: cubit.thoughtController.text);
-                        debugPrint(cubit.dayEventModel?.toJson().toString());
-                        Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => K22Screen(dayEvent: cubit.dayEventModel, onSave: (event) {
-                          debugPrint(event.toJson().toString());
-                          Navigator.push(context,
-                          MaterialPageRoute(builder: (_) => K25Screen(dayEvent: event, onSave: (event) {
-                            Navigator.push(context,MaterialPageRoute(builder: (_) => K26Screen(dayEvent: event, onSave: (event) {
-                              debugPrint(event.toJson().toString());
-                              Navigator.push(context,MaterialPageRoute(builder: (_) => K27Screen(dayEvent: event.copyWith(date: DateTime.now()), emotionsTypes: [EmotionInDayEvent.POSITIVE, EmotionInDayEvent.NEUTRAL], onSave: (event, emotions, category) {
-                                debugPrint(event.toJson().toString());
-                                Navigator.push(context,MaterialPageRoute(builder: (_) => K31Screen(dayEvent: event,category: category, someEmotions: emotions,  onSave: (event) {
-                                  debugPrint(event.toJson().toString());
-                                  Navigator.push(context,MaterialPageRoute(builder: (_) => K32Screen(dayEvent: event, onSave: (event) {
-                                    debugPrint(event.toJson().toString());
-                                    Navigator.push(context,MaterialPageRoute(builder: (_) => K37Screen(dayEvent: event, onSave: (event) {
-                                      debugPrint(event.toJson().toString());
-
-                                      Navigator.popUntil(context, (route) => route.settings.name == ModalRoute.of(context)?.settings.name);
-                        cubit.setDayEventModel = event;
-                                      cubit.thoughtController.text = '';
-                        cubit.saveDayEventModel(whenSave: () {
-                        showDialog(context: MyApp.navigatorKey.currentContext!, builder: (_) {
-                        return HappinessInFocusAfterWorkingOutPage(cubit: cubit,);
-                        });
-                        });
-                        cubit.goToNextState(HappinessInFocusStage.StartHappinessInFocusState);
-                        Get.delete<K22Controller>();
-                        Get.delete<K24Controller>();
-                        Get.delete<K25Controller>();
-                        Get.delete<K26Controller>();
-                        Get.delete<K27Controller>();
-                        Get.delete<K31Controller>();
-                        Get.delete<K32Controller>();
-                        Get.delete<K38Controller>();
-                        Get.delete<K49Controller>();
-                        Get.delete<K61Controller>();
-                        },)));
-                                  },)));
-                                },)));
-                              },)));
-                            },)));
-                          },)));
-                        },)));
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            )
-          ],
+    // The examples are a list of ideas: they open from below on request.
+    final examples = 'for_example'
+        .tr()
+        .split('\n')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .join('\n');
+    return DesireFrame(
+      body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Text('happiness_in_focus'.tr().toUpperCase(), style: deLabel()),
+          const Spacer(),
+          Text(DateFormat('dd.MM.yy').format(DateTime.now()), style: deQuiet()),
+        ]),
+        const SizedBox(height: 18),
+        Text('write_what_today_gave_pleasant_emotions'.tr().trim(), style: deTitle().copyWith(fontSize: 21, height: 1.3)),
+        const SizedBox(height: 16),
+        const DesireHero(asset: ImageConstant.happinessInFocusThoughts, aspect: 230 / 190, maxHeight: 360),
+        const SizedBox(height: 14),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: DesireChip(
+            label: 'desire_example'.tr(),
+            icon: Icons.local_florist_outlined,
+            onTap: () => showDesireHint(context, title: 'desire_example'.tr(), text: examples),
+          ),
         ),
-      ),
+        const SizedBox(height: 16),
+        DesireField(controller: cubit.thoughtController, fieldKey: const Key('happy_text'), minLines: 5),
+      ]),
+      actions: Row(children: [
+        Expanded(
+          child: CapsuleButton(
+            label: 'back'.tr().toUpperCase(),
+            outlined: true,
+            onTap: () => cubit.goToPrevState(context),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: CapsuleButton(label: 'continue'.tr().toUpperCase(), onTap: () => _startPath(context, cubit)),
+        ),
+      ]),
     );
   }
 }

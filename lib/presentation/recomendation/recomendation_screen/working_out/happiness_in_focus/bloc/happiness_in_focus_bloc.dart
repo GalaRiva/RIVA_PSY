@@ -9,7 +9,8 @@ import '../../../../../main/path/first_thougths_screen/repository.dart';
 class HappinessInFocusCubit extends Cubit< HappinessInFocusState>{
   final thoughtController = TextEditingController();
 
-  HappinessInFocusCubit() : super(HappinessInFocusState(prevState: null, dayEventModel: null, stage: HappinessInFocusStage.InitialHappinessInFocusState)) {
+  /// [repo] is the Hive store in the app; tests pass their own.
+  HappinessInFocusCubit({K38Repo? repo}) : _repo = repo ?? K38Repo(), super(HappinessInFocusState(prevState: null, dayEventModel: null, stage: HappinessInFocusStage.InitialHappinessInFocusState)) {
    _repo.getEvent().then((value) {
      return positiveDayEventModels = value
          .where((element) =>
@@ -19,7 +20,7 @@ class HappinessInFocusCubit extends Cubit< HappinessInFocusState>{
    });
    emit(state);
   }
-  final _repo = K38Repo();
+  final K38Repo _repo;
   DayEventModel? _dayEventModel;
   set setDayEventModel (DayEventModel dayEventModel) => _dayEventModel = dayEventModel;
   DayEventModel? get dayEventModel => _dayEventModel;

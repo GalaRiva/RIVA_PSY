@@ -1,24 +1,18 @@
+/// Where the "three days without complaints" challenge stands today.
 class SuperQuestState {
-  final int dayQuantityAfterStart;
-  final bool confirm;
-  final SuperQuestStage stage;
-  final SuperQuestState? prevState;
-  SuperQuestState({this.prevState, required this.dayQuantityAfterStart, required this.confirm, required this.stage});
+  /// Days in a row that are marked (today included if it is marked).
+  final int streak;
+  final bool doneToday;
 
-  @override
-  bool operator ==(Object other) {
-    // TODO: implement ==
-    return false;
-  }
+  /// A gap was found when the card opened, so the count started over.
+  final bool brokeOff;
+  final bool loaded;
 
-  SuperQuestState copyWith({int? dayQuantity, bool? confirm}) {
-    return SuperQuestState(dayQuantityAfterStart: dayQuantity?? dayQuantityAfterStart, confirm: confirm ?? this.confirm, stage: stage, prevState: prevState);
-  }
+  const SuperQuestState({this.streak = 0, this.doneToday = false, this.brokeOff = false, this.loaded = false});
 
-}
+  static const days = 3;
+  bool get completed => streak >= days;
 
-enum SuperQuestStage {
-  start,
-  middle,
-  end,
+  /// The day the person is on now, 1..3.
+  int get currentDay => (doneToday ? streak : streak + 1).clamp(1, days);
 }

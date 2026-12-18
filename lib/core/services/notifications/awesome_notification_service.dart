@@ -394,6 +394,47 @@ class AwesomeNotificationService extends NotificationService {
     return true;
   }
 
+  /// A reminder that repeats every day at [hour]:[minute], with final text.
+  /// [idKey] is stable, so scheduling again replaces it. Asks for the phone's
+  /// permission only when [askPermission] and it is not granted yet; returns
+  /// false when notifications are not allowed.
+  Future<bool> scheduleDaily({
+    required String idKey,
+    required int hour,
+    required int minute,
+    required String title,
+    required String body,
+    bool askPermission = true,
+  }) async {
+    final notifications = AwesomeNotifications();
+    if (!await notifications.isNotificationAllowed()) {
+      if (!askPermission || !await notifications.requestPermissionToSendNotifications()) return false;
+    }
+    final id = idKey.hashCode & 0x7FFFFFFF;
+    await notifications.cancel(id);
+    await notifications.createNotification(
+      schedule: NotificationCalendar(
+        hour: hour,
+        minute: minute,
+        second: 0,
+        millisecond: 0,
+        repeats: true,
+        allowWhileIdle: true,
+      ),
+      content: NotificationContent(
+        id: id,
+        channelKey: 'scheduled',
+        title: title,
+        body: body,
+        wakeUpScreen: false,
+        category: NotificationCategory.Reminder,
+        color: const Color(0xFF2A5C55),
+        notificationLayout: NotificationLayout.BigText,
+      ),
+    );
+    return true;
+  }
+
   Future<void> cancelOneOff(String idKey) =>
       AwesomeNotifications().cancel(idKey.hashCode & 0x7FFFFFFF);
 }

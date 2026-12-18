@@ -6,9 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riva_psy/core/services/personalization/audio_catalog.dart';
+import 'package:riva_psy/core/services/personalization/care_steps.dart';
+import 'package:riva_psy/widgets/care_step_card.dart';
 import 'package:riva_psy/core/services/personalization/my_words.dart';
 import 'package:riva_psy/core/services/personalization/practice_marks.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/hub/daily_set_screen.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/data/course_progress_store.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/models/course.dart';
 import 'package:riva_psy/presentation/settings/my_words_screen/my_words_screen.dart';
 import 'package:riva_psy/presentation/settings/what_helps_screen/what_helps_screen.dart';
 import 'package:riva_psy/widgets/practice_feedback.dart';
@@ -50,6 +54,10 @@ Future<List<CatalogAudio>> _catalog(String lang) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  // Every test runs in its own fake-time zone: a write chain left by an earlier
+  // one must not hold up the next.
+  setUp(PracticeMarks.resetWritesForTest);
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
@@ -132,6 +140,36 @@ void main() {
         expect(find.text('fy_title'.tr()), findsOneWidget);
       });
 
+      testWidgets('for you settings: $lang at x$scale offers the reminder only when the marks point to a time', (tester) async {
+        final marks = <Map<String, dynamic>>[
+          for (var i = 0; i < 5; i++)
+            {'k': 'a$i', 'd': 'audio', 'g': 'calm', 'm': 5, 'v': 2, 't': DateTime(2026, 12, 10 + i, 20, 5).millisecondsSinceEpoch},
+          for (var i = 0; i < 4; i++)
+            {'k': 'b$i', 'd': 'audio', 'g': 'calm', 'm': 5, 'v': 0, 't': DateTime(2026, 12, 10 + i, 8, 5).millisecondsSinceEpoch},
+        ];
+        SharedPreferences.setMockInitialValues({'pers_practice_marks_v1': jsonEncode(marks)});
+        await show(tester, const WhatHelpsScreen(), lang, scale);
+        expect(tester.takeException(), isNull);
+        expect(find.byType(SwitchListTile), findsNWidgets(3));
+        expect(find.text('ht_title'.tr()), findsOneWidget);
+        expect(find.textContaining('19:30'), findsOneWidget);
+      });
+
+      testWidgets('for you settings: $lang at x$scale shows a reminder that is already on', (tester) async {
+        final marks = <Map<String, dynamic>>[
+          for (var i = 0; i < 5; i++)
+            {'k': 'a$i', 'd': 'audio', 'g': 'calm', 'm': 5, 'v': 2, 't': DateTime(2026, 12, 10 + i, 20, 5).millisecondsSinceEpoch},
+        ];
+        SharedPreferences.setMockInitialValues({
+          'pers_practice_marks_v1': jsonEncode(marks),
+          'pers_time_reminder_v1': jsonEncode({'on': true, 'h': 18, 'm': 0, 'p': 'evening'}),
+        });
+        await show(tester, const WhatHelpsScreen(), lang, scale);
+        expect(tester.takeException(), isNull);
+        expect(find.textContaining('18:00'), findsOneWidget);
+        expect(find.text('ht_change'.tr()), findsOneWidget);
+      });
+
       testWidgets('my words: $lang at x$scale lists words and opens the add sheet without overflow', (tester) async {
         SharedPreferences.setMockInitialValues({
           'pers_words_v1': jsonEncode([
@@ -158,7 +196,10 @@ void main() {
             {'i': '1', 'w': 'туман', 'g': 'lostness'},
           ]),
         });
-        await show(tester, DailySetScreen(catalogLoader: _catalog, eventsLoader: () async => []), lang, scale);
+        await show(tester, DailySetScreen(
+                catalogLoader: _catalog,
+                eventsLoader: () async => [],
+                coursesLoader: () async => []), lang, scale);
         expect(tester.takeException(), isNull);
         // the refine section is already open because there are words
         await tester.scrollUntilVisible(find.text('«туман»'), 200, scrollable: find.byType(Scrollable).first);
@@ -178,7 +219,10 @@ void main() {
         SharedPreferences.setMockInitialValues({});
         await show(
             tester,
-            DailySetScreen(catalogLoader: _catalog, eventsLoader: () async => []),
+            DailySetScreen(
+                catalogLoader: _catalog,
+                eventsLoader: () async => [],
+                coursesLoader: () async => []),
             lang,
             scale);
         expect(tester.takeException(), isNull);
@@ -206,6 +250,154 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
         await tester.pump(const Duration(milliseconds: 600));
         expect(find.text('ds_build'.tr()), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('daily set: $lang at x$scale offers the same set again and opens it', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        await show(tester, DailySetScreen(
+                catalogLoader: _catalog,
+                eventsLoader: () async => [],
+                coursesLoader: () async => []), lang, scale);
+        // nothing to repeat on the first visit
+        expect(find.text('ds_repeat_last'.tr()), findsNothing);
+        await tester.tap(find.text('ds_build'.tr()));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.tap(find.text('ds_edit'.tr()));
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump(const Duration(milliseconds: 200));
+        // the earlier set is offered above the build button, both in reach
+        expect(find.text('ds_repeat_last'.tr()), findsOneWidget);
+        expect(find.text('ds_build'.tr()), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text('ds_repeat_last'.tr()));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.text('ds_start_step'.tr(namedArgs: {'n': '1'})), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('care step: $lang at x$scale for every step has no overflow and works', (tester) async {
+        for (final id in CareSteps.all) {
+          SharedPreferences.setMockInitialValues({});
+          PracticeMarks.resetWritesForTest();
+          final written = <String>[];
+          var finished = 0;
+          await show(
+              tester,
+              Scaffold(
+                  body: SingleChildScrollView(
+                      child: CareStepCard(
+                          key: ValueKey('$id'),
+                          id: id,
+                          onFinished: () => finished++,
+                          diaryWriter: (t, x) async => written.add('$t|$x')))),
+              lang,
+              scale);
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(tester.takeException(), isNull);
+          expect(find.text('care_${id}_title'.tr()), findsOneWidget);
+          expect(find.text('care_${id}_body'.tr()), findsOneWidget);
+          expect(find.text('care_kicker'.tr()), findsOneWidget);
+          if (id == CareSteps.tomorrow) {
+            await tester.enterText(find.byType(TextField), 'Прогулка в 18:00');
+            await tester.tap(find.text('care_diary_btn'.tr()));
+            for (var i = 0; i < 40 && written.isEmpty; i++) {
+              await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+              await tester.pump(const Duration(milliseconds: 50));
+            }
+            await tester.pump(const Duration(milliseconds: 100));
+            expect(written.length, 1);
+            expect(written.first.contains('Прогулка в 18:00'), isTrue);
+            expect(find.text('care_diary_saved'.tr()), findsOneWidget);
+          }
+          await tester.tap(find.text('care_done'.tr()));
+          await tester.pump(const Duration(milliseconds: 200));
+          expect(find.text('pf_question'.tr()), findsOneWidget);
+          await tester.ensureVisible(find.text('pf_helped'.tr()));
+          await tester.tap(find.text('pf_helped'.tr()));
+          for (var i = 0; i < 40 && finished == 0; i++) {
+            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+          expect(finished, 1);
+          final marks = (await tester.runAsync(() => PracticeMarks.all()))!;
+          expect(marks.last.key, 'care:$id');
+          expect(marks.last.kind, PracticeKind.step);
+          expect(tester.takeException(), isNull);
+        }
+      });
+
+      testWidgets('care step: $lang at x$scale can be skipped without a mark', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        var finished = 0;
+        await show(tester, Scaffold(body: CareStepCard(id: CareSteps.small, onFinished: () => finished++)), lang, scale);
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(find.text('care_skip'.tr()));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(finished, 1);
+        expect(await PracticeMarks.all(), isEmpty);
+      });
+
+      testWidgets('daily set: $lang at x$scale puts a care step at the end of a long set', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        await show(
+            tester,
+            DailySetScreen(
+                catalogLoader: _catalog, eventsLoader: () async => [], coursesLoader: () async => []),
+            lang,
+            scale);
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.ensureVisible(find.text('ds_min'.tr(namedArgs: {'n': '25'})).first);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(find.text('ds_min'.tr(namedArgs: {'n': '25'})).first);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(find.text('ds_build'.tr()));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(find.text('care_kicker'.tr()), 300, scrollable: find.byType(Scrollable).last);
+        expect(find.text('care_kicker'.tr()), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('daily set: $lang at x$scale closes a long set with the next program step', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final course = Course.fromJson(
+            jsonDecode(File('assets/courses/return_to_self.json').readAsStringSync()) as Map<String, dynamic>, lang);
+        final progress = CourseProgress()..applyRequired({});
+        progress.step('traps').started = true;
+        progress.opened['2026-12-01'] = ['traps'];
+        await show(
+            tester,
+            DailySetScreen(
+                catalogLoader: _catalog,
+                eventsLoader: () async => [],
+                coursesLoader: () async => [course],
+                progressLoader: (_) async => progress),
+            lang,
+            scale);
+        // the programs are read in the background: give them a moment
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.ensureVisible(find.text('ds_min'.tr(namedArgs: {'n': '25'})).first);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.tap(find.text('ds_min'.tr(namedArgs: {'n': '25'})).first);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(find.text('ds_build'.tr()));
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(find.text('ds_program_kicker'.tr()), 300, scrollable: find.byType(Scrollable).last);
+        expect(find.text('ds_program_kicker'.tr()), findsOneWidget);
+        expect(find.textContaining(course.steps.firstWhere((s) => s.id == 'traps').title), findsWidgets);
         expect(tester.takeException(), isNull);
       });
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../../core/utils/haptics.dart';
 
 import '../../../../../core/models/body_parts_model.dart';
 import '../../../../../core/utils/color_constant.dart';
@@ -76,6 +77,7 @@ class BodyPartWidget extends StatelessWidget {
           child: InkWell(
             onTap: title == model.localizedBodyPart
                 ? () {
+              Haptics.select();
               if(model.whatHurts.isNotEmpty)
                     controller.showSelectWhatHartDialog(
                         context, controller, model);

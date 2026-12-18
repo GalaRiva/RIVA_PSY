@@ -199,4 +199,74 @@ void main() {
     expect(await DailySetStore.last(), isNull);
     expect(await DailySetStore.recent(), isEmpty);
   });
+
+  group('the same set again', () {
+    const input = SetInput(hard: 2, energy: 3, minutes: 25);
+
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    test('a saved set comes back as it was, with the day it was made', () async {
+      final set = _build(input);
+      expect(set.items.any((i) => i.type == SetItem.write), isTrue);
+      await DailySetStore.saveLastSet(set, input, now: _now);
+      final back = (await DailySetStore.lastSet(_catalog(), now: _now.add(const Duration(days: 1))))!;
+      expect(back.set.items.map((i) => i.key).toList(), set.items.map((i) => i.key).toList());
+      expect(back.set.items.map((i) => i.minutes).toList(), set.items.map((i) => i.minutes).toList());
+      expect(back.set.items.map((i) => i.reason).toList(), set.items.map((i) => i.reason).toList());
+      expect(back.input.hard, 2);
+      expect(back.input.energy, 3);
+      expect(back.input.minutes, 25);
+      expect(back.daysAgo(_now.add(const Duration(days: 1))), 1);
+      expect(back.daysAgo(_now.add(const Duration(days: 3))), 3);
+    });
+
+    test('nothing to repeat: no set yet, or it is older than a week', () async {
+      expect(await DailySetStore.lastSet(_catalog(), now: _now), isNull);
+      await DailySetStore.saveLastSet(_build(input), input, now: _now);
+      expect(await DailySetStore.lastSet(_catalog(), now: _now.add(const Duration(days: 7))), isNotNull);
+      expect(await DailySetStore.lastSet(_catalog(), now: _now.add(const Duration(days: 8))), isNull);
+    });
+
+    test('an audio that left the catalog means nothing is offered', () async {
+      final set = _build(input);
+      await DailySetStore.saveLastSet(set, input, now: _now);
+      final gone = set.items.firstWhere((i) => i.audioItem != null).audioItem!.docId;
+      final catalog = _catalog().where((a) => a.docId != gone).toList();
+      expect(await DailySetStore.lastSet(catalog, now: _now), isNull);
+    });
+
+    test('a person who is no longer on the paid plan is not offered what they cannot play', () async {
+      final paid = _build(input);
+      await DailySetStore.saveLastSet(paid, input, now: _now);
+      expect(await DailySetStore.lastSet(_catalog(), free: true, now: _now), isNull);
+      // A free set (panic audio and breathing only) can be repeated on the free plan.
+      const calm = SetInput(hard: 3, energy: 1, minutes: 7);
+      final free = _build(calm, free: true);
+      await DailySetStore.saveLastSet(free, calm, now: _now);
+      final back = await DailySetStore.lastSet(_catalog(), free: true, now: _now);
+      expect(back, isNotNull);
+      expect(back!.set.items.every((i) => i.audioItem == null || DailySetBuilder.freeGroups.contains(i.audioItem!.group)),
+          isTrue);
+    });
+
+    test('"another one" is what gets repeated, and one button erases it', () async {
+      final set = _build(input);
+      final i = set.items.indexWhere((x) => x.audioItem != null);
+      final other = DailySetBuilder.replacement(
+          input: input,
+          catalog: _catalog(),
+          marks: const [],
+          recent: const {},
+          now: _now,
+          maxMinutes: set.items[i].minutes,
+          exclude: {for (final x in set.items) if (x.audioItem != null) x.audioItem!.docId})!;
+      final items = List<SetItem>.from(set.items)..[i] = other;
+      await DailySetStore.saveLastSet(DailySet(items), input, now: _now);
+      final back = (await DailySetStore.lastSet(_catalog(), now: _now))!;
+      expect(back.set.items[i].key, other.key);
+      expect(back.set.items[i].key, isNot(set.items[i].key));
+      await DailySetStore.clear();
+      expect(await DailySetStore.lastSet(_catalog(), now: _now), isNull);
+    });
+  });
 }

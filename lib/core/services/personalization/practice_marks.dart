@@ -24,6 +24,9 @@ class PracticeKind {
   static const audio = 'audio';
   static const breath = 'breath';
   static const course = 'course';
+
+  /// The small self-compassion / activation steps of the daily set.
+  static const step = 'step';
 }
 
 /// Four parts of the day, the same everywhere in the personalization code.
@@ -149,6 +152,9 @@ class PracticeMarks {
 
   // Writes are chained so two quick taps never overwrite each other.
   static Future<void> _tail = Future.value();
+
+  /// For tests: forgets a write chain left over from an earlier test's zone.
+  static void resetWritesForTest() => _tail = Future.value();
 
   static Future<List<PracticeMark>> all() async {
     try {

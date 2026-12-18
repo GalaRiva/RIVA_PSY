@@ -7,6 +7,14 @@ import 'repository.dart';
 
 class K22Controller extends GetxController {
 
+  /// Where the entries come from; replaced in tests (the box needs Hive).
+  final Future<List<EventModel>> Function()? loader;
+
+  K22Controller({this.loader});
+
+  /// Sphere the picker should slide to (set after the person adds their own).
+  String? focusGroup;
+
   final _repo = K22Repo();
 
   final searchController = TextEditingController();
@@ -45,6 +53,6 @@ class K22Controller extends GetxController {
   }
 
   Future<List<EventModel>> initCurrentEventList () async {
-    return _repo.getEvent();
+    return loader != null ? loader!() : _repo.getEvent();
   }
 }

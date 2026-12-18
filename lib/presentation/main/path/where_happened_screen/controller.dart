@@ -9,6 +9,14 @@ class K25Controller extends GetxController {
 
   final _repo = K25Repo();
 
+  /// Where the places come from; replaced in tests (the box needs Hive).
+  final Future<List<EventModel>> Function()? loader;
+
+  K25Controller({this.loader});
+
+  /// Sphere the picker should slide to (set after the person adds their own).
+  String? focusGroup;
+
   final searchController = TextEditingController();
   final addEventController = TextEditingController();
 
@@ -44,6 +52,6 @@ class K25Controller extends GetxController {
   }
 
   Future<List<EventModel>> initCurrentEventList () async {
-    return _repo.getEvent();
+    return loader != null ? loader!() : _repo.getEvent();
   }
 }

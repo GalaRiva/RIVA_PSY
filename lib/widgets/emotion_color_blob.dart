@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/models/event_model.dart';
 
 /// Premium redesign: emotions are shown as abstract color blobs instead of
 /// face icons, and the same color drives the emotion's slice/bar in the
@@ -191,6 +192,7 @@ const Map<String, Color> _positiveSpectrum = {
   'identity': Color(0xFFFFC82A), // Идентичность
   'pride': Color(0xFFD99058), // Гордость
   'patriotism': Color(0xFFCB6D51), // Патриотизм
+  'reliability': Color(0xFFB8860B), // Надёжность (the family of support)
 };
 
 // Neutral list (what_emotion_screen/repository.dart's standardEventListThree)
@@ -293,7 +295,7 @@ final Map<String, _PositiveColorFamily> _positiveKeyFamily = {
     'excitement', 'anticipation2', 'anticipation', 'interest'
   ]) k: _PositiveColorFamily.turquoiseCyan,
   for (final k in [
-    'self-worth', 'identity', 'pride', 'patriotism'
+    'self-worth', 'identity', 'pride', 'patriotism', 'reliability'
   ]) k: _PositiveColorFamily.goldBronze,
 };
 
@@ -328,6 +330,14 @@ int _hash(String key) =>
 /// together by family in the order the user specified (red, purple, blue,
 /// green, brown, yellow, gray); everything else sorts after all of them,
 /// keeping its original relative order.
+/// Index (0..6, in the order of the families) of the colour family of a
+/// negative emotion, or null for anything that is not in the hand-picked list
+/// (what the person added themselves).
+int? negativeEmotionFamilyIndex(String key) => _negativeKeyFamily[key]?.index;
+
+/// Same for the positive emotions.
+int? positiveEmotionFamilyIndex(String key) => _positiveKeyFamily[key]?.index;
+
 int emotionFamilySortKey(String key) =>
     _negativeKeyFamily[key]?.index ?? _NegativeColorFamily.values.length;
 
@@ -350,8 +360,8 @@ int neutralConceptSortKey(String key) =>
 /// don't self-encode a mood, so `categoryFallback` (the EmotionInDayEvent
 /// category the whole batch was fetched under) is used instead.
 EmotionMood moodForKey(String key, EmotionMood categoryFallback) {
-  if (key.endsWith('_positive') || key.endsWith('_+')) return EmotionMood.positive;
-  if (key.endsWith('_negative') || key.endsWith('_-')) return EmotionMood.negative;
+  if (key.endsWith('_positive') || key.endsWith('_+') || kNeutralPositiveKeys.contains(key)) return EmotionMood.positive;
+  if (key.endsWith('_negative') || key.endsWith('_-') || kNeutralNegativeKeys.contains(key)) return EmotionMood.negative;
   return categoryFallback;
 }
 
@@ -371,8 +381,8 @@ EmotionMood? emotionSpectrumMood(String key) {
   if (_negativeSpectrum.containsKey(key)) return EmotionMood.negative;
   if (_positiveSpectrum.containsKey(key)) return EmotionMood.positive;
   if (_neutralSpectrum.containsKey(key)) {
-    if (key.endsWith('_positive') || key.endsWith('_+')) return EmotionMood.positive;
-    if (key.endsWith('_negative') || key.endsWith('_-')) return EmotionMood.negative;
+    if (key.endsWith('_positive') || key.endsWith('_+') || kNeutralPositiveKeys.contains(key)) return EmotionMood.positive;
+    if (key.endsWith('_negative') || key.endsWith('_-') || kNeutralNegativeKeys.contains(key)) return EmotionMood.negative;
   }
   return null;
 }

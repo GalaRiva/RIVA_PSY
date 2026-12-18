@@ -3,141 +3,64 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/desires/bloc/bloc.dart';
-import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/desires/widgets/set_date_dialog.dart';
 import 'package:riva_psy/presentation/records/calendar_add_screen/k51_screen.dart';
-import 'package:riva_psy/widgets/custom_button.dart';
-import 'package:riva_psy/widgets/custom_text_form_field.dart';
+import 'package:riva_psy/theme/app_colors.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/widgets/course_ui.dart';
 
 import '../../../../../../core/utils/image_constant.dart';
-import '../../../../../../core/utils/size_utils.dart';
-import '../../../../../../theme/app_style.dart';
+import 'package:riva_psy/widgets/calm_ui.dart';
+import 'set_date_dialog.dart';
 
 class DesireStageThirdPage extends StatelessWidget {
+  const DesireStageThirdPage({Key? key}) : super(key: key);
 
-  const DesireStageThirdPage({Key? key,})
-      : super(key: key);
+  void _later(BuildContext context) {
+    final bloc = context.read<DesiresBloc>();
+    final navigator = Navigator.of(context);
+    showLaterSheet(
+      context,
+      confirm: () => bloc.add(DesiresEvent.executeNewDesire()),
+      setDate: () {
+        navigator
+            .push(MaterialPageRoute(
+                builder: (_) => K51Screen(
+                      title: 'schedule_desire'.tr(),
+                      widget: SvgPicture.asset(ImageConstant.desireHeartSVG),
+                      onTap: (value) => Navigator.pop(context, value),
+                    )))
+            .then((value) {
+          if (value != null) bloc.add(DesiresEvent.executeNewDesire(dateTime: value));
+        });
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: Container(
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: Colors.white, width: 1)),
-        padding: EdgeInsets.all(10),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'desires_stage'.tr(args: ['3']),
-                  style: AppStyle.txtSFProDisplayLight16,
-                ),
-                Text(
-                  DateFormat('dd.MM.yy').format(DateTime.now()),
-                  style: AppStyle.txtSFProDisplayLight16,
-                ),
-              ],
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  width: 26,
-                  height: 1,
-                  color: Colors.white,
-                ),
-                Container(
-                  width: 26,
-                  height: 1,
-                  color: Colors.white,
-                ),
-              ],
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Text(
-              'i_can_fulfill_this_desire'.tr(),
-              style: AppStyle.txtSFProDisplayLight12.copyWith(fontSize: getFontSize(14)),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            AspectRatio(
-                aspectRatio: 300 / 316,
-                child: Image.asset(
-                  ImageConstant.desires3PNG,
-                  fit: BoxFit.fill,
-                )),
-            SizedBox(
-              height: 20,
-            ),
-
-            Text(
-              'if_love_apples'.tr(),
-              style: AppStyle.txtSFProDisplayLight12.copyWith(fontSize: getFontSize(14)),
-            ),
-
-            SizedBox(
-              height: 20,
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: CustomButton(
-                    text: 'executed'.tr().toUpperCase(),
-                    onTap: () {
-                      context.read<DesiresBloc>().add(DesiresEvent.executeNewDesire());
-                    },
-                  ),
-                ),
-                SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  child: CustomButton(
-                    text: 'later'.tr().toUpperCase(),
-                    onTap: () {
-                    
-                      showDialog(context: context, builder: (_) => SetDateDialog(
-                        confirm: () {
-                          context.read<DesiresBloc>().add(DesiresEvent.executeNewDesire());
-                          Navigator.pop(context);
-
-                        }, setDate: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_) =>  K51Screen(title: 'schedule_desire'.tr(), widget: SvgPicture.asset(ImageConstant.desireHeartSVG), onTap: (_) {
-                          Navigator.pop(context, _);
-                        },))).then((value){
-                          if(value != null) {
-                            context.read<DesiresBloc>().add(DesiresEvent.executeNewDesire(dateTime: value));
-                            Navigator.pop(context);
-                          }
-                        });
-                      },
-                      ));
-                    },
-                  ),
-                )
-              ],
-            ),
-            SizedBox(height: 10,),
-            CustomButton(
-              width: double.infinity,
-              text: 'save_desire'.tr().toUpperCase(),
-              onTap: () {
-                context.read<DesiresBloc>().add(DesiresEvent.executeNewDesire());
-
-              },
-            )
-          ],
+    return DesireFrame(
+      body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const DesireStepHeader(step: 3),
+        const SizedBox(height: 22),
+        Text('i_can_fulfill_this_desire'.tr(), style: deTitle()),
+        const SizedBox(height: 18),
+        const DesireHero(asset: ImageConstant.desires3PNG, aspect: 300 / 316, maxHeight: 360),
+        const SizedBox(height: 18),
+        // What to do if it cannot be done now: this opens with "Later".
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(color: AppColors.primaryLight.withOpacity(0.55), borderRadius: BorderRadius.circular(20)),
+          child: FoldText(text: 'if_desire_concerns'.tr().trim(), maxLines: 2, style: deQuiet().copyWith(fontSize: 14.5)),
         ),
-      ),
+      ]),
+      actions: Column(mainAxisSize: MainAxisSize.min, children: [
+        CapsuleButton(
+          label: 'executed'.tr(),
+          onTap: () => context.read<DesiresBloc>().add(DesiresEvent.executeNewDesire()),
+        ),
+        const SizedBox(height: 10),
+        CapsuleButton(label: 'later'.tr(), outlined: true, onTap: () => _later(context)),
+      ]),
     );
   }
 }

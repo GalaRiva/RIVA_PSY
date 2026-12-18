@@ -1,3 +1,4 @@
+import 'package:riva_psy/core/services/personalization/daily_set.dart';
 import 'package:riva_psy/core/utils/audio_cover_map.dart';
 
 import '../models/course.dart';
@@ -73,4 +74,63 @@ CourseTool? urgeTool(Course c) {
 DateTime tomorrowMorning([DateTime? now]) {
   final n = now ?? DateTime.now();
   return DateTime(n.year, n.month, n.day + 1, 9);
+}
+
+/// The step of a program that a daily set may offer next.
+class ProgramStepOffer {
+  final Course course;
+  final CourseStep step;
+  final int index;
+  const ProgramStepOffer(this.course, this.step, this.index);
+
+  SetProgramStep toSetStep() => SetProgramStep(
+      courseId: course.id,
+      stepId: step.id,
+      title: step.title,
+      courseTitle: course.cardTitle.isNotEmpty ? course.cardTitle : course.title,
+      minutes: step.minutes);
+}
+
+/// The step of the program the person is going through that is worth offering
+/// inside today's set: a numbered, ordinary step (no night box, no toolbox
+/// step) that is not finished and that the program lets them open now. A step
+/// already started comes first; otherwise the first one in order. Only
+/// programs they have really begun count, the one touched most recently wins.
+/// Null when there is none. [progress] is each program's progress by course id.
+ProgramStepOffer? programStepForSet(List<Course> courses, Map<String, CourseProgress> progress, {DateTime? now}) {
+  ProgramStepOffer? best;
+  String bestDay = '';
+  for (final c in courses) {
+    final p = progress[c.id];
+    if (p == null) continue;
+    final begun = p.steps.values.any((s) => s.started || s.complete);
+    if (!begun) continue;
+    ProgramStepOffer? pick;
+    for (var i = 0; i < c.steps.length; i++) {
+      final st = c.steps[i];
+      if (st.number == null || st.special != null || st.night || st.alwaysAvailable) continue;
+      if (p.step(st.id).complete) continue;
+      if (stepBlock(c, p, st) != StepBlock.none) continue;
+      if (p.step(st.id).started) {
+        pick = ProgramStepOffer(c, st, i);
+        break;
+      }
+      pick ??= ProgramStepOffer(c, st, i);
+    }
+    if (pick == null) continue;
+    // Most recent day anything was opened or finished in this program.
+    var day = '';
+    for (final k in p.opened.keys) {
+      if (k.compareTo(day) > 0) day = k;
+    }
+    for (final s in p.steps.values) {
+      final d = s.completedOn;
+      if (d != null && d.compareTo(day) > 0) day = d;
+    }
+    if (best == null || day.compareTo(bestDay) > 0) {
+      best = pick;
+      bestDay = day;
+    }
+  }
+  return best;
 }

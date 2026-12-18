@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_catalog.dart';
+import 'care_steps.dart';
 import 'practice_insights.dart';
 import 'practice_marks.dart';
 import 'practice_signals.dart';
@@ -45,9 +46,33 @@ class SetInput {
   }
 }
 
+/// The next step of a program the person is already going through (kept as
+/// plain texts, so the set does not depend on the course screens).
+class SetProgramStep {
+  final String courseId;
+  final String stepId;
+  final String title;
+  final String courseTitle;
+  final int minutes;
+  const SetProgramStep(
+      {required this.courseId,
+      required this.stepId,
+      required this.title,
+      required this.courseTitle,
+      required this.minutes});
+}
+
 class SetItem {
   static const breath = 'breath';
   static const audio = 'audio';
+
+  /// The next step of a program the person is going through. Optional, like
+  /// [write]: it has its own button and does not hold the set open.
+  static const program = 'program';
+
+  /// A small self-compassion / activation step (see `care_steps.dart`).
+  /// Optional like [write]: it does not hold the set open.
+  static const care = 'care';
 
   /// An optional short writing practice at the end of a longer set.
   static const write = 'write';
@@ -64,9 +89,20 @@ class SetItem {
   /// `desires` or `happiness`.
   final String? writeKind;
   final String? topic;
-  const SetItem(this.type, this.minutes, {this.audioItem, this.reason = '', this.writeKind, this.topic});
 
-  String get key => type == audio ? audioItem!.docId : type;
+  /// For `program`: which step.
+  final SetProgramStep? programStep;
+
+  /// For `care`: which step.
+  final String? careId;
+  const SetItem(this.type, this.minutes,
+      {this.audioItem, this.reason = '', this.writeKind, this.topic, this.programStep, this.careId});
+
+  String get key => type == audio
+      ? audioItem!.docId
+      : (type == program
+          ? 'program:${programStep!.courseId}:${programStep!.stepId}'
+          : (type == care ? 'care:$careId' : type));
 }
 
 class DailySet {
@@ -126,6 +162,19 @@ class DailySetBuilder {
     // No topic of its own: «Желания» and «Счастье в фокусе» take turns by day.
     return SetItem(SetItem.write, writeMinutes, writeKind: now.day.isEven ? 'desires' : 'happiness');
   }
+
+  /// A program step goes into a set only when it can be done calmly: 15
+  /// minutes or more, left for the step itself plus at least six more (breathing
+  /// and one short audio), some energy, not "very hard" or restless, never in a
+  /// panic and never on the free plan.
+  static bool programFits(SetInput input, SetProgramStep step, {bool free = false}) =>
+      !free &&
+      input.minutes >= 15 &&
+      input.energy >= 2 &&
+      !needsCalm(input) &&
+      input.emotion != 'panic' &&
+      step.minutes >= 1 &&
+      step.minutes <= input.minutes - 6;
 
   static const _veryHardGroups = {
     'panic': 1.0, 'fear2': 0.8, 'meditation': 0.7, 'sorrow': 0.6, 'loneliness': 0.6, 'lostness': 0.5,
@@ -271,16 +320,24 @@ class DailySetBuilder {
     Set<String> exclude = const {},
     int variant = 0,
     bool writing = false,
+    SetProgramStep? program,
+    String? careStep,
     PracticeSignals signals = PracticeSignals.none,
   }) {
     final cands = candidates(input, catalog, free: free, signals: signals).where((a) => !exclude.contains(a.docId)).toList();
     final scored = {for (final a in cands) a.docId: _score(a, input, marks, recent, diary, now, variant, signals)};
     cands.sort((a, b) => scored[b.docId]!.compareTo(scored[a.docId]!));
 
+    // The next program step, when the person is in a program and it fits, takes
+    // the place of the writing practice.
+    final prog = (program != null && programFits(input, program, free: free)) ? program : null;
+    // A small care step (free for everyone) takes the writing practice's place.
+    final care = (careStep != null && prog == null && CareSteps.fits(input, careStep)) ? careStep : null;
     // The writing practice opens only with a subscription, so never on free.
-    final write = (writing && !free) ? writingFor(input, now) : null;
-    // Its minutes are set aside before the audios are chosen.
-    final minutes = input.minutes - (write == null ? 0 : writeMinutes);
+    final write = (writing && !free && prog == null && care == null) ? writingFor(input, now) : null;
+    // Their minutes are set aside before the audios are chosen.
+    final minutes = input.minutes -
+        (prog?.minutes ?? (care != null ? CareSteps.minutes[care]! : (write == null ? 0 : writeMinutes)));
     final items = <SetItem>[];
     var used = 0;
 
@@ -321,13 +378,31 @@ class DailySetBuilder {
     }
     if (items.isEmpty) items.add(const SetItem(SetItem.breath, breathMinutes));
     if (write != null) items.add(write);
+    if (prog != null) items.add(SetItem(SetItem.program, prog.minutes, programStep: prog, reason: 'program'));
+    if (care != null) items.add(SetItem(SetItem.care, CareSteps.minutes[care]!, careId: care));
     return DailySet(items, freeOnly: free);
   }
+}
+
+/// A set the person had before, offered again ("the same as yesterday").
+class SavedSet {
+  final DailySet set;
+  final SetInput input;
+  final DateTime at;
+  const SavedSet(this.set, this.input, this.at);
+
+  /// Calendar days between the day it was made and [now] (0 = today).
+  int daysAgo(DateTime now) =>
+      DateTime(now.year, now.month, now.day).difference(DateTime(at.year, at.month, at.day)).inDays;
 }
 
 /// Everything the set remembers, on this phone only.
 class DailySetStore {
   static const _lastKey = 'pers_set_last_v1';
+  static const _lastSetKey = 'pers_set_last_items_v1';
+
+  /// How long a set can be repeated.
+  static const repeatForDays = 7;
   static const _recentKey = 'pers_set_recent_v1';
 
   static Future<SetInput?> last() async {
@@ -344,6 +419,87 @@ class DailySetStore {
   static Future<void> saveLast(SetInput input) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastKey, jsonEncode(input.toJson()));
+  }
+
+  /// Remembers the set the person ended up with (after any "another one"),
+  /// so it can be offered again. Only the audio ids are kept, not the texts.
+  static Future<void> saveLastSet(DailySet set, SetInput input, {DateTime? now}) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+        _lastSetKey,
+        jsonEncode({
+          'at': (now ?? DateTime.now()).millisecondsSinceEpoch,
+          'in': input.toJson(),
+          'items': [
+            for (final i in set.items)
+              {
+                't': i.type,
+                'm': i.minutes,
+                if (i.audioItem != null) 'd': i.audioItem!.docId,
+                if (i.reason.isNotEmpty) 'r': i.reason,
+                if (i.writeKind != null) 'k': i.writeKind,
+                if (i.topic != null) 'p': i.topic,
+                if (i.programStep != null) 'c': i.programStep!.courseId,
+                if (i.programStep != null) 's': i.programStep!.stepId,
+                if (i.careId != null) 'i': i.careId,
+              }
+          ],
+        }));
+  }
+
+  /// The last set, rebuilt from [catalog] ([programStep] finds a program step
+  /// by ids and returns null when it is no longer offered); null when there is none, it is
+  /// older than [repeatForDays], an audio is gone from the catalog, or it holds
+  /// something the free plan does not open (so a repeat never offers what the
+  /// person can no longer play).
+  static Future<SavedSet?> lastSet(List<CatalogAudio> catalog,
+      {bool free = false,
+      DateTime? now,
+      SetProgramStep? Function(String courseId, String stepId)? programStep}) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_lastSetKey);
+      if (raw == null) return null;
+      final m = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      final at = DateTime.fromMillisecondsSinceEpoch((m['at'] as num).toInt());
+      final today = now ?? DateTime.now();
+      if (today.difference(at) > const Duration(days: repeatForDays)) return null;
+      final input = SetInput.fromJson(m['in']);
+      if (input == null) return null;
+      final byId = {for (final a in catalog) a.docId: a};
+      final items = <SetItem>[];
+      for (final e in (m['items'] as List)) {
+        final it = Map<String, dynamic>.from(e as Map);
+        final type = it['t'] as String;
+        final minutes = (it['m'] as num).toInt();
+        if (type == SetItem.audio) {
+          final a = byId[it['d']];
+          if (a == null) return null;
+          if (free && !DailySetBuilder.freeGroups.contains(a.group)) return null;
+          items.add(SetItem(type, a.minutes, audioItem: a, reason: (it['r'] as String?) ?? ''));
+        } else if (type == SetItem.write) {
+          if (free) return null;
+          items.add(SetItem(type, minutes, writeKind: it['k'] as String?, topic: it['p'] as String?));
+        } else if (type == SetItem.breath) {
+          items.add(SetItem(type, minutes));
+        } else if (type == SetItem.care) {
+          final id = it['i'] as String?;
+          if (id == null || !CareSteps.fits(input, id)) continue;
+          items.add(SetItem(type, CareSteps.minutes[id]!, careId: id));
+        } else if (type == SetItem.program) {
+          // The step is looked up in today's courses: if it is done already,
+          // not found, or the plan is free, that item is left out (the rest stays).
+          final step = free ? null : programStep?.call((it['c'] as String?) ?? '', (it['s'] as String?) ?? '');
+          if (step != null) items.add(SetItem(type, step.minutes, programStep: step, reason: 'program'));
+        } else {
+          return null;
+        }
+      }
+      if (items.isEmpty) return null;
+      return SavedSet(DailySet(items, freeOnly: free), input, at);
+    } catch (_) {
+      return null;
+    }
   }
 
   /// docId -> when it was last started (kept for a week).
@@ -371,6 +527,7 @@ class DailySetStore {
   static Future<void> clear() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_lastKey);
+    await prefs.remove(_lastSetKey);
     await prefs.remove(_recentKey);
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/utils/haptics.dart';
 
 import '../../../core/models/event_model.dart';
 import '../../../core/utils/color_constant.dart';
@@ -61,7 +62,12 @@ class EventCard extends StatelessWidget {
     // their own bounds, wrecking the whole grid.
     final iconHeight = iconSizeOverride ?? ((cardHeight ?? 150) * 66 / 150);
     return InkWell(
-      onTap: onTap,
+      onTap: onTap == null
+          ? null
+          : () {
+              Haptics.select();
+              onTap!();
+            },
       child: Container(
         // Was a fixed `height: cardHeight` — with iconSizeOverride pushing
         // the icon well past the size that formula originally budgeted

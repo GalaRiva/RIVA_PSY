@@ -1,6 +1,11 @@
 import 'package:riva_psy/core/utils/app_text_localizer.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+/// The neutral pairs whose keys do not end in _positive/_+ or _negative/_-
+/// (Ажиотаж and Волнение): which side each one is on.
+const kNeutralPositiveKeys = {'excitement_over', 'excitement_up'};
+const kNeutralNegativeKeys = {'excitement_down', 'excitement_down2'};
+
 class EventModel {
    String name;
    String svgPath;
@@ -28,13 +33,13 @@ class EventModel {
   // trailing +/- character on `name` (see K27Controller.updateCurrentEventList).
   bool get isNeutralPositive {
     final k = key;
-    if (k != null) return k.endsWith('_positive') || k.endsWith('_+');
+    if (k != null) return k.endsWith('_positive') || k.endsWith('_+') || kNeutralPositiveKeys.contains(k);
     return name.trim().endsWith('+');
   }
 
   bool get isNeutralNegative {
     final k = key;
-    if (k != null) return k.endsWith('_negative') || k.endsWith('_-');
+    if (k != null) return k.endsWith('_negative') || k.endsWith('_-') || kNeutralNegativeKeys.contains(k);
     return name.trim().endsWith('-');
   }
 
