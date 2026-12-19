@@ -111,9 +111,9 @@ class WorkingOutIrrationalTab extends StatelessWidget {
       case WorkingOutIrrationalStage.alternativeThought:
         return AlternativeRecordPage();
       case WorkingOutIrrationalStage.recordDo:
-        return RecordPage(initWhyThisText: state.spendRecordModel?.whyThisDo ?? '', initAlternativeText: state.spendRecordModel?.alternativeDo ?? '',);
+        return RecordPage(key: const ValueKey('recordDo'), initWhyThisText: state.spendRecordModel?.whyThisDo ?? '', initAlternativeText: state.spendRecordModel?.alternativeDo ?? '',);
         case WorkingOutIrrationalStage.recordThought:
-        return RecordPage(initWhyThisText: state.spendRecordModel?.whyThisThoughts ?? '', initAlternativeText: state.spendRecordModel?.alternativeThoughts ?? '',);
+        return RecordPage(key: const ValueKey('recordThought'), initWhyThisText: state.spendRecordModel?.whyThisThoughts ?? '', initAlternativeText: state.spendRecordModel?.alternativeThoughts ?? '',);
       case WorkingOutIrrationalStage.gratitude:
         return GratitudePage();
       default:

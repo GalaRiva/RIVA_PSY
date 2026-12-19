@@ -13,7 +13,7 @@ abstract class AppColors {
   static const Color screenWarm = Color(0xFFF6F4F0);
 
   static const Color textPrimary = Color(0xFF1A1C1E);
-  static const Color textSecondary = Color(0xFF7A8287);
+  static const Color textSecondary = Color(0xFF646C71); // 4.5:1 or better on every app background
 
   /// The app's violet, used sparingly as a second accent for variety (the
   /// "first steps" strip, the "О себе" card) — never for primary actions.

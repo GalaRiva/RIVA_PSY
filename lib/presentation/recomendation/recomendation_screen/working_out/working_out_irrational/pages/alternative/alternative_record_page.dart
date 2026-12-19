@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/working_out_irrational/pages/gratitude/gratitude_page.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/working_out_irrational/widgets/record_card.dart';
 
 import '../../bloc/cubit.dart';
@@ -13,34 +12,34 @@ class AlternativeRecordPage extends WorkingOutWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<WorkingOutIrrationalCubit>();
     return SingleChildScrollView(
-      child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: RecordCard(
-            onButtonTap: () {
-              if(cubit.state.stage == WorkingOutIrrationalStage.alternativeThought)
-              cubit.goToNextState(WorkingOutIrrationalStage.challengeDo);
-              else {
-                cubit.updateDayEvents();
-                cubit.goToNextState(WorkingOutIrrationalStage.initialStage);
+      padding: const EdgeInsets.fromLTRB(20, 6, 20, 40),
+      child: RecordCard(
+        onButtonTap: () {
+          if (cubit.state.stage == WorkingOutIrrationalStage.alternativeThought) {
+            cubit.goToNextState(WorkingOutIrrationalStage.challengeDo);
+          } else {
+            cubit.updateDayEvents();
+            cubit.goToNextState(WorkingOutIrrationalStage.initialStage);
 
-                if(cubit.spentRecordsToday >= 3) {
-                  showDialog(
-                      useSafeArea: false,
-                      context: context, builder: (_) => RelaxDialog());
-                }
-              }
-            },
-            mode: AlternativeRecordCardMode(dayEventModel: cubit.state.dayEventModel!, spentRecordModel: cubit.state.spendRecordModel!, onRedoTap: () => cubit.goToNextState( cubit.state.stage == WorkingOutIrrationalStage.alternativeThought
-                ? WorkingOutIrrationalStage.recordThought
-                : WorkingOutIrrationalStage.recordDo)),
-            dataType: cubit.state.stage == WorkingOutIrrationalStage.alternativeThought
-                ? RecordCardDataType.Thought
-                : RecordCardDataType.Do,
-          )),
+            if (cubit.spentRecordsToday >= 3) {
+              showDialog(useSafeArea: false, context: context, builder: (_) => RelaxDialog());
+            }
+          }
+        },
+        mode: AlternativeRecordCardMode(
+            dayEventModel: cubit.state.dayEventModel!,
+            spentRecordModel: cubit.state.spendRecordModel!,
+            onRedoTap: () => cubit.goToNextState(
+                cubit.state.stage == WorkingOutIrrationalStage.alternativeThought
+                    ? WorkingOutIrrationalStage.recordThought
+                    : WorkingOutIrrationalStage.recordDo)),
+        dataType: cubit.state.stage == WorkingOutIrrationalStage.alternativeThought
+            ? RecordCardDataType.Thought
+            : RecordCardDataType.Do,
+      ),
     );
   }
 
   @override
-  WorkingOutIrrationalStage stage() =>
-      WorkingOutIrrationalStage.alternativeThought;
+  WorkingOutIrrationalStage stage() => WorkingOutIrrationalStage.alternativeThought;
 }

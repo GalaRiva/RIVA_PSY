@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/core/models/day_event_model.dart';
+import 'package:riva_psy/theme/app_colors.dart';
+import 'package:riva_psy/widgets/calm_ui.dart';
 import 'package:riva_psy/widgets/custom_button.dart';
 import 'package:sleek_circular_slider/sleek_circular_slider.dart';
 
@@ -133,19 +135,13 @@ class RecordTextButton extends StatelessWidget {
                 });
           }
         },
-        child: Row(
-          children: [Text('${'diary_entry_label'.tr()} ${dayEventModel.date!.format('dd.MM.yy')}', style: AppStyle.txtSFProDisplayLight16Cyan700,), SizedBox(width: 5,) ,CustomImageView(
-              svgPath: ImageConstant
-                  .rightArrow,
-              color: ColorConstant.cyan700,
-              height:
-              getVerticalSize(
-                  8),
-              width:
-              getHorizontalSize(
-                  4),
-              margin: getMargin(
-                  bottom: 3)),],
+        // "Entry of 12.12.26 ›": a quiet link with a 48 dp target.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text('${'diary_entry_label'.tr()} ${dayEventModel.date!.format('dd.MM.yy')}', style: deLabel()),
+            const Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.primary),
+          ]),
         ));
   }
 

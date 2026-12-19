@@ -63,13 +63,23 @@ class PathSpherePage extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          GestureDetector(
-                            onTap: () => Navigator.pop(context),
-                            behavior: HitTestBehavior.opaque,
-                            child: Padding(
-                              padding: getPadding(right: 4),
-                              child: Icon(Icons.chevron_left_rounded,
-                                  size: getSize(32), color: ColorConstant.gray800),
+                          Semantics(
+                            button: true,
+                            label: 'back'.tr(),
+                            excludeSemantics: true,
+                            child: GestureDetector(
+                              onTap: () => Navigator.pop(context),
+                              behavior: HitTestBehavior.opaque,
+                              // A 48 x 48 dp target around the arrow.
+                              child: SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Icon(Icons.chevron_left_rounded,
+                                      size: getSize(32), color: ColorConstant.gray800),
+                                ),
+                              ),
                             ),
                           ),
                           Expanded(

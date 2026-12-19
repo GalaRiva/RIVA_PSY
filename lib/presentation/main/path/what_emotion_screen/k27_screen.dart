@@ -155,9 +155,8 @@ class _PaletteSwitch extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
       child: Container(
-        height: 42,
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: const Color(0xFFEDEFEF), borderRadius: BorderRadius.circular(21)),
+        height: 48,
+        decoration: BoxDecoration(color: const Color(0xFFEDEFEF), borderRadius: BorderRadius.circular(24)),
         child: Row(
           children: [
             for (final n in numbers)
@@ -169,13 +168,16 @@ class _PaletteSwitch extends StatelessWidget {
                     key: Key('pal_$n'),
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onPick(n),
+                    // The whole 48 dp height takes the tap; the lifted part
+                    // sits 3 dp inside it.
                     child: AnimatedContainer(
                       duration: still ? Duration.zero : const Duration(milliseconds: 200),
                       alignment: Alignment.center,
+                      margin: const EdgeInsets.all(3),
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       decoration: BoxDecoration(
                         color: n == current ? Colors.white : Colors.transparent,
-                        borderRadius: BorderRadius.circular(18),
+                        borderRadius: BorderRadius.circular(21),
                         boxShadow: n == current
                             ? [BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 6, offset: const Offset(0, 2))]
                             : const [],

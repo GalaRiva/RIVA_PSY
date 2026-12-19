@@ -36,6 +36,7 @@ class _Header extends StatelessWidget {
         Expanded(child: Padding(padding: const EdgeInsets.only(top: 6), child: Text(title, style: deTitle().copyWith(fontSize: 23)))),
         IconButton(
           key: const Key('quest_close'),
+          tooltip: 'close'.tr(),
           onPressed: () => Navigator.pop(context),
           icon: const Icon(Icons.close_rounded, color: AppColors.textSecondary),
         ),

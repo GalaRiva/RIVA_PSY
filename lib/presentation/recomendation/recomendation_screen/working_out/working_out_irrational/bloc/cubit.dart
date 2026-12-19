@@ -13,8 +13,9 @@ import '../../../../../../../core/user_data/user.dart';
 import 'state.dart';
 
 class WorkingOutIrrationalCubit extends Cubit<WorkingOutIrrationalState> {
-  WorkingOutIrrationalCubit()
-      : super(WorkingOutIrrationalState(
+  WorkingOutIrrationalCubit({WorkingOutRepo? repo})
+      : _repo = repo ?? WorkingOutRepo(),
+        super(WorkingOutIrrationalState(
             stage: WorkingOutIrrationalStage.initialStage, loading: true));
 
   SpentRecordModel? _currentSpentRecordModel;
@@ -59,7 +60,7 @@ class WorkingOutIrrationalCubit extends Cubit<WorkingOutIrrationalState> {
   late List<SpentRecordModel> _spentRecordModels;
   DayEventModel? selectedDayEventModel;
 
-  final _repo = WorkingOutRepo();
+  final WorkingOutRepo _repo;
 
   void fillSpendRecordModel(
       {String? whyThisThoughts,

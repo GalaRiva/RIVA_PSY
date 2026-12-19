@@ -2631,5 +2631,6 @@
   "quest_restart": "Empezar de nuevo",
   "quest_gap": "Hubo una pausa, y no pasa nada. Empezamos de nuevo, sin prisa.",
   "quest_day_of": "Día {} de 3",
-  "quest_rules": "Las reglas"
+  "quest_rules": "Las reglas",
+  "distortion_details": "Qué significa"
 }

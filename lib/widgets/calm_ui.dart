@@ -87,19 +87,28 @@ class DesireChip extends StatelessWidget {
         button: true,
         label: label,
         excludeSemantics: true,
+        // The pill looks as before; the target around it is a full 48 dp tall.
         child: Material(
-          color: AppColors.primaryLight,
-          shape: const StadiumBorder(),
+          color: Colors.transparent,
           child: InkWell(
             customBorder: const StadiumBorder(),
             onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 18, 10),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(icon, size: 19, color: AppColors.primary),
-                const SizedBox(width: 7),
-                Flexible(child: Text(label, style: deLabel().copyWith(fontSize: 14.5))),
-              ]),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Center(
+                widthFactor: 1,
+                child: DecoratedBox(
+                  decoration: const ShapeDecoration(color: AppColors.primaryLight, shape: StadiumBorder()),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 18, 10),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(icon, size: 19, color: AppColors.primary),
+                      const SizedBox(width: 7),
+                      Flexible(child: Text(label, style: deLabel().copyWith(fontSize: 14.5))),
+                    ]),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -191,8 +200,9 @@ class _FoldToggle extends StatelessWidget {
   Widget build(BuildContext context) => InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+        // At least 48 dp tall: the smallest comfortable thing to hit.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Text(open ? 'show_less'.tr() : (label ?? 'show_more'.tr()), style: deLabel()),
             const SizedBox(width: 2),
@@ -203,17 +213,35 @@ class _FoldToggle extends StatelessWidget {
       );
 }
 
+/// Splits a block of questions into the first one and the rest ("" if there is
+/// no more): the first stays in sight, the rest can fold away.
+List<String> splitFirstQuestion(String raw) {
+  final full = raw.replaceAll('\u2028', '\n').replaceAll('\u00a0', ' ').trim();
+  final cut = full.indexOf('?');
+  if (cut < 0) return [full, ''];
+  final rest = full
+      .substring(cut + 1)
+      .split('\n')
+      .map((e) => e.trim())
+      .where((e) => e.isNotEmpty)
+      .join('\n');
+  return [full.substring(0, cut + 1).replaceAll(RegExp(r'\s*\n\s*'), ' ').trim(), rest];
+}
+
 /// A multi-line field for the person's own words.
 class DesireField extends StatelessWidget {
   final TextEditingController controller;
   final int minLines;
   final Key? fieldKey;
-  const DesireField({Key? key, required this.controller, this.minLines = 6, this.fieldKey}) : super(key: key);
+  final ValueChanged<String>? onChanged;
+  const DesireField({Key? key, required this.controller, this.minLines = 6, this.fieldKey, this.onChanged})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) => TextField(
         key: fieldKey,
         controller: controller,
+        onChanged: onChanged,
         minLines: minLines,
         maxLines: 14,
         keyboardType: TextInputType.multiline,

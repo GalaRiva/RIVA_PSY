@@ -2631,5 +2631,6 @@
   "quest_restart": "Start over",
   "quest_gap": "There was a break, and that is fine. We start again, no rush.",
   "quest_day_of": "Day {} of 3",
-  "quest_rules": "The rules"
+  "quest_rules": "The rules",
+  "distortion_details": "What this means"
 }

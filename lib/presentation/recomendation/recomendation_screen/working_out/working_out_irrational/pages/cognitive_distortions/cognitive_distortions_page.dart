@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:riva_psy/core/app_export.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/working_out_irrational/bloc/cubit.dart';
 import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/working_out_irrational/bloc/state.dart';
-import 'package:riva_psy/widgets/custom_button.dart';
+import 'package:riva_psy/presentation/recomendation/recomendation_screen/working_out/programs/widgets/course_ui.dart';
+import 'package:riva_psy/theme/app_colors.dart';
+import 'package:riva_psy/widgets/calm_ui.dart';
 
 import '../../../guided_journals/widgets/guided_journal_audio_player.dart';
 import 'cognitive_distortion_option.dart';
@@ -22,6 +24,8 @@ class CognitiveDistortionsPage extends StatefulWidget {
 
 class _CognitiveDistortionsPageState extends State<CognitiveDistortionsPage> {
   late Set<String> _selected;
+  // The patterns whose meaning and example are opened.
+  final Set<String> _opened = {};
 
   @override
   void initState() {
@@ -41,46 +45,37 @@ class _CognitiveDistortionsPageState extends State<CognitiveDistortionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(15, 15, 15, 50),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('cognitive_distortions_title'.tr(), style: AppStyle.txtH1),
-            SizedBox(height: 8),
-            Text('cognitive_distortions_subtitle'.tr(),
-                style: AppStyle.txtSFProDisplayLight14Gray800),
-            SizedBox(height: 20),
-            ..._buildOptionWidgets(),
-            if (_selected.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4, bottom: 16),
-                child: Text(
-                  'cognitive_distortions_warm_note'.tr(),
-                  style: AppStyle.txtSFProDisplayLight14Gray800
-                      .copyWith(fontStyle: FontStyle.italic),
-                ),
-              )
-            else
-              SizedBox(height: 16),
-            CustomButton(
-              text: 'continue'.tr().toUpperCase(),
-              width: double.infinity,
-              height: 47,
-              variant: ButtonVariant.Cyan,
-              fontStyle: ButtonFontStyle.White16,
-              onTap: () => _continue(skip: false),
-            ),
-            SizedBox(height: 6),
-            CustomButton(
-              text: 'cognitive_distortions_skip'.tr().toUpperCase(),
-              fontStyle: ButtonFontStyle.DeepPurple16,
-              onTap: () => _continue(skip: true),
-            ),
-          ],
-        ),
+    return DesireFrame(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('cognitive_distortions_title'.tr(), style: deTitle().copyWith(fontSize: 23)),
+          const SizedBox(height: 8),
+          Text('cognitive_distortions_subtitle'.tr(), style: deQuiet()),
+          const SizedBox(height: 18),
+          ..._buildOptionWidgets(),
+        ],
       ),
+      actions: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (_selected.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text('cognitive_distortions_warm_note'.tr(),
+                style: deQuiet().copyWith(fontSize: 13, fontStyle: FontStyle.italic)),
+          ),
+        CapsuleButton(
+          key: const Key('distortions_continue'),
+          label: 'continue'.tr().toUpperCase(),
+          onTap: () => _continue(skip: false),
+        ),
+        const SizedBox(height: 8),
+        CapsuleButton(
+          key: const Key('distortions_skip'),
+          label: 'cognitive_distortions_skip'.tr(),
+          outlined: true,
+          onTap: () => _continue(skip: true),
+        ),
+      ]),
     );
   }
 
@@ -90,12 +85,8 @@ class _CognitiveDistortionsPageState extends State<CognitiveDistortionsPage> {
     for (final option in CognitiveDistortionOption.all) {
       if (option.groupKey != null && option.groupKey != lastGroup) {
         widgets.add(Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 6),
-          child: Text(
-            'cognitive_distortion_group_${option.groupKey}'.tr(),
-            style: AppStyle.txtSFProDisplayLight12
-                .copyWith(color: ColorConstant.gray800),
-          ),
+          padding: const EdgeInsets.only(top: 8, bottom: 8),
+          child: Text('cognitive_distortion_group_${option.groupKey}'.tr(), style: deLabel()),
         ));
       }
       lastGroup = option.groupKey;
@@ -104,74 +95,90 @@ class _CognitiveDistortionsPageState extends State<CognitiveDistortionsPage> {
     return widgets;
   }
 
+  void _toggle(String key) => setState(() {
+        if (!_selected.remove(key)) _selected.add(key);
+      });
+
+  /// One pattern: its name and a round tick; a small arrow on the right opens
+  /// what it means and an example.
   Widget _buildCard(CognitiveDistortionOption option) {
     final selected = _selected.contains(option.key);
+    final open = _opened.contains(option.key);
+    final title = 'cognitive_distortion_${option.key}_title'.tr();
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(3),
-        onTap: () => setState(() {
-          if (selected) {
-            _selected.remove(option.key);
-          } else {
-            _selected.add(option.key);
-          }
-        }),
-        child: Container(
-          decoration: BoxDecoration(
-            color: ColorConstant.cardShadow,
-            borderRadius: BorderRadius.circular(3),
-          ),
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                height: 24,
-                width: 24,
-                child: Checkbox(
-                  value: selected,
-                  onChanged: (v) => setState(() {
-                    if (v == true) {
-                      _selected.add(option.key);
-                    } else {
-                      _selected.remove(option.key);
-                    }
-                  }),
-                  checkColor: Colors.white,
-                  activeColor: ColorConstant.cyan700,
-                  side: BorderSide(color: ColorConstant.gray800),
-                ),
-              ),
-              SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('cognitive_distortion_${option.key}_title'.tr(),
-                        style: AppStyle.txtSFProDisplayLight16),
-                    SizedBox(height: 4),
-                    Text('cognitive_distortion_${option.key}_definition'.tr(),
-                        style: AppStyle.txtSFProDisplayLight14Gray800),
-                    SizedBox(height: 4),
-                    Text(
-                      '«${'cognitive_distortion_${option.key}_example'.tr()}»',
-                      style: AppStyle.txtSFProDisplayLight12.copyWith(
-                          color: ColorConstant.gray800,
-                          fontStyle: FontStyle.italic),
-                    ),
-                    if (selected &&
-                        RecommendedDistortionAudio.hasRecommendation(option.key))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: _RecommendedAudio(distortionKey: option.key),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+      child: Material(
+        color: selected ? AppColors.primaryLight : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(color: selected ? AppColors.primary.withOpacity(0.55) : AppColors.divider),
         ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(
+              child: Semantics(
+                checked: selected,
+                child: InkWell(
+                  key: Key('distortion_${option.key}'),
+                  customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+                  onTap: () => _toggle(option.key),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
+                      child: Row(children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 160),
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: selected ? AppColors.primary : Colors.transparent,
+                            border: Border.all(
+                                color: selected ? AppColors.primary : AppColors.textSecondary, width: 1.4),
+                          ),
+                          child: selected ? const Icon(Icons.check_rounded, size: 17, color: Colors.white) : null,
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(child: Text(title, style: deBody().copyWith(fontWeight: FontWeight.w600))),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            IconButton(
+              key: Key('distortion_more_${option.key}'),
+              tooltip: 'distortion_details'.tr(),
+              onPressed: () => setState(() {
+                if (!_opened.remove(option.key)) _opened.add(option.key);
+              }),
+              icon: Icon(open ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                  color: AppColors.primary),
+            ),
+          ]),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: open
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(54, 0, 18, 14),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('cognitive_distortion_${option.key}_definition'.tr(), style: deBody()),
+                      const SizedBox(height: 6),
+                      Text('«${'cognitive_distortion_${option.key}_example'.tr()}»',
+                          style: deQuiet().copyWith(fontStyle: FontStyle.italic)),
+                    ]),
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+          if (selected && RecommendedDistortionAudio.hasRecommendation(option.key))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              child: _RecommendedAudio(distortionKey: option.key),
+            ),
+        ]),
       ),
     );
   }
@@ -196,8 +203,7 @@ class _RecommendedAudio extends StatelessWidget {
           children: [
             Text(
               'cognitive_distortion_recommended_audio'.tr(),
-              style: AppStyle.txtSFProDisplayLight12
-                  .copyWith(color: ColorConstant.gray800),
+              style: deQuiet(),
             ),
             SizedBox(height: 6),
             GuidedJournalAudioPlayer(url: url),

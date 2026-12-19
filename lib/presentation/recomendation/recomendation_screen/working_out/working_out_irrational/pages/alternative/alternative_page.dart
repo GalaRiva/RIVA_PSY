@@ -70,7 +70,7 @@ class AlternativePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                Flexible(child: Text(
                   "${cubit.dateStart.day.timeFormatted()}.${cubit.dateStart
                       .month.timeFormatted()}.${cubit.dateStart.year}-${cubit
                       .dateEnd.day.timeFormatted()}.${cubit.dateEnd.month
@@ -78,7 +78,7 @@ class AlternativePage extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.left,
                   style: AppStyle.txtSFProDisplayLight12,
-                ),
+                )),
                 InkWell(
                   onTap: () async {
                     final result = (await Navigator.pushNamed(
@@ -92,7 +92,9 @@ class AlternativePage extends StatelessWidget {
                     }
                     cubit.updatePage();
                   },
-                  child: Row(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
@@ -116,6 +118,7 @@ class AlternativePage extends StatelessWidget {
                               bottom: 3))
                     ],
                   ),
+                  ),
                 )
               ],
             ),
@@ -132,6 +135,8 @@ class AlternativePage extends StatelessWidget {
                             Navigator.push(context, MaterialPageRoute(builder: (
                                 context) =>
                                 PdfPreviewWidget(pdf: (format) async => AlternativePdf().makePdf(await cubit.getSpentRecordModels()),))),
+                        child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         child: Text(
                             '${'send_summary_report'.tr()} ${cubit.dateStart.day
                                 .timeFormatted()}.${cubit.dateStart.month
@@ -146,6 +151,7 @@ class AlternativePage extends StatelessWidget {
                                 fontSize: 14,
                                 decorationColor:  ColorConstant.cyan700,
                                 decoration: TextDecoration.underline)),
+                        ),
                       ),
                     ),
                   ),
@@ -200,9 +206,15 @@ class AlternativePage extends StatelessWidget {
                                   if (isLast)
                                     InkWell(
                                         onTap: cubit.redoSpentRecordModel,
-                                        child: Text('redo'.tr(),
-                                            style: AppStyle
-                                                .txtSFProDisplayLight16Gray)),
+                                        child: ConstrainedBox(
+                                          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                                          child: Center(
+                                            widthFactor: 1,
+                                            child: Text('redo'.tr(),
+                                                style: AppStyle
+                                                    .txtSFProDisplayLight16Gray),
+                                          ),
+                                        )),
                                 ],
                               ),
                               Padding(
